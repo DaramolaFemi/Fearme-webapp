@@ -89,15 +89,16 @@
 }
 .snippz-hero-frame {
   position: relative;
-  height: min(76vw, 820px);
+  aspect-ratio: 1904 / 988;
   overflow: hidden;
   border: 1px solid #282629;
   background: #111;
 }
 .snippz-hero-frame img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
+  object-fit: cover;
   object-position: top;
 }
 .snippz-frame-label {
@@ -462,7 +463,12 @@
     padding: 56px 0 34px;
   }
   .snippz-case-title h1 {
-    font-size: clamp(2.9rem, 13vw, 4.5rem);
+    font-size: clamp(2.55rem, 10.5vw, 3.7rem);
+    line-height: 0.92;
+  }
+  .snippz-case-intro p {
+    font-size: 1rem;
+    line-height: 1.55;
   }
   .snippz-case-intro,
   .snippz-case-statement,
@@ -474,8 +480,7 @@
     gap: 34px;
   }
   .snippz-hero-frame {
-    height: 118vw;
-    max-height: 610px;
+    aspect-ratio: 1904 / 988;
   }
   .snippz-case-statement {
     gap: 52px;
