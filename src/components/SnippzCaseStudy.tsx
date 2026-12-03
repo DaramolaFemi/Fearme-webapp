@@ -1,6 +1,7 @@
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import "./immortal-case-study.css";
 import "./snippz-case-study.css";
 
 const previewUrl =

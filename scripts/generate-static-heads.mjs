@@ -302,7 +302,7 @@ for (const page of routes) {
       : page.path === "/work/union-barbershop"
         ? ["immortal-case-study-", "UnionCaseStudy-"]
         : page.path === "/work/snippz"
-          ? ["SnippzCaseStudy-"]
+          ? ["immortal-case-study-", "SnippzCaseStudy-"]
           : page.path === "/work/immortal-craft"
             ? ["immortal-case-study-"]
             : [];
