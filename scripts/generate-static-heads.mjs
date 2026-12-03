@@ -37,6 +37,12 @@ const routes = [
     description:
       "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking.",
   },
+  {
+    path: "/work/snippz",
+    title: "Snippz Barber & Beauty Case Study — Daramola Femi",
+    description:
+      "Snippz Barber & Beauty: a three-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking.",
+  },
   ...[
     {
       slug: "the-boy-who-writes",
@@ -241,24 +247,34 @@ for (const page of routes) {
     });
   } else if (
     page.path === "/work/immortal-craft" ||
-    page.path === "/work/union-barbershop"
+    page.path === "/work/union-barbershop" ||
+    page.path === "/work/snippz"
   ) {
     const isUnion = page.path === "/work/union-barbershop";
+    const isSnippz = page.path === "/work/snippz";
     graph["@graph"].push({
       "@type": "Article",
       "@id": `${url}#case-study`,
       url,
       headline: isUnion
         ? "Union Barbershop redesign case study"
-        : "Immortal Craft website case study",
+        : isSnippz
+          ? "Snippz Barber & Beauty redesign case study"
+          : "Immortal Craft website case study",
       description: page.description,
       author,
       about: {
         "@type": "WebSite",
-        name: isUnion ? "Union Barbershop" : "Immortal Craft Barber Lounge",
+        name: isUnion
+          ? "Union Barbershop"
+          : isSnippz
+            ? "Snippz Barber & Beauty"
+            : "Immortal Craft Barber Lounge",
         url: isUnion
           ? "https://unionbarbershopstl.com/"
-          : "https://www.immortalcraftbarbers.com/",
+          : isSnippz
+            ? "https://snippz.net/"
+            : "https://www.immortalcraftbarbers.com/",
       },
       isPartOf: { "@id": "https://fearme.xyz/#website" },
       inLanguage: "en",
@@ -285,9 +301,11 @@ for (const page of routes) {
       ? ["App-"]
       : page.path === "/work/union-barbershop"
         ? ["immortal-case-study-", "UnionCaseStudy-"]
-        : page.path === "/work/immortal-craft"
-          ? ["immortal-case-study-"]
-          : [];
+        : page.path === "/work/snippz"
+          ? ["SnippzCaseStudy-"]
+          : page.path === "/work/immortal-craft"
+            ? ["immortal-case-study-"]
+            : [];
   for (const stylePrefix of stylePrefixes) {
     const stylesheet = (await readdir(new URL("assets/", dist))).find(
       (file) => file.startsWith(stylePrefix) && file.endsWith(".css"),

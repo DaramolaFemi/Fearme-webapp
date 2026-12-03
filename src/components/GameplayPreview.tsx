@@ -98,10 +98,12 @@ export default function GameplayPreview({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView = entry.isIntersecting && entry.intersectionRatio >= 0.55;
+        // Load only once a meaningful part of the card is actually on screen,
+        // and stop immediately after it leaves the viewport.
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.18;
         update();
       },
-      { threshold: [0, 0.55] },
+      { threshold: [0, 0.18] },
     );
     observer.observe(visual);
     visual.addEventListener("pointerenter", enter);

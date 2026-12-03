@@ -1269,6 +1269,15 @@ textarea::placeholder {
 .project.bouldwood .project-visual {
   aspect-ratio: 1.8;
 }
+.project.snippz .project-visual {
+  aspect-ratio: 1.8;
+  background: #111113;
+}
+.project.snippz .project-visual img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
 .project.cedius .project-visual {
   aspect-ratio: 1.78;
 }
@@ -1319,6 +1328,9 @@ textarea::placeholder {
   }
   .project.bouldwood .project-visual {
     aspect-ratio: 1.6;
+  }
+  .project.snippz .project-visual {
+    aspect-ratio: 1.45;
   }
   .project.cedius .project-visual {
     aspect-ratio: 1.3;

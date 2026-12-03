@@ -4,6 +4,7 @@ import PoemPage from "./components/PoemPage";
 import PublicationsPage from "./components/PublicationsPage";
 import ImmortalCraftCaseStudy from "./components/ImmortalCraftCaseStudy";
 import UnionCaseStudy from "./components/UnionCaseStudy";
+import SnippzCaseStudy from "./components/SnippzCaseStudy";
 import { LanguageProvider } from "./i18n";
 import { poems } from "./data/poetry";
 
@@ -16,6 +17,8 @@ export function renderPage(pathname: string) {
       <PublicationsPage />
     ) : pathname === "/work/union-barbershop" ? (
       <UnionCaseStudy />
+    ) : pathname === "/work/snippz" ? (
+      <SnippzCaseStudy />
     ) : pathname === "/work/immortal-craft" ? (
       <ImmortalCraftCaseStudy />
     ) : poem ? (

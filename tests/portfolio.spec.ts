@@ -62,11 +62,11 @@ test("project filters and mobile keyboard menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Websites" }).click();
-  await expect(page.locator(".project-grid > article")).toHaveCount(3);
+  await expect(page.locator(".project-grid > article")).toHaveCount(4);
   await expect(
     page.getByRole("heading", { name: /Flux & Form/ }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Bouldwood/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Snippz/ })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: /Immortal Craft/ }),
   ).toBeVisible();
@@ -515,27 +515,28 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   await expect(featured).toHaveCount(5);
   await expect(featured.locator(".project-name-desktop")).toHaveText([
     "Flux & Form",
-    "Bouldwood",
+    "Snippz",
     "Tentio",
     "Union Barbershop",
     "Immortal Craft",
   ]);
-  const [lead, bouldwood, tentio, union, immortal] = await featured.evaluateAll(
+  const [lead, snippz, tentio, union, immortal] = await featured.evaluateAll(
     (cards) =>
       cards.map((card) => {
         const rect = card.getBoundingClientRect();
         return { x: rect.x, y: rect.y, width: rect.width };
       }),
   );
-  expect(lead.width).toBeGreaterThan(bouldwood.width * 1.9);
-  expect(bouldwood.y).toBe(tentio.y);
+  expect(lead.width).toBeGreaterThan(snippz.width * 1.9);
+  expect(snippz.y).toBe(tentio.y);
   expect(union.y).toBe(immortal.y);
-  expect(union.y).toBeGreaterThan(bouldwood.y);
+  expect(union.y).toBeGreaterThan(snippz.y);
   await expect(page.locator("#project-weather")).toHaveCount(0);
   await expect(page.locator("#project-cedius")).toHaveCount(0);
   await expect(page.locator("#project-neon")).toHaveCount(0);
   await page.getByRole("button", { name: /Open the Project Lab/ }).click();
-  await expect(page.locator(".project-lab-grid > article")).toHaveCount(4);
+  await expect(page.locator(".project-lab-grid > article")).toHaveCount(5);
+  await expect(page.locator("#project-bouldwood")).toBeVisible();
   await expect(page.locator("#project-gleez")).toBeVisible();
   await expect(page.locator("#project-weather")).toBeVisible();
   await expect(page.locator("#project-cedius")).toBeVisible();

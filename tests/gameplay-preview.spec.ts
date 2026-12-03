@@ -9,11 +9,14 @@ test("Flux preview autoplays only when its featured card is in view", async ({
   await page.goto("/");
   const visual = page.locator(fluxVisual);
   const video = visual.locator("video");
-  await expect(page.locator("video")).toHaveCount(1);
+  await expect(page.locator(".project-grid video")).toHaveCount(2);
   await expect(video).not.toHaveAttribute("src");
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
-  await expect(video).toHaveAttribute("src", "/Video/flux-form-feature-loop.mp4");
+  await expect(video).toHaveAttribute(
+    "src",
+    "/Video/flux-form-feature-loop.mp4",
+  );
   await expect(video).toHaveAttribute("poster", /flux-form-feature-poster/);
   expect(
     await video.evaluate((el) => ({
@@ -23,6 +26,21 @@ test("Flux preview autoplays only when its featured card is in view", async ({
       loop: el.loop,
     })),
   ).toEqual({ muted: true, controls: false, inline: true, loop: true });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(video).not.toHaveClass(/is-playing/);
+});
+
+test("Union preview also stays dormant until its card enters the viewport", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const visual = page.locator(".project.union .project-visual");
+  const video = visual.locator("video");
+  await expect(video).not.toHaveAttribute("src");
+  await visual.scrollIntoViewIfNeeded();
+  await expect(video).toHaveClass(/is-playing/);
+  await expect(video).toHaveAttribute("src", "/Video/union-feature-loop.mp4");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(video).not.toHaveClass(/is-playing/);
 });
@@ -46,7 +64,9 @@ test("Project Lab keeps Zer0 Lane preview intent-driven on desktop", async ({
 });
 
 for (const width of [390, 768]) {
-  test(`Flux preview plays in view on touch at ${width}px`, async ({ browser }) => {
+  test(`Flux preview plays in view on touch at ${width}px`, async ({
+    browser,
+  }) => {
     const context = await browser.newContext({
       viewport: { width, height: 900 },
       hasTouch: true,

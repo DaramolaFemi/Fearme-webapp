@@ -38,18 +38,20 @@ export const featuredProjects: Project[] = [
   },
   {
     id: "02",
-    name: "Bouldwood",
-    subtitle: "A slower kind of shopping.",
+    name: "Snippz",
+    subtitle: "Good taste. No rulebook.",
     category: "Websites",
-    type: "Furniture showroom",
+    type: "Barber & beauty redesign",
+    statusLabel: "Editorial preview",
     description:
-      "An editorial furniture storefront, from the first room to the final selection. Product discovery, thoughtful filters, and a persistent shopping bag bring the showroom into the browser.",
-    href: "https://bouldwood-showroom.vercel.app/",
-    image: "/Images/bouldwood.png",
-    imageSrcSet:
-      "/Images/optimized/bouldwood-720-84868c30d8.webp 720w, /Images/optimized/bouldwood-1440-27416c792e.webp 1440w",
-    theme: "bouldwood",
-    tags: ["React", "TypeScript", "E-commerce demo"],
+      "A new editorial home for a three-location barber and beauty brand. Real shop photography, location-led services, and old-school discipline meet new-school instinct.",
+    href: "https://snippz-barbershop-pcc0v4zb4-daramola-femis-projects.vercel.app/",
+    caseStudyPath: "/work/snippz",
+    ctaLabel: "Study",
+    image: "/Images/case-studies/snippz/card.webp",
+    imageSrcSet: "/Images/case-studies/snippz/card.webp 1024w",
+    theme: "snippz",
+    tags: ["Next.js", "Brand direction", "Editorial UI", "Booksy"],
   },
   {
     id: "03",
@@ -118,6 +120,21 @@ export const projectLabProjects: Project[] = [
     imageSrcSet: "/Images/gleez-live-2026-v2-desktop.svg 1440w",
     theme: "gleez",
     tags: ["Next.js", "Booking experience", "Premium UI"],
+  },
+  {
+    id: "10",
+    name: "Bouldwood",
+    subtitle: "A slower kind of shopping.",
+    category: "Websites",
+    type: "Furniture showroom",
+    description:
+      "An editorial furniture storefront, from the first room to the final selection. Product discovery, thoughtful filters, and a persistent shopping bag bring the showroom into the browser.",
+    href: "https://bouldwood-showroom.vercel.app/",
+    image: "/Images/bouldwood.png",
+    imageSrcSet:
+      "/Images/optimized/bouldwood-720-84868c30d8.webp 720w, /Images/optimized/bouldwood-1440-27416c792e.webp 1440w",
+    theme: "bouldwood",
+    tags: ["React", "TypeScript", "E-commerce demo"],
   },
 
   {
