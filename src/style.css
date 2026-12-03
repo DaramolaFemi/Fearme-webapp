@@ -3437,7 +3437,7 @@ a.documentation-cta {
   position: relative;
   overflow: hidden;
   padding-top: 76px;
-  padding-bottom: 142px;
+  padding-bottom: 18px;
   background:
     radial-gradient(ellipse 54% 22% at 48% 100%, rgba(194, 24, 91, 0.035), transparent 72%),
     var(--paper);
@@ -3549,25 +3549,24 @@ a.documentation-cta {
   min-width: 132px;
 }
 
-.contact-footer-curve {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.footer-curve {
+  --contact-curve-color: var(--accent);
+  --contact-curve-glow: rgba(194, 24, 91, 0.22);
+  position: relative;
   height: 124px;
   color: var(--contact-curve-color);
+  background: var(--paper);
   pointer-events: none;
 }
 
-.contact-footer-curve svg {
+.footer-curve svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
-.contact-footer-curve path {
+.footer-curve path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.15;
@@ -3660,6 +3659,12 @@ a.documentation-cta {
   background: #06191c;
 }
 
+:root[data-theme="dark"] .footer-curve {
+  --contact-curve-color: var(--night-cyan);
+  --contact-curve-glow: rgba(110, 221, 212, 0.34);
+  background: #06191c;
+}
+
 :root[data-theme="dark"] .footer > a:last-child {
   border-left-color: rgba(110, 221, 212, 0.14);
 }
@@ -3667,7 +3672,7 @@ a.documentation-cta {
 @media (max-width: 900px) {
   .contact {
     padding-top: 58px;
-    padding-bottom: 128px;
+    padding-bottom: 18px;
   }
 
   .contact .section-kicker {
@@ -3690,7 +3695,7 @@ a.documentation-cta {
 
 @media (max-width: 600px) {
   .contact {
-    padding: 52px 24px 116px;
+    padding: 52px 24px 24px;
   }
 
   .contact .section-kicker {
@@ -3749,7 +3754,7 @@ a.documentation-cta {
     min-width: 128px;
   }
 
-  .contact-footer-curve {
+  .footer-curve {
     height: 92px;
   }
 

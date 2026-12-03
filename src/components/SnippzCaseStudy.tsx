@@ -159,7 +159,11 @@ export default function SnippzCaseStudy() {
           <div className="snippz-decision-grid">
             <ScrollReveal>
               <article>
-                <span>A</span>
+                <div className="snippz-decision-label"><span>A</span><span>Identity system</span></div>
+                <div className="snippz-decision-visual snippz-spine-visual" aria-hidden="true">
+                  <div className="snippz-palette"><i /><i /><i /><i /></div>
+                  <div className="snippz-spine-words"><span>BARBER</span><span>BEAUTY</span><span>THREE SHOPS</span></div>
+                </div>
                 <h3>One visual spine</h3>
                 <p>
                   Black, warm ivory, brass and red hold together men’s cuts,
@@ -169,7 +173,12 @@ export default function SnippzCaseStudy() {
             </ScrollReveal>
             <ScrollReveal delay={0.06}>
               <article>
-                <span>B</span>
+                <div className="snippz-decision-label"><span>B</span><span>Booking path</span></div>
+                <div className="snippz-decision-visual snippz-route-visual" aria-hidden="true">
+                  <div className="snippz-route-locations"><span>CHI</span><span>JRV</span><span>MEN</span></div>
+                  <div className="snippz-route-line"><i /><i /><i /></div>
+                  <strong>FIND YOUR CHAIR</strong>
+                </div>
                 <h3>Booking stays close</h3>
                 <p>
                   Each location has a direct route to its chair, services and
@@ -179,7 +188,13 @@ export default function SnippzCaseStudy() {
             </ScrollReveal>
             <ScrollReveal delay={0.12}>
               <article>
-                <span>C</span>
+                <div className="snippz-decision-label"><span>C</span><span>Motion language</span></div>
+                <div className="snippz-decision-visual snippz-motion-visual" aria-hidden="true">
+                  <div className="snippz-motion-frame"><i /><b /></div>
+                  <div className="snippz-motion-frame"><i /><b /></div>
+                  <div className="snippz-motion-frame"><i /><b /></div>
+                  <div className="snippz-motion-count"><span>01</span><span>02</span><span>03</span></div>
+                </div>
                 <h3>Motion with restraint</h3>
                 <p>
                   Images pin, bands travel and sections reveal gradually.
