@@ -2,6 +2,7 @@ import { useState } from "react";
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 import "./union-case-study.css";
 
@@ -15,7 +16,7 @@ export default function UnionCaseStudy() {
       <a className="skip-link" href="#case-study-main">
         Skip to case study
       </a>
-      <header className="case-header">
+      <header id="top" className="case-header">
         <a
           href="/#work"
           className="wordmark"
@@ -313,11 +314,7 @@ export default function UnionCaseStudy() {
           </div>
         </div>
       </main>
-      <footer className="case-footer">
-        <Logo />
-        <span>Union Barbershop / Daramola Femi</span>
-        <a href="/#work">Back to selected work</a>
-      </footer>
+      <PortfolioFooter />
     </>
   );
 }

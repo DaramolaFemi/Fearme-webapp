@@ -1,6 +1,16 @@
 .union-reel {
   width: 100%;
 }
+.union-case-study .case-hero h1 {
+  font-size: clamp(44px, 5.2vw, 82px);
+  line-height: 1.04;
+}
+.union-case-study h2 {
+  font-size: clamp(30px, 2.8vw, 48px);
+}
+.union-case-study .case-final-action > a {
+  font-size: clamp(34px, 4vw, 58px);
+}
 .union-reel video {
   display: block;
   width: 100%;
@@ -54,6 +64,12 @@
   margin-top: 28px !important;
 }
 @media (max-width: 760px) {
+  .union-case-study .case-hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+  }
+  .union-case-study h2 {
+    font-size: clamp(30px, 7.5vw, 42px);
+  }
   .union-comparison {
     grid-template-columns: 1fr;
   }

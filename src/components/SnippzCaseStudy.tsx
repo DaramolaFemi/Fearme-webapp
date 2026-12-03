@@ -1,6 +1,7 @@
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 import "./snippz-case-study.css";
 
@@ -14,7 +15,7 @@ export default function SnippzCaseStudy() {
       <a className="skip-link" href="#snippz-case-main">
         Skip to case study
       </a>
-      <header className="case-header snippz-case-header">
+      <header id="top" className="case-header snippz-case-header">
         <a
           href="/#work"
           className="wordmark"
@@ -233,6 +234,7 @@ export default function SnippzCaseStudy() {
           </ScrollReveal>
         </section>
       </main>
+      <PortfolioFooter />
     </>
   );
 }

@@ -9,6 +9,7 @@ import { useDesktopMotion } from "../hooks/useDesktopMotion";
 import { ReadingProgress } from "./ScrollReveal";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 
 const liveUrl = "https://www.immortalcraftbarbers.com/";
@@ -113,7 +114,7 @@ export default function ImmortalCraftCaseStudy() {
       <a className="skip-link" href="#case-study-main">
         Skip to case study
       </a>
-      <header className="case-header">
+      <header id="top" className="case-header">
         <a
           href="/#work"
           className="wordmark"
@@ -409,11 +410,7 @@ export default function ImmortalCraftCaseStudy() {
           </div>
         </div>
       </main>
-      <footer className="case-footer">
-        <Logo />
-        <span>Immortal Craft / Daramola Femi</span>
-        <a href="/#work">Back to selected work</a>
-      </footer>
+      <PortfolioFooter />
     </>
   );
 }

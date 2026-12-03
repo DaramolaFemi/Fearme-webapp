@@ -40,7 +40,7 @@
   margin: 0;
   max-width: 1040px;
   font:
-    600 clamp(3.8rem, 9.5vw, 9rem)/0.82 "DM Sans",
+    600 clamp(3.4rem, 7.2vw, 7rem)/0.88 "DM Sans",
     sans-serif;
   letter-spacing: -0.075em;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
 .snippz-case-statement h2 {
   margin: 0;
   font:
-    600 clamp(3rem, 6.7vw, 7rem)/0.88 "DM Sans",
+    600 clamp(2.7rem, 4.8vw, 4.8rem)/0.94 "DM Sans",
     sans-serif;
   letter-spacing: -0.065em;
   text-transform: uppercase;
@@ -171,7 +171,7 @@
 .snippz-full-copy h2 {
   margin: 0;
   font:
-    600 clamp(2.8rem, 6vw, 6.5rem)/0.92 "DM Sans",
+    600 clamp(2.5rem, 4.3vw, 4.5rem)/0.96 "DM Sans",
     sans-serif;
   letter-spacing: -0.06em;
   text-transform: uppercase;
@@ -318,7 +318,7 @@
 .snippz-case-outro h2 {
   margin: 30px 0 50px;
   font:
-    600 clamp(4rem, 11vw, 11rem)/0.75 "DM Sans",
+    600 clamp(3.5rem, 7.5vw, 7.5rem)/0.82 "DM Sans",
     sans-serif;
   letter-spacing: -0.08em;
   text-transform: uppercase;
@@ -353,7 +353,7 @@
     padding: 56px 0 34px;
   }
   .snippz-case-title h1 {
-    font-size: clamp(3.2rem, 16vw, 5.3rem);
+    font-size: clamp(2.9rem, 13vw, 4.5rem);
   }
   .snippz-case-intro,
   .snippz-case-statement,
