@@ -40,7 +40,7 @@
   margin: 0;
   max-width: 1040px;
   font:
-    600 clamp(3.4rem, 7.2vw, 7rem)/0.88 "DM Sans",
+    600 clamp(3.4rem, 6vw, 6rem)/0.9 "DM Sans",
     sans-serif;
   letter-spacing: -0.075em;
   text-transform: uppercase;
@@ -48,6 +48,8 @@
 .snippz-case-title h1 em {
   display: block;
   color: var(--sn-red);
+  font-size: 0.8em;
+  line-height: 0.96;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -63,7 +65,7 @@
 .snippz-case-intro p {
   margin: 0;
   font:
-    400 clamp(1.18rem, 2vw, 1.75rem)/1.38 "DM Sans",
+    400 clamp(1.05rem, 1.45vw, 1.35rem)/1.5 "DM Sans",
     sans-serif;
 }
 .snippz-case-intro dl {
@@ -370,14 +372,30 @@
   position: sticky;
   top: 120px;
 }
+.snippz-full-copy h2 {
+  font-size: clamp(2.5rem, 3.6vw, 3.8rem);
+  line-height: 0.98;
+}
 .snippz-full-copy p {
   max-width: 360px;
   line-height: 1.55;
 }
 .snippz-full-browser {
+  position: relative;
   overflow: hidden;
+  max-height: min(1120px, 118vh);
   border: 1px solid #2c2224;
   box-shadow: 0 30px 70px rgba(40, 0, 8, 0.28);
+}
+.snippz-full-browser::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(17, 17, 19, 0.72));
+  pointer-events: none;
 }
 .snippz-browser-bar {
   display: flex;
@@ -465,6 +483,9 @@
     font-size: clamp(2.55rem, 10.5vw, 3.7rem);
     line-height: 0.92;
   }
+  .snippz-case-title h1 em {
+    font-size: 1em;
+  }
   .snippz-case-intro p {
     font-size: 1rem;
     line-height: 1.55;
@@ -519,6 +540,9 @@
   }
   .snippz-full-copy {
     position: static;
+  }
+  .snippz-full-copy h2 {
+    font-size: clamp(1.95rem, 8vw, 2.65rem);
   }
   .snippz-full-browser {
     max-height: 1100px;
