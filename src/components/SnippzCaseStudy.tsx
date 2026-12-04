@@ -100,6 +100,103 @@ export default function SnippzCaseStudy() {
         </section>
 
         <section
+          className="snippz-before"
+          aria-labelledby="snippz-before-title"
+        >
+          <div className="snippz-section-marker">
+            <span>Original site / audit</span>
+            <span>Captured December 4, 2026</span>
+          </div>
+          <div className="snippz-before-heading">
+            <ScrollReveal>
+              <p>Before the rebuild</p>
+              <h2 id="snippz-before-title">
+                The information was there. The brand was harder to find.
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.08}>
+              <p>
+                The original Squarespace site carried real history, useful
+                booking links and strong shop photography. But its inherited
+                structure treated those pieces as separate blocks instead of
+                one experience across three locations.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal className="snippz-before-hero">
+            <figure>
+              <img
+                src="/Images/case-studies/snippz/original-site/home.png"
+                alt="Original Snippz website hero with a dark shop photograph, centered logo and A Modern Twist on Classic Cuts headline"
+                width={1348}
+                height={721}
+                loading="lazy"
+              />
+              <figcaption>
+                <span>01 / Opening</span>
+                <p>
+                  A strong interior image was present, but the heavy overlay,
+                  floating navigation and generic headline softened the
+                  personality already inside the photograph.
+                </p>
+              </figcaption>
+            </figure>
+          </ScrollReveal>
+
+          <div className="snippz-before-details">
+            <ScrollReveal>
+              <figure>
+                <img
+                  src="/Images/case-studies/snippz/original-site/reservations.png"
+                  alt="Original Snippz reservations section separating phone calls and Booksy buttons"
+                  width={1348}
+                  height={716}
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>02 / Booking</span>
+                  <p>
+                    Calls and Booksy competed in one long panel. The rebuild
+                    gives every shop a named route, then keeps its services and
+                    booking handoff together.
+                  </p>
+                </figcaption>
+              </figure>
+            </ScrollReveal>
+            <ScrollReveal delay={0.08}>
+              <figure>
+                <img
+                  src="/Images/case-studies/snippz/original-site/about.png"
+                  alt="Original Snippz about section with long paragraphs and location information"
+                  width={1348}
+                  height={1286}
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>03 / Story</span>
+                  <p>
+                    The barber-and-beauty story lived inside dense copy. We
+                    moved that distinction into the visual system, so visitors
+                    can understand it before they read every word.
+                  </p>
+                </figcaption>
+              </figure>
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal className="snippz-before-conclusion">
+            <span>Why this direction</span>
+            <p>
+              We kept the real interiors, the directness and the old-school
+              confidence. We removed the template rhythm, gave all three shops
+              one editorial spine, and made photography, location and booking
+              behave like parts of the same brand.
+            </p>
+          </ScrollReveal>
+        </section>
+
+        <section
           className="snippz-case-spread"
           aria-labelledby="snippz-system-title"
         >
