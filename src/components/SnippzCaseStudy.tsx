@@ -251,7 +251,10 @@ export default function SnippzCaseStudy() {
             <span>Design decisions</span>
           </div>
           <ScrollReveal>
-            <h2 id="snippz-decisions-title">The details had jobs to do.</h2>
+            <h2 id="snippz-decisions-title">
+              <span>The details had</span>
+              <span>jobs to do.</span>
+            </h2>
           </ScrollReveal>
           <div className="snippz-decision-grid">
             <ScrollReveal>
@@ -314,6 +317,16 @@ export default function SnippzCaseStudy() {
             <p>
               Captured from the finished responsive build on December 3, 2026.
             </p>
+            <div className="snippz-full-notes">
+              <p>
+                The opening frames all three shops with one clear identity,
+                while keeping the real people, chairs and interiors intact.
+              </p>
+              <p>
+                From there, each location moves directly into its services,
+                photography and booking route without losing the brand voice.
+              </p>
+            </div>
           </ScrollReveal>
           <ScrollReveal className="snippz-full-browser">
             <div className="snippz-browser-bar" aria-hidden="true">
@@ -322,13 +335,19 @@ export default function SnippzCaseStudy() {
               <i />
               <span>snippz / homepage</span>
             </div>
-            <img
-              src="/Images/case-studies/snippz/home-full.webp"
-              alt="Complete Snippz Barber and Beauty homepage from navigation through footer"
-              width={820}
-              height={9695}
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(min-width: 761px)"
+                srcSet="/Images/case-studies/snippz/hero.webp"
+              />
+              <img
+                src="/Images/case-studies/snippz/home-full.webp"
+                alt="Snippz Barber and Beauty desktop homepage showing the complete hero, customers, chairs and shop interiors"
+                width={1904}
+                height={988}
+                loading="lazy"
+              />
+            </picture>
           </ScrollReveal>
         </section>
 
