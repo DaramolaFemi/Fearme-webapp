@@ -268,19 +268,88 @@ export default function ImmortalCraftCaseStudy() {
                   move toward booking without hunting through the site.
                 </p>
               </Reveal>
-              <Reveal>
-                <figure className="case-detail-image">
+              <Reveal className="case-live-proof">
+                <div className="case-live-proof-heading">
+                  <span className="case-small-label">The live redesign</span>
+                  <p>
+                    Not a moodboard or a flattened mockup. These are captures
+                    from the finished production website, showing the system in
+                    use across desktop and mobile.
+                  </p>
+                </div>
+                <figure className="case-site-frame case-site-frame-hero">
+                  <div className="case-site-frame-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <b>immortalcraftbarbers.com</b>
+                  </div>
                   <img
-                    src="/Images/case-studies/immortal-after-detail.webp"
-                    alt="An Immortal Craft barber working with a client, photography used in the redesigned website"
-                    width={2200}
-                    height={1468}
+                    src="/Images/case-studies/immortal-redesign-hero.webp"
+                    alt="The finished Immortal Craft desktop homepage with the lounge, navigation, booking action and editorial hero typography"
+                    width={1600}
+                    height={1000}
                     loading="lazy"
                   />
                   <figcaption>
-                    The people and their work carry the experience.
+                    <span>Opening experience / desktop</span>
+                    <span>The lounge becomes the first impression.</span>
                   </figcaption>
                 </figure>
+                <div className="case-live-proof-grid">
+                  <figure className="case-site-phone">
+                    <div className="case-site-phone-top" aria-hidden="true">
+                      <span />
+                    </div>
+                    <img
+                      src="/Images/case-studies/immortal-redesign-mobile.webp"
+                      alt="The finished Immortal Craft homepage on mobile"
+                      width={430}
+                      height={932}
+                      loading="lazy"
+                    />
+                    <figcaption>Mobile opening / same voice, tighter frame</figcaption>
+                  </figure>
+                  <div className="case-live-proof-panels">
+                    <figure className="case-site-frame">
+                      <div className="case-site-frame-bar" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                        <b>Meet the artists</b>
+                      </div>
+                      <img
+                        src="/Images/case-studies/immortal-redesign-barbers.webp"
+                        alt="The redesigned Immortal Craft barber selection section with individual profiles and booking routes"
+                        width={1600}
+                        height={1265}
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        Barber profiles turn the team into a clear booking
+                        decision.
+                      </figcaption>
+                    </figure>
+                    <figure className="case-site-frame">
+                      <div className="case-site-frame-bar" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                        <b>House archive</b>
+                      </div>
+                      <img
+                        src="/Images/case-studies/immortal-redesign-gallery.webp"
+                        alt="The redesigned Immortal Craft gallery showing the setting, work and finished cuts"
+                        width={1600}
+                        height={1388}
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        The gallery is organised as evidence, not decoration.
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
               </Reveal>
               <div className="case-design-notes">
                 <Reveal>

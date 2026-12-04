@@ -305,6 +305,114 @@
   border-bottom: 1px solid var(--line);
   padding-bottom: 16px;
 }
+.case-live-proof {
+  margin-top: 6px;
+}
+.case-live-proof-heading {
+  display: grid;
+  grid-template-columns: 0.65fr 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
+}
+.case-live-proof-heading p {
+  max-width: 58ch;
+  color: var(--muted);
+}
+.case-site-frame {
+  overflow: hidden;
+  background: #0d1110;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.case-site-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 13px;
+  color: #d9dedb;
+  background: #111817;
+  border-bottom: 1px solid #2a3331;
+}
+.case-site-frame-bar > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #87908d;
+}
+.case-site-frame-bar > span:first-child {
+  background: var(--accent);
+}
+.case-site-frame-bar b {
+  margin-left: auto;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.case-site-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-site-frame figcaption,
+.case-site-phone figcaption {
+  margin: 0;
+  padding: 14px 16px;
+  color: #c5ccca;
+  background: #111817;
+}
+.case-site-frame-hero figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.case-live-proof-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 42px);
+  align-items: start;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.case-site-phone {
+  position: sticky;
+  top: 24px;
+  overflow: hidden;
+  padding: 8px;
+  background: #0b100f;
+  border: 1px solid #28312f;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+.case-site-phone-top {
+  display: flex;
+  justify-content: center;
+  height: 18px;
+}
+.case-site-phone-top span {
+  display: block;
+  width: 36%;
+  height: 5px;
+  border-radius: 999px;
+  background: #39413f;
+}
+.case-site-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+.case-site-phone figcaption {
+  padding-inline: 9px;
+  font-size: 0.75rem;
+}
+.case-live-proof-panels {
+  display: grid;
+  gap: clamp(24px, 4vw, 44px);
+}
 .case-design-notes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -509,6 +617,23 @@
   .case-system {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .case-live-proof-heading {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .case-site-frame-hero figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .case-live-proof-grid {
+    grid-template-columns: 1fr;
+  }
+  .case-site-phone {
+    position: relative;
+    top: auto;
+    width: min(72%, 320px);
+    justify-self: center;
   }
   .case-system {
     gap: 0;
