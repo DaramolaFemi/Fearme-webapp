@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
+import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
 
 import portrait from "../assets/portrait/femi.webp";
@@ -172,13 +171,7 @@ export default function AboutPage() {
       <a className="skip-link" href="#main">
         Skip to about Femi
       </a>
-      <header className="header bio-header">
-        <a className="wordmark" href="/" aria-label="Femi: home">
-          <Logo />
-        </a>
-        <a href="/#about">Back to portfolio</a>
-        <ThemeToggle />
-      </header>
+      <PortfolioHeader />
       <main id="main" className="bio">
         <section className="bio-lead">
           <div>
@@ -260,13 +253,18 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
+        <a className="essay-link" href="/philosophy">Read my <em>design philosophy</em></a>
         <OffDuty />
-        <div className="bio-links">
-          <a href="/#work">Selected work</a>
-          <a href="/#documentation">Documentation</a>
-          <a href="/#poetry">Poetry</a>
-          <a href="/#contact">Work with me</a>
-        </div>
+        <nav className="bio-links" aria-label="Explore the portfolio">
+          {[
+            ["Selected work", "/#work"],
+            ["Documentation", "/#documentation"],
+            ["Poetry", "/#poetry"],
+            ["Work with me", "/#contact"],
+          ].map(([label, href], i) => (
+            <a key={href} href={href}><small aria-hidden="true">0{i + 1}</small>{label}</a>
+          ))}
+        </nav>
       </main>
       <PortfolioFooter />
     </div>

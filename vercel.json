@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/philosophy", "destination": "/philosophy/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
     {
       "source": "/publications",

@@ -280,10 +280,10 @@ for (const width of [390, 1440]) {
     await expect(toggle).toHaveAttribute("aria-checked", "true");
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     const projectCtaRadius = await page
-      .locator(".project-open-icon")
+      .locator(".project-visit")
       .first()
       .evaluate((el) => getComputedStyle(el).borderRadius);
-    expect(projectCtaRadius).toBe("50%");
+    expect(projectCtaRadius).toBe("0px");
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -383,7 +383,7 @@ test("touch layouts use SVG arrows and fields keep readable sizing on focus", as
   await page.goto("/");
   for (const arrow of await page
     .locator(
-      ".project-open .direction-arrow, .reading-action .direction-arrow, .form-bottom .direction-arrow",
+      ".reading-action .direction-arrow, .form-bottom .direction-arrow",
     )
     .all())
     await expect(arrow).toBeVisible();
@@ -407,7 +407,7 @@ test("touch layouts use SVG arrows and fields keep readable sizing on focus", as
   ).toHaveAttribute("src", "/Images/harmattan-desktop.png");
   await context.close();
 });
-test("desktop project actions keep their editorial circle treatment and reduced motion stays static", async ({
+test("desktop project actions use wide buttons and reduced motion stays static", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -416,18 +416,18 @@ test("desktop project actions keep their editorial circle treatment and reduced 
   await expect(page.locator("#poetry svg.direction-arrow")).toHaveCount(0);
   await expect(page.locator("#poetry .poetry-thread").first()).toBeVisible();
   await expect(
-    page.locator(".project-cta-label-circle-desktop").first(),
+    page.locator(".project-visit").first(),
   ).toBeVisible();
-  const circle = page.locator(".project-open-icon").first();
+  const action = page.locator(".project-visit").first();
   expect(
-    await circle.evaluate((el) => el.getBoundingClientRect().width),
-  ).toBeGreaterThanOrEqual(40);
+    await action.evaluate((el) => el.getBoundingClientRect().width),
+  ).toBeGreaterThanOrEqual(180);
   expect(
     await page
-      .locator(".project-cta-label-circle-desktop")
+      .locator(".project-visit")
       .first()
       .evaluate((el) => el.getBoundingClientRect().height),
-  ).toBeLessThan(24);
+  ).toBeGreaterThanOrEqual(44);
   await expect(page.locator(".reading-progress")).toBeHidden();
   await expect(page.locator("h1")).toBeVisible();
 });
@@ -441,7 +441,7 @@ test("navigation is quiet and each project has exactly one CTA", async ({
   await expect(page.locator(".footer .direction-arrow")).toHaveCount(0);
   for (const project of await page.locator("article.project").all()) {
     await expect(project.locator("a")).toHaveCount(1);
-    await expect(project.locator("a")).toHaveClass("project-open");
+    await expect(project.locator("a")).toHaveClass("project-visit");
   }
   await expect(
     page.locator(".project-grid .weather img"),
@@ -450,10 +450,10 @@ test("navigation is quiet and each project has exactly one CTA", async ({
   for (const project of await page.locator("article.project").all()) {
     const name = await project.locator(".project-name-desktop").innerText();
     await page.locator(".folio-index").getByRole("button", {name, exact:true}).click();
-    await expect(project.locator("a.project-open")).toBeVisible();
-    await expect(project.locator(".project-cta-label-mobile")).toBeVisible();
+    await expect(project.locator("a.project-visit")).toBeVisible();
+    await expect(project.locator(".project-visit")).not.toBeEmpty();
     await expect(
-      project.locator(".project-open-icon svg.direction-arrow"),
+      project.locator(".project-visit svg.direction-arrow"),
     ).toBeHidden();
   }
   const footer = page.locator(".footer-copyright");
@@ -478,13 +478,13 @@ test("tablet actions show their labels and mobile footer keeps the reference rhy
 
   const tabletAction = page.locator(".project-grid > article").first();
   await expect(
-    tabletAction.locator(".project-cta-label-circle-desktop"),
+    tabletAction.locator(".project-visit"),
   ).toBeVisible();
   await expect(
-    tabletAction.locator(".project-cta-label-circle-desktop"),
-  ).toHaveText("View");
+    tabletAction.locator(".project-visit"),
+  ).toHaveText("Visit website");
   await expect(
-    tabletAction.locator(".project-open-icon .direction-arrow"),
+    tabletAction.locator(".project-visit .direction-arrow"),
   ).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -600,7 +600,6 @@ test("documentation and poetry extend the editorial portfolio", async ({
     .locator(".section-kicker > span:first-child")
     .allTextContents();
   expect(sectionKickers).toEqual([
-    "01 / Selected work",
     "II / Documentation",
     "The person behind the work",
     "Selected poetry",
@@ -786,7 +785,7 @@ for (const width of [390,1440]) {
     await page.goto("/#documentation");
     const chapters = page.locator(".manual details");
     await expect(chapters).toHaveCount(3);
-    for (const [i,slug] of ["cedius-developer-docs","erc20-escrow-smart-contract-docs","harmattan-developer-product-guide"].entries()) {
+    for (const [i,slug] of ["erc20-escrow-smart-contract-docs","cedius-developer-docs","harmattan-developer-product-guide"].entries()) {
       const chapter=chapters.nth(i);
       if (i) await chapter.locator("summary").click();
       await expect(page.locator(".manual [open]")).toHaveCount(1);
@@ -992,4 +991,38 @@ test("About navigation opens the profile directly from home and poetry", async (
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.locator(".bio-lead")).toBeInViewport();
   }
+});
+
+test("the profile menu opens Philosophy and the type study works on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 355, height: 780 });
+  await page.goto("/about");
+  await page.locator(".menu-toggle").click();
+  await page.locator('#navigation a[href="/philosophy"]').click();
+  await expect(page.locator(".philosophy h1")).toBeVisible();
+  for (const name of ["Minimalist", "Neo-brutalist", "Editorial"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator(".specimen")).toHaveAttribute("data-style", name);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test("phone hero contains the planet and documentation scrolls without masking text", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "dark" });
+  await page.goto("/#top");
+  await expect(page.locator("#work .section-kicker")).toHaveCount(0);
+  for (const width of [320, 355, 390, 430]) {
+    await page.setViewportSize({ width, height: 820 });
+    const planet = page.locator(".hero-planet-dark");
+    await expect(planet).toBeVisible();
+    expect(await planet.evaluate((el) =>
+      el.getBoundingClientRect().bottom <= el.closest(".hero")!.getBoundingClientRect().bottom
+    )).toBe(true);
+  }
+  const heading = page.locator(".documentation-heading");
+  for (const top of [620, 210, 560]) {
+    await page.locator("#documentation").evaluate((el, offset) =>
+      window.scrollBy({top: el.getBoundingClientRect().top - offset, behavior: "instant"}), top);
+    await expect(heading).toHaveCSS("clip-path", "none");
+  }
+  await expect(heading).toHaveCSS("opacity", "1");
 });

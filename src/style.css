@@ -3401,9 +3401,7 @@ a.documentation-cta {
   overflow: hidden;
   padding-top: 76px;
   padding-bottom: 18px;
-  background:
-    radial-gradient(ellipse 54% 22% at 48% 100%, rgba(194, 24, 91, 0.035), transparent 72%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .contact .section-kicker {
@@ -3592,10 +3590,7 @@ a.documentation-cta {
 :root[data-theme="dark"] .contact {
   --contact-curve-color: var(--night-cyan);
   --contact-curve-glow: rgba(110, 221, 212, 0.34);
-  background:
-    radial-gradient(ellipse 58% 25% at 48% 100%, rgba(110, 221, 212, 0.055), transparent 72%),
-    radial-gradient(circle at 87% 16%, rgba(110, 221, 212, 0.025), transparent 26%),
-    #06191c;
+  background: var(--paper);
 }
 
 :root[data-theme="dark"] .contact .section-kicker::before {

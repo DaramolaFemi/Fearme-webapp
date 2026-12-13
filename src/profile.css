@@ -1,10 +1,3 @@
-.bio-header {
-  gap: clamp(16px, 3vw, 40px);
-  font-size: 13px;
-}
-.bio-header .wordmark {
-  margin-right: auto;
-}
 .bio,
 .manual {
   --signal: var(--accent);
@@ -164,22 +157,47 @@
   margin: 0;
 }
 .bio-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px 12px;
+  margin: 0 0 56px;
+}
+.bio-links a {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  font:
+    clamp(23px, 3vw, 44px)/1.1 "Instrument Serif",
+    serif;
+  text-decoration: none;
+}
+.bio-links small {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  border-top: 1px solid var(--line);
-  padding: 32px 0;
-  font-size: 15px;
+  align-items: center;
+  gap: 12px;
+  color: var(--signal);
+  font:
+    11px "IBM Plex Mono",
+    monospace;
 }
-.bio-links a,
-.bio-header a:nth-child(2) {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--line);
+.bio-links small::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: currentColor;
 }
-.bio-links a:hover,
-.bio-header a:nth-child(2):hover {
-  text-decoration-color: currentColor;
+.bio-links a:is(:hover, :focus-visible) {
+  color: var(--signal);
+}
+@media (max-width: 760px) {
+  .bio-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 365px) {
+  .bio-links a {
+    font-size: 21px;
+  }
 }
 .about-copy .bio-more {
   display: block;
@@ -191,13 +209,6 @@
   border-bottom: 1px solid var(--accent);
 }
 @media (max-width: 760px) {
-  .bio-header .logo {
-    width: clamp(78px, 25vw, 116px);
-  }
-  .bio-header {
-    gap: 12px;
-    font-size: 12px;
-  }
   .bio {
     width: calc(100% - 48px);
   }
@@ -504,7 +515,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .manual li:first-child details[open] path {
+  .manual li:nth-child(2) details[open] path {
     animation:
       trace 1.6s ease-out,
       breathe 5s ease-in-out var(--phase) infinite alternate;
@@ -928,5 +939,165 @@
   }
   .site-footer-shell .footer .footer-copyright {
     grid-area: copyright;
+  }
+}
+
+.philosophy {
+  --signal: var(--accent);
+  width: min(90%, 1160px);
+  margin: auto;
+  padding: clamp(60px, 9vw, 140px) 0;
+}
+:root[data-theme="dark"] .philosophy {
+  --signal: var(--night-cyan);
+}
+.essay-opening {
+  margin-bottom: clamp(64px, 9vw, 138px);
+}
+.philosophy .essay-opening h1 {
+  font:
+    400 clamp(36px, 7.7vw, 116px)/1.02 "Instrument Serif",
+    serif;
+  letter-spacing: -0.025em;
+  margin: 32px 0;
+  text-wrap: balance;
+  white-space: normal;
+}
+.philosophy .essay-opening h1 em,
+.philosophy h2 em,
+.essay-link em {
+  color: var(--signal);
+}
+.essay-opening > p:last-child {
+  font:
+    400 clamp(18px, 2vw, 26px)/1.48 "IBM Plex Sans",
+    sans-serif;
+  max-width: 40ch;
+}
+.philosophy section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: clamp(36px, 5vw, 78px) 0;
+  border-top: 1px solid var(--line);
+}
+.philosophy section h2 {
+  font:
+    500 13px/1.5 "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 5px 0;
+}
+.philosophy section p {
+  font:
+    400 clamp(16px, 1.45vw, 21px)/1.8 Literata,
+    serif;
+  max-width: 56ch;
+  margin: 0;
+}
+.philosophy section p + p {
+  margin-top: 1.2em;
+}
+.essay-link {
+  display: block;
+  width: fit-content;
+  font:
+    clamp(27px, 3vw, 44px)/1.22 "Instrument Serif",
+    serif;
+  border-bottom: 1px solid var(--signal);
+  margin: 36px 0 0;
+  padding-bottom: 6px;
+}
+.bio > .essay-link {
+  margin: 0 auto 8vw;
+}
+.type-study {
+  margin: 0 0 clamp(42px, 6vw, 80px);
+}
+.type-options {
+  display: flex;
+  gap: clamp(12px, 4vw, 52px);
+  justify-content: center;
+}
+.type-options button {
+  font:
+    400 clamp(12px, 1.25vw, 17px) "IBM Plex Sans",
+    sans-serif;
+  color: inherit;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  padding: 14px 0;
+}
+.type-options button[aria-pressed="true"] {
+  color: var(--signal);
+  border-color: currentColor;
+}
+.specimen {
+  background: var(--ink);
+  color: var(--paper);
+  height: clamp(205px, 34vw, 430px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font:
+    400 clamp(54px, 10vw, 146px)/0.82 "Instrument Serif",
+    serif;
+  letter-spacing: -0.035em;
+}
+.specimen em {
+  display: block;
+}
+.specimen[data-style="Minimalist"] {
+  font:
+    400 clamp(22px, 5vw, 70px)/1.2 "DM Sans",
+    sans-serif;
+}
+.specimen[data-style="Minimalist"] em {
+  display: inline;
+  font-style: normal;
+}
+.specimen[data-style="Neo-brutalist"] {
+  background: var(--signal);
+  color: white;
+  font:
+    900 clamp(43px, 9.5vw, 132px)/0.89 Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+:root[data-theme="dark"] .specimen[data-style="Neo-brutalist"] {
+  color: var(--paper);
+}
+.specimen[data-style="Neo-brutalist"] em {
+  font-style: normal;
+}
+.type-study figcaption {
+  max-width: 58ch;
+  margin: 20px auto 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 700px) {
+  .philosophy {
+    width: calc(100% - 48px);
+  }
+  .philosophy section {
+    grid-template-columns: 1fr;
+  }
+  .philosophy .essay-opening h1 {
+    font-size: 10vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .specimen > div {
+    animation: proof 0.6s ease-out;
+  }
+  @keyframes proof {
+    from {
+      opacity: 0.25;
+      transform: translateY(7px);
+    }
   }
 }

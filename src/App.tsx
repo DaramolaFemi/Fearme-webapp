@@ -1,13 +1,11 @@
 import { Flourish, PracticeMark } from "./components/PracticeArt";
 import ProjectCarousel from "./components/ProjectCarousel";
-import Arrow from "./components/Arrow";
+import PortfolioHeader from "./components/PortfolioHeader";
 import ScrollReveal, { ReadingProgress } from "./components/ScrollReveal";
 import { useDesktopMotion } from "./hooks/useDesktopMotion";
 import GameplayPreview from "./components/GameplayPreview";
 import Logo from "./components/Logo";
 import PortfolioFooter from "./components/PortfolioFooter";
-import ThemeToggle from "./components/ThemeToggle";
-import LanguageSwitcher from "./components/LanguageSwitcher";
 import {
   featuredProjects,
   filters,
@@ -17,7 +15,7 @@ import {
 import Contact from "./components/Contact";
 import DocumentationSection from "./components/DocumentationSection";
 import PoetrySection from "./components/PoetrySection";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useMemo, useState, type CSSProperties } from "react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import { shouldRestoreReloadScroll } from "./utils/navigation";
 import heroPlanetDataUri from "./assets/celestial/planet";
@@ -33,7 +31,7 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({ project, offset, select }: ProjectCardProps) {
-  const { translate } = useLanguage();
+  const { translate, locale } = useLanguage();
   const destination = project.caseStudyPath || project.href || "#contact";
   const external = !project.caseStudyPath && Boolean(project.href);
   const actionLabel = project.ctaLabel
@@ -122,29 +120,22 @@ function ProjectCard({ project, offset, select }: ProjectCardProps) {
         )}
       </div>
       <div className="project-card-body" inert={offset !== 0}>
-        <div className="project-heading">
-          <h3>
-            <span className="project-number">{project.id}</span>
-            <span className="project-name-desktop">{project.name}</span>
-            <span className="project-name-mobile">
-              {project.mobileName || project.name}
-            </span>
-          </h3>
+        <div className="plate-title">
           <span>{translate(project.type)}</span>
+          <h3>
+            <span className="project-name-desktop">{project.name}</span>
+            <span className="project-name-mobile">{project.mobileName || project.name}</span>
+          </h3>
+          <small>{translate(project.statusLabel || (project.href ? "Live project" : "In development, not yet hosted"))}</small>
         </div>
-        <p className="project-status">
-          {translate(project.statusLabel || (project.href ? "Live project" : "In development, not yet hosted"))}
-        </p>
-        <h4>{translate(project.subtitle)}</h4>
-        <p>{translate(project.description)}</p>
-        <div className="project-card-footer">
-          <div className="tags">
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
+        <div className="plate-note">
+          <h4>{translate(project.subtitle)}</h4>
+          <p>{translate(project.description)}</p>
+          <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+        </div>
+        <div className="plate-action">
           <a
-            className="project-open"
+            className="project-visit"
             href={destination}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
@@ -156,13 +147,7 @@ function ProjectCard({ project, offset, select }: ProjectCardProps) {
                   : `Request a walkthrough of ${project.name}`
             }
           >
-            <span className="project-open-icon" aria-hidden="true">
-              <Arrow />
-              <span className="project-cta-label-mobile">{actionLabel}</span>
-              <span className="project-cta-label-circle-desktop">
-                {actionLabel}
-              </span>
-            </span>
+            {locale === "en" ? (project.caseStudyPath ? "Read case study" : project.href ? "Visit website" : "Request a demo") : actionLabel}
           </a>
         </div>
       </div>
@@ -176,14 +161,12 @@ function renderProject(project: Project, offset: number, select: () => void) {
 
 export default function App() {
   const { translate, locale } = useLanguage();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All work");
   const selection = useMemo(() => allProjects.filter(
     (p) => filter === "All work" || p.category === filter,
   ), [filter]);
   const reduced = useReducedMotion();
   const desktopMotion = useDesktopMotion();
-  const menuButton = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     let cancelled = false;
     const preserveReloadPosition = shouldRestoreReloadScroll();
@@ -210,64 +193,13 @@ export default function App() {
       window.removeEventListener("hashchange", landOnSection);
     };
   }, []);
-  useEffect(() => {
-    function close(event: KeyboardEvent) {
-      if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [menuOpen]);
   return (
     <MotionConfig reducedMotion="user">
       <ReadingProgress />
       <a className="skip-link" href="#main">
         {translate("Skip to content")}
       </a>
-      <header className="header">
-        <a href="#top" className="wordmark" aria-label="Femi: home">
-          <Logo />
-        </a>
-        <nav
-          aria-label="Main navigation"
-          id="navigation"
-          className={menuOpen ? "nav open" : "nav"}
-        >
-          {[
-            ["Work", "#work"],
-            ["Documentation", "#documentation"],
-            ["Poetry", "#poetry"],
-            ["About", "/about"],
-            ["Contact", "#contact"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)}>
-              {translate(label)}
-            </a>
-          ))}
-          <a
-            className="resume"
-            href="/Images/CV.pdf"
-            download="Daramola-Femi-CV.pdf"
-          >
-            {translate("Download résumé (PDF)")} <Arrow direction="down" />
-          </a>
-          <LanguageSwitcher />
-        </nav>
-        <div className="header-controls">
-          <ThemeToggle />
-          <button
-            ref={menuButton}
-            className="menu-toggle"
-            aria-controls="navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {translate(menuOpen ? "Close" : "Menu")}
-          </button>
-        </div>
-      </header>
+      <PortfolioHeader home />
       <main id="main">
         <section id="top" className="hero section-pad">
           <div className="hero-celestial" aria-hidden="true">
@@ -514,10 +446,6 @@ export default function App() {
           </div>
         </section>
         <section id="work" className="work section-pad">
-          <div className="section-kicker">
-            <span>01 / {translate("Selected work")}</span>
-            <span>{translate("Ideas, made tangible")}</span>
-          </div>
           <ScrollReveal className="section-heading">
             <h2>
               {translate("A few things")}

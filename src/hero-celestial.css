@@ -513,6 +513,9 @@
 }
 
 @media (max-width: 600px) {
+  .hero {
+    min-height: 474px;
+  }
   .hero-celestial {
     height: 520px;
     bottom: auto;

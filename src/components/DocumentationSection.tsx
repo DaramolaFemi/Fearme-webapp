@@ -122,12 +122,12 @@ export default function DocumentationSection() {
                     stroke="currentColor"
                     strokeWidth=".9"
                   >
-                    {index === 1 ? (
+                    {index === 0 ? (
                       <Escrow />
                     ) : (
                       Array.from({ length: 32 }, (_, n) => {
                         const t = n / 31;
-                        if (index === 0)
+                        if (index === 1)
                           return (
                             <path
                               key={n}

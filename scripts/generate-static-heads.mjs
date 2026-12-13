@@ -20,6 +20,11 @@ const routes = [
       "Daramola Femi is a software engineer, technical writer, and poet based in Africa. Explore his software projects, documentation, and poetry.",
   },
   {
+    path: "/philosophy",
+    title: "Philosophy | Daramola Femi",
+    description: "Daramola Femi on choosing typography, designing for real people and finding the right visual language for a brand through editorial design, minimalism and neo-brutalism.",
+  },
+  {
     path: "/about",
     title: "About Femi | Daramola Femi",
     description: "Daramola Femi on the pursuit of perfection, the habit of revision and the connections between software engineering, technical writing and poetry.",
@@ -201,6 +206,15 @@ for (const page of routes) {
       description: page.description,
       mainEntity: author,
       isPartOf: { "@id": "https://fearme.xyz/#website" },
+      inLanguage: "en",
+    });
+  } else if (page.path === "/philosophy") {
+    graph["@graph"].push({
+      "@type": "Article",
+      headline: "Design philosophy",
+      author,
+      url,
+      description: page.description,
       inLanguage: "en",
     });
   } else if (isPublications) {

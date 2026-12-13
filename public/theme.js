@@ -34,8 +34,8 @@ document.documentElement.dataset.edition = path.startsWith("/poetry/")
   ? "poem"
   : path.startsWith("/work/")
     ? path.slice(6)
-    : path === "/about"
-      ? "about"
+    : path === "/about" || path === "/philosophy"
+      ? path.slice(1)
       : path === "/publications"
         ? "credits"
         : "home";

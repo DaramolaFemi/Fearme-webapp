@@ -24,36 +24,37 @@
 .folio-turn {
   flex: 0 0 44px;
 }
-.folio-turn::before {
-  content: "";
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-}
+/* Paired page edges, with the leading leaf folded toward the next plate. */
+.folio-turn::before,
 .folio-turn::after {
   content: "";
   position: absolute;
-  width: 18px;
-  height: 12px;
+  width: 10px;
+  height: 16px;
   background: currentColor;
-  clip-path: polygon(
-    0 44%,
-    85% 44%,
-    57% 7%,
-    62% 0,
-    100% 50%,
-    62% 100%,
-    57% 93%,
-    85% 56%,
-    0 56%
-  );
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 0 86%, 73% 50%, 0 14%);
 }
-.folio-turn:first-child::after {
-  transform: rotate(180deg);
+.folio-turn::before {
+  opacity: 0.42;
+  margin-right: 7px;
 }
-.folio-turn:is(:hover, :focus-visible)::before {
-  border-color: currentColor;
+.folio-turn::after {
+  margin-left: 7px;
+}
+.folio-turn:first-child {
+  transform: scaleX(-1);
+}
+.folio-turn:is(:hover, :focus-visible)::after {
+  translate: 3px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-turn::after {
+    transition: translate 0.35s ease;
+  }
+  :root[data-edition="philosophy"] {
+    --entrance: uncover;
+    --duration: 1s;
+  }
 }
 .folio-index {
   flex: 1;
@@ -301,8 +302,7 @@
     transform-origin: right top;
     animation: turn-page 1s ease-in reverse backwards;
   }
-  .leaf:is(.documentation, .poetry)
-    > :is(.documentation-heading, .poetry-intro, .section-kicker) {
+  .leaf.poetry > :is(.poetry-intro, .section-kicker) {
     translate: calc(-1 * var(--lift)) 0;
     clip-path: inset(-1em calc(var(--bend, 0) * 74%) -1em -1em);
     opacity: calc(1 - var(--bend, 0) * 0.7);
@@ -465,83 +465,122 @@
   border-bottom: 1px solid var(--line);
 }
 .folio .project-card-body {
-  width: min(100%, 780px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: min(100%, 850px);
   margin: 0 auto;
-  align-items: center;
-  text-align: center;
-  padding: 82px 0 20px;
+  gap: 24px 7%;
+  align-content: start;
+  align-items: start;
+  text-align: left;
+  padding: 100px 0 20px;
   pointer-events: auto;
+  --print: var(--accent);
+}
+:root[data-theme="dark"] .folio .project-card-body {
+  --print: var(--night-cyan);
 }
 .folio .project:only-child .project-card-body {
-  padding-top: 0;
+  padding-top: 12px;
 }
 .folio .project-card-body[inert] {
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
 }
-.folio .project .project-heading {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-}
-.folio .project .project-heading h3 {
+.plate-title > span,
+.plate-note ul {
   font:
-    400 clamp(48px, 6.3vw, 106px)/1 "Instrument Serif",
-    serif;
-  letter-spacing: -0.035em;
-}
-.folio .project-number {
-  display: none;
-}
-.folio .project .project-heading > span {
-  font:
-    11px/1.3 "IBM Plex Mono",
+    11px/1.6 "IBM Plex Mono",
     monospace;
+}
+.plate-title > span {
+  color: var(--print);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+  letter-spacing: 0.08em;
 }
-.folio .project .project-status {
-  margin: 10px 0 16px;
-  font-size: 11px;
-}
-.folio .project h4 {
+.work .folio .project .plate-title h3 {
   font:
-    italic 27px/1.2 "Instrument Serif",
+    400 clamp(42px, 4.4vw, 68px)/1.02 "Instrument Serif",
     serif;
-  margin-bottom: 10px;
+  letter-spacing: -0.025em;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
 }
-.work .folio .project .project-card-body > p:not(.project-status) {
-  max-width: 55ch;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0 auto;
+.plate-title small {
+  font-size: 12px;
+  color: var(--muted);
 }
-.folio .project .project-card-footer {
-  width: min(100%, 560px);
-  align-items: center;
-  margin: 18px auto 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.work .folio .project-card-footer .tags span {
-  background: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  min-height: 0;
+.work .folio .project .plate-note h4 {
   font:
-    10px/1.5 "IBM Plex Mono",
-    monospace;
+    italic 30px/1.15 "Instrument Serif",
+    serif;
+  margin: 0 0 10px;
 }
-.folio .tags span:not(:last-child)::after {
-  content: " /" !important;
-  color: var(--accent);
+.work .folio .project .plate-note p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+  color: var(--muted);
 }
-.folio .project-open:focus-visible {
-  outline-offset: -2px;
+.plate-note ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  list-style: none;
+  margin: 16px 0 0;
+}
+.plate-note li:not(:last-child)::after {
+  content: " /";
+  color: var(--print);
+}
+.plate-action {
+  grid-area: 2 / 1;
+  align-self: end;
+}
+.plate-note {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.project-visit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: min(100%, 240px);
+  padding: 12px 18px;
+  min-height: 48px;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    500 14px/1.25 "IBM Plex Sans",
+    sans-serif;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.project-visit::after {
+  content: "";
+  width: 10px;
+  height: 16px;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    currentColor 30% 45%,
+    transparent 45% 55%,
+    currentColor 55% 70%,
+    transparent 70%
+  );
+}
+.project-visit:is(:hover, :focus-visible) {
+  background: var(--print);
+  color: white;
+}
+:root[data-theme="dark"] .project-visit:is(:hover, :focus-visible) {
+  color: var(--paper);
+}
+.project-visit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
 }
 @media (max-width: 800px) {
   .folio {
@@ -563,49 +602,40 @@
     box-shadow: none;
   }
   .folio .project-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 82px 0 0;
+  }
+  .plate-title {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) fit-content(43%);
-    align-content: start;
-    align-items: baseline;
-    column-gap: 10px;
-    text-align: left;
-    padding: 76px 0 0;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
   }
-  .folio .project .project-heading {
-    display: contents;
+  .plate-title small {
+    grid-area: 1 / 2;
+    max-width: 38vw;
+    text-align: right;
   }
-  .folio .project .project-heading h3,
-  .folio
-    .project-card-body
-    > :is(h4, p:not(.project-status), .project-card-footer) {
-    grid-column: 1 / -1;
-  }
-  .folio .project .project-heading h3 {
-    margin: 10px 0 14px;
-    font-size: clamp(37px, 11vw, 58px);
-  }
-  .folio .project .project-heading > span {
-    grid-area: 1 / 1;
-    text-align: left;
+  .work .folio .project .plate-title h3 {
+    grid-column: 1/-1;
     margin: 0;
+    font-size: clamp(39px, 11vw, 56px);
+  }
+  .plate-title > span {
     font-size: 10px;
   }
-  .folio .project .project-status {
-    grid-area: 1 / 2;
-    text-align: right;
-    margin: 0;
+  .work .folio .project .plate-note h4 {
+    font-size: 25px;
   }
-  .folio .project h4 {
-    font-size: 23px;
-    text-wrap: balance;
+  .plate-action {
+    align-self: start;
+    width: clamp(158px, 47vw, 240px);
   }
-  .work .folio .project .project-card-body > p:not(.project-status) {
-    font-size: 14px;
-    margin: 0;
-    max-width: 100%;
-  }
-  .folio .project .project-card-footer {
-    width: 100%;
+  .plate-note ul {
+    font-size: 10px;
   }
   .folio .project .project-card-body[inert] {
     height: 0;
