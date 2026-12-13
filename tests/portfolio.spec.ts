@@ -151,7 +151,7 @@ test("contact and footer use the authored curve in both themes", async ({
     await page.goto("/#contact");
 
     const curve = page.locator(".footer-curve");
-    const path = curve.locator("path");
+    const path = curve.locator("path[vector-effect]");
     const form = page.locator("#contact form");
     const footer = page.locator(".footer");
 
@@ -499,7 +499,12 @@ test("tablet actions show their labels and mobile footer keeps the reference rhy
     "white-space",
     "nowrap",
   );
-  await expect(footer.locator(".footer-socials a")).toHaveCount(4);
+  const icons = footer.locator(".footer-socials a[aria-label] svg");
+  await expect(icons).toHaveCount(4);
+  const positions = await icons.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().top),
+  );
+  expect(new Set(positions).size).toBe(1);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -578,7 +583,7 @@ test("documentation and poetry extend the editorial portfolio", async ({
   ]) {
     await expect(
       navigation.getByRole("link", { name: section, exact: true }),
-    ).toHaveAttribute("href", `#${section.toLowerCase()}`);
+    ).toHaveAttribute("href", section === "About" ? "/about" : `#${section.toLowerCase()}`);
   }
 
   await expect(page.locator("#documentation")).toContainText(
@@ -971,4 +976,16 @@ test("poem ambience respects mute and the book turns back", async ({ page }) => 
   await page.locator(".poem-back").click();
   await expect(page.locator("html")).toHaveAttribute("data-reverse");
   await expect(page.locator("#poetry")).toBeInViewport();
+});
+
+test("About navigation opens the profile directly from home and poetry", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const url of ["/", "/poetry/the-boy-who-writes"]) {
+    await page.goto(url);
+    const link = page.locator('nav.nav a[href="/about"]');
+    await link.click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.locator(".bio-lead")).toBeInViewport();
+  }
 });

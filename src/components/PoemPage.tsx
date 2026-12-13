@@ -106,7 +106,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
             ["Work", "/#work"],
             ["Documentation", "/#documentation"],
             ["Poetry", "/#poetry"],
-            ["About", "/#about"],
+            ["About", "/about"],
           ].map(([label, href]) => (
             <a
               key={href}

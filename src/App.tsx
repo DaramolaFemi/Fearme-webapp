@@ -1,3 +1,4 @@
+import { Flourish, PracticeMark } from "./components/PracticeArt";
 import ProjectCarousel from "./components/ProjectCarousel";
 import Arrow from "./components/Arrow";
 import ScrollReveal, { ReadingProgress } from "./components/ScrollReveal";
@@ -238,7 +239,7 @@ export default function App() {
             ["Work", "#work"],
             ["Documentation", "#documentation"],
             ["Poetry", "#poetry"],
-            ["About", "#about"],
+            ["About", "/about"],
             ["Contact", "#contact"],
           ].map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>
@@ -559,7 +560,8 @@ export default function App() {
             <span>{translate("Craft, with a point of view")}</span>
           </div>
           <div className="about-grid">
-            <div>
+            <div className="about-inscription">
+              <Flourish />
               <h2>
                 {translate("An engineer’s mind.")}
                 <br />{translate("A writer’s")} <em>{translate("instinct.")}</em>
@@ -578,18 +580,20 @@ export default function App() {
               <p>
                 {translate("I want the things I build to be useful long after the first impression. Thoughtful decisions. Clear language. Details that hold up in everyday use.")}
               </p>
-              <a className="bio-more" href="/about">{translate("More about Femi")}</a>
-              <a
-                className="text-link"
-                href="/Images/CV.pdf"
-                download="Daramola-Femi-CV.pdf"
-              >
-                <span>{translate("A closer look at my experience")}</span>
-                <span className="experience-download-cue" aria-hidden="true">
-                  <i />
-                  <small>{translate("PDF / download")}</small>
-                </span>
-              </a>
+              <div className="about-actions">
+                <a className="bio-more" href="/about">{translate("More about Femi")}</a>
+                <a
+                  className="text-link"
+                  href="/Images/CV.pdf"
+                  download="Daramola-Femi-CV.pdf"
+                >
+                  <span>{translate("A closer look at my experience")}</span>
+                  <span className="experience-download-cue" aria-hidden="true">
+                    <i />
+                    <small>{translate("PDF / download")}</small>
+                  </span>
+                </a>
+              </div>
             </ScrollReveal>
           </div>
           <div className="capabilities">
@@ -612,8 +616,9 @@ export default function App() {
                 text: translate("Browser games, Web3, and the ideas that teach you something by asking you to build them."),
                 tools: "JavaScript / Solidity / Interaction design",
               },
-            ].map((item) => (
+            ].map((item, index) => (
               <ScrollReveal key={item.title} delay={0.08}>
+                <PracticeMark index={index} />
                 <h3>
                   {item.title} <em>{item.emphasis}</em>
                 </h3>
