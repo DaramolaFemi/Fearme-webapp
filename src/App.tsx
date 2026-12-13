@@ -16,7 +16,7 @@ import {
 import Contact from "./components/Contact";
 import DocumentationSection from "./components/DocumentationSection";
 import PoetrySection from "./components/PoetrySection";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import { shouldRestoreReloadScroll } from "./utils/navigation";
 import heroPlanetDataUri from "./assets/celestial/planet";
@@ -25,11 +25,11 @@ import { useLanguage } from "./i18n";
 
 type ProjectCardProps = {
   project: Project;
-  reduced: boolean | null;
-  desktopMotion: boolean;
+  offset: number;
+  select: () => void;
 };
 
-function ProjectCard({ project, reduced, desktopMotion }: ProjectCardProps) {
+function ProjectCard({ project, offset, select }: ProjectCardProps) {
   const { translate } = useLanguage();
   const destination = project.caseStudyPath || project.href || "#contact";
   const external = !project.caseStudyPath && Boolean(project.href);
@@ -40,18 +40,15 @@ function ProjectCard({ project, reduced, desktopMotion }: ProjectCardProps) {
       : translate("Request");
 
   return (
-    <motion.article
+    <article
       className={`project ${project.theme}${project.preview ? " has-preview" : ""}`}
       id={`project-${project.theme}`}
-      initial={reduced ? false : { opacity: 0, y: desktopMotion ? 48 : 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: desktopMotion ? 0.8 : 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      viewport={{ once: true, amount: 0.08 }}
+      data-offset={offset}
     >
-      <div className="project-visual">
+      <div className="project-visual" onDragStart={(e) => e.preventDefault()}>
+        {offset !== 0 && (
+          <button className="select-preview" tabIndex={-1} aria-label={project.name} onClick={select} />
+        )}
         <picture>
           {project.mobileImage && (
             <source media="(max-width: 600px)" srcSet={project.mobileImage} />
@@ -116,11 +113,12 @@ function ProjectCard({ project, reduced, desktopMotion }: ProjectCardProps) {
           <GameplayPreview
             src={project.preview}
             poster={project.image}
+            active={offset === 0}
             autoplayInView={project.previewAutoplay}
           />
         )}
       </div>
-      <div className="project-card-body">
+      <div className="project-card-body" inert={offset !== 0}>
         <div className="project-heading">
           <h3>
             <span className="project-number">{project.id}</span>
@@ -165,17 +163,21 @@ function ProjectCard({ project, reduced, desktopMotion }: ProjectCardProps) {
           </a>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
+}
+
+function renderProject(project: Project, offset: number, select: () => void) {
+  return <ProjectCard key={project.id} project={project} offset={offset} select={select} />;
 }
 
 export default function App() {
   const { translate, locale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All work");
-  const selection = featuredProjects.filter(
+  const selection = useMemo(() => featuredProjects.filter(
     (p) => filter === "All work" || p.category === filter,
-  );
+  ), [filter]);
   const [projectLabOpen, setProjectLabOpen] = useState(false);
   const reduced = useReducedMotion();
   const desktopMotion = useDesktopMotion();
@@ -552,14 +554,7 @@ export default function App() {
             ))}
           </div>
           <ProjectCarousel projects={selection} key={filter}>
-            {selection.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  reduced={reduced}
-                  desktopMotion={desktopMotion}
-                />
-              ))}
+            {renderProject}
           </ProjectCarousel>
           <div className="project-lab">
             <button
@@ -593,14 +588,7 @@ export default function App() {
             >
               {projectLabOpen && (
                 <ProjectCarousel projects={projectLabProjects} lab>
-                  {projectLabProjects.map((project) => (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      reduced={reduced}
-                      desktopMotion={desktopMotion}
-                    />
-                  ))}
+                  {renderProject}
                 </ProjectCarousel>
               )}
             </div>

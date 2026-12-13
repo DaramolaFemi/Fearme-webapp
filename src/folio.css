@@ -51,123 +51,6 @@
   height: 1px;
   overflow: hidden;
 }
-.folio :is(.project-grid, .project-lab-grid) {
-  position: relative;
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  margin: 0;
-  padding: 0;
-}
-.folio .project {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  border-radius: 0;
-  border-inline: 0;
-  box-shadow: none;
-}
-.folio .project .project-heading h3 {
-  font:
-    400 clamp(36px, 3.8vw, 72px)/1 "Instrument Serif",
-    serif;
-  letter-spacing: -0.025em;
-}
-.folio .project-number {
-  display: none;
-}
-.folio .project .project-card-footer .tags span {
-  background: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  min-height: 0;
-  font:
-    10px/1.5 "IBM Plex Mono",
-    monospace;
-}
-.folio .tags span:not(:last-child)::after {
-  content: " /" !important;
-  color: var(--accent);
-}
-.folio .project .project-card-body > p:not(.project-status) {
-  font-size: 14px;
-  line-height: 1.6;
-}
-.folio .project .project-card-body {
-  padding: 22px 2px;
-}
-.folio .project .project-heading {
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-.folio .project .project-heading > span {
-  text-align: left;
-}
-.folio .project .project-open:focus-visible {
-  outline-offset: -2px;
-}
-@media (min-width: 901px) {
-  .folio .project {
-    display: grid;
-    grid-template-columns: 60% 40%;
-    align-items: center;
-    background: var(--panel);
-  }
-  .folio .project .project-card-body {
-    height: 100%;
-    background: var(--paper);
-    padding: clamp(22px, 3vw, 58px);
-    padding-right: 6px;
-  }
-  .work .folio .project .project-visual {
-    width: 100%;
-    aspect-ratio: 1.72;
-    border: none;
-  }
-  .folio .project .project-heading {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 22px;
-  }
-  .folio .project .project-heading > span {
-    font:
-      11px "IBM Plex Mono",
-      monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-  .folio .project .project-status {
-    margin-bottom: clamp(16px, 2vw, 40px);
-  }
-  .folio .project h4 {
-    font-size: 16px;
-  }
-}
-@media (max-width: 900px) {
-  .work .folio .project .project-visual {
-    aspect-ratio: 1.65;
-  }
-  .folio-controls button {
-    font-size: 20px;
-  }
-  .folio-index button {
-    font-size: 11px;
-    width: clamp(26px, 8vw, 44px);
-  }
-  .folio .project .project-card-body > p:not(.project-status) {
-    font-size: 13px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .folio :is(.project-grid, .project-lab-grid) {
-    scroll-behavior: smooth;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   [data-cover] .front-cover {
     display: grid;
@@ -227,62 +110,6 @@
       visibility: hidden;
     }
   }
-  .print-tiles,
-  .print-line {
-    position: relative;
-  }
-  :is(.print-line, .print-tiles).in-print::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    pointer-events: none;
-    height: 2px;
-    background: var(--accent);
-    transform-origin: right;
-    animation: ink-rule 1.15s cubic-bezier(0.22, 0.7, 0.25, 1) both;
-  }
-  .print-tiles.in-print::after {
-    height: clamp(24px, 4vw, 60px);
-    --unit: clamp(12px, 2vw, 30px);
-    background: conic-gradient(
-        from 90deg,
-        var(--accent) 25%,
-        transparent 0 50%,
-        var(--accent) 0 75%,
-        transparent 0
-      )
-      0 0 / calc(2 * var(--unit)) calc(2 * var(--unit));
-    transform-origin: bottom left;
-    top: auto;
-    bottom: 100%;
-    animation-name: ink-tiles;
-  }
-  @keyframes ink-rule {
-    0% {
-      transform: scaleX(0);
-    }
-    68% {
-      transform: scaleX(1);
-    }
-    100% {
-      transform: scaleX(1);
-      opacity: 0;
-    }
-  }
-  @keyframes ink-tiles {
-    0% {
-      clip-path: inset(0 100% 0 0);
-    }
-    50% {
-      clip-path: inset(0);
-      transform: scaleY(1);
-    }
-    100% {
-      clip-path: inset(0 0 0 100%);
-      transform: scaleY(0.05);
-      opacity: 0;
-    }
-  }
   @view-transition {
     navigation: auto;
   }
@@ -337,18 +164,315 @@
   }
 }
 
-.folio .project.flux-form .project-visual :is(img, video) {
-  object-fit: contain;
-  object-position: center;
-}
-.work .folio .project.flux-form .project-visual {
-  aspect-ratio: 1280/654;
-}
-
 :root[data-theme="dark"] .folio-controls button:is(:hover, [aria-current]),
 :root[data-theme="dark"] .folio .project .project-heading > span {
   color: var(--night-cyan);
 }
 :root[data-theme="dark"] .folio-index button::after {
   background: var(--night-cyan);
+}
+
+.folio {
+  --plate: min(42vw, 700px);
+  --rise: calc(var(--plate) * 0.19);
+  --image-height: calc(var(--plate) * 0.525);
+  --stage: calc(var(--image-height) + 2 * var(--rise));
+  --turn: cubic-bezier(0.22, 0.72, 0.16, 1);
+  position: relative;
+  isolation: isolate;
+  --gutter: max(5vw, 24px);
+}
+.folio :is(.project-grid, .project-lab-grid) {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+.work .folio article.project {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-rows: var(--stage) 1fr;
+  overflow: visible;
+  pointer-events: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+.work .folio article.project .project-visual {
+  width: var(--plate);
+  height: var(--image-height);
+  aspect-ratio: auto;
+  align-self: center;
+  justify-self: center;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow:
+    0 14px 28px -16px #140d1350,
+    0 3px 6px #140d1310;
+  translate: var(--pull, 0) 0;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) perspective(110vw)
+    rotateY(var(--angle, 0deg)) rotateZ(var(--tilt, 0deg))
+    scale(var(--scale, 1));
+  z-index: 3;
+}
+.folio .project-visual:active {
+  cursor: grabbing;
+}
+.folio .project-visual .select-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.folio .project-visual :is(img, video) {
+  pointer-events: none;
+}
+.work .folio .project.flux-form .project-visual :is(img, video) {
+  object-fit: contain;
+  object-position: center;
+}
+.folio [data-offset="-1"] {
+  --x: -75%;
+  --angle: 29deg;
+  --tilt: -5deg;
+  --y: 18%;
+  --scale: 0.69;
+}
+.folio [data-offset="1"] {
+  --x: 75%;
+  --angle: -29deg;
+  --tilt: 5deg;
+  --y: -18%;
+  --scale: 0.69;
+}
+.folio [data-offset="-2"] {
+  --x: -45%;
+  --angle: -24deg;
+  --tilt: 6deg;
+  --y: -49%;
+  --scale: 0.47;
+}
+.folio [data-offset="2"] {
+  --x: 45%;
+  --angle: 24deg;
+  --tilt: -6deg;
+  --y: 49%;
+  --scale: 0.47;
+}
+.work .folio article.project:not([data-offset="0"]) .project-visual {
+  z-index: 2;
+  filter: saturate(0.8) brightness(0.94);
+}
+.work
+  .folio
+  article.project:is([data-offset="-2"], [data-offset="2"])
+  .project-visual {
+  z-index: 1;
+  filter: saturate(0.65) brightness(0.9);
+}
+.folio-controls {
+  position: absolute;
+  inset: var(--stage) 0 auto;
+  max-width: 660px;
+  margin: auto;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.folio .project-card-body {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  align-items: center;
+  text-align: center;
+  padding: 82px 0 20px;
+  pointer-events: auto;
+}
+.folio .project:only-child .project-card-body {
+  padding-top: 0;
+}
+.folio .project-card-body[inert] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.folio .project .project-heading {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.folio .project .project-heading h3 {
+  font:
+    400 clamp(48px, 6.3vw, 106px)/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.035em;
+}
+.folio .project-number {
+  display: none;
+}
+.folio .project .project-heading > span {
+  font:
+    11px/1.3 "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.folio .project .project-status {
+  margin: 10px 0 16px;
+  font-size: 11px;
+}
+.folio .project h4 {
+  font:
+    italic 27px/1.2 "Instrument Serif",
+    serif;
+  margin-bottom: 10px;
+}
+.work .folio .project .project-card-body > p:not(.project-status) {
+  max-width: 55ch;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 auto;
+}
+.folio .project .project-card-footer {
+  width: min(100%, 560px);
+  align-items: center;
+  margin: 18px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.work .folio .project-card-footer .tags span {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 0;
+  font:
+    10px/1.5 "IBM Plex Mono",
+    monospace;
+}
+.folio .tags span:not(:last-child)::after {
+  content: " /" !important;
+  color: var(--accent);
+}
+.folio .project-open:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 800px) {
+  .folio {
+    --plate: 58vw;
+    --rise: calc(var(--plate) * 0.24);
+  }
+  .folio [data-offset="-1"] {
+    --x: -55%;
+    --y: 21%;
+    --angle: 38deg;
+    --scale: 0.56;
+  }
+  .folio [data-offset="1"] {
+    --x: 55%;
+    --y: -21%;
+    --angle: -38deg;
+    --scale: 0.56;
+  }
+  .folio [data-offset="-2"] {
+    --x: -37%;
+    --y: -49%;
+  }
+  .folio [data-offset="2"] {
+    --x: 37%;
+    --y: 49%;
+  }
+  .folio-controls button {
+    font-size: 20px;
+  }
+  .folio-index button {
+    font-size: 11px;
+    width: clamp(26px, 8vw, 44px);
+  }
+  .folio .project .project-heading h3 {
+    font-size: clamp(40px, 11.8vw, 65px);
+  }
+  .folio .project .project-heading > span {
+    font-size: 10px;
+  }
+  .folio .project h4 {
+    font-size: 22px;
+  }
+  .work .folio .project .project-card-body > p:not(.project-status) {
+    font-size: 13px;
+  }
+  .folio .project .project-card-footer {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work .folio article.project .project-visual {
+    transition:
+      transform 1.05s var(--turn),
+      filter 0.85s ease,
+      z-index 0.85s ease,
+      translate 0.22s ease-out;
+  }
+  .folio .project-card-body {
+    transition:
+      opacity 0.52s 0.24s ease,
+      translate 0.8s 0.18s var(--turn);
+  }
+  .folio .project-card-body[inert] {
+    translate: 0 10px;
+    transition:
+      opacity 0.22s ease,
+      visibility 0.22s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    --lift: calc(var(--bend, 0) * clamp(22px, 4.5vw, 62px));
+    position: relative;
+  }
+  .leaf:is(.work, .documentation, .about, .poetry)::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    bottom: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: calc(1px + var(--lift));
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: inherit;
+    box-shadow: 0 -10px 26px rgb(39 22 28 / calc(0.095 * var(--bend, 0)));
+    opacity: min(1, calc(var(--bend, 0) * 8));
+  }
+  .leaf.work {
+    padding-bottom: clamp(32px, 5vw, 76px);
+    background: var(--paper);
+  }
+  .leaf.interlude {
+    border-radius: 50% 50% 0 0 / var(--lift) var(--lift) 0 0;
+  }
+  .leaf.interlude + .contact {
+    margin-top: calc(-1 * clamp(12px, 1.5vw, 22px));
+    border-radius: 50% 50% 0 0 / var(--lift) var(--lift) 0 0;
+  }
+  .leaf > :is(.section-kicker, .case-section-heading, .snippz-section-marker),
+  .leaf.interlude > *,
+  .leaf.snippz-case-statement > * {
+    translate: 0 calc(var(--lift) * 0.6);
+    opacity: calc(1 - 0.48 * var(--bend, 0));
+  }
 }

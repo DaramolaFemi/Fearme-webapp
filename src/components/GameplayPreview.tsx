@@ -6,15 +6,18 @@ type Connection = EventTarget & { saveData?: boolean };
 export default function GameplayPreview({
   src,
   poster,
+  active: selected = true,
   autoplayInView = false,
 }: {
   src: string;
   poster: string;
+  active?: boolean;
   autoplayInView?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (!selected) return;
     const video = ref.current!;
     const visual = video.parentElement!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -134,7 +137,7 @@ export default function GameplayPreview({
       video.removeAttribute("src");
       video.load();
     };
-  }, [autoplayInView, src, poster]);
+  }, [selected, autoplayInView, src, poster]);
 
   return (
     <video

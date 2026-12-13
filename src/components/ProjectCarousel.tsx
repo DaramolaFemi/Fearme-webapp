@@ -1,28 +1,40 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "../data/projects";
 import { useLanguage } from "../i18n";
+
+type Props = {
+  projects: Project[];
+  lab?: boolean;
+  children: (project: Project, offset: number, select: () => void) => ReactNode;
+};
 
 export default function ProjectCarousel({
   projects,
   lab = false,
   children,
-}: {
-  projects: Project[];
-  lab?: boolean;
-  children: ReactNode;
-}) {
+}: Props) {
   const { translate } = useLanguage();
-  const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const count = projects.length;
+  const start = useRef<number | null>(null);
+  const dragged = useRef(false);
+  const track = useRef<HTMLDivElement>(null);
 
-  function select(index: number) {
-    const list = track.current;
-    if (!list) return;
-    const next = (index + count) % count;
-    const card = list.children[next] as HTMLElement;
-    list.scrollTo({ left: card.offsetLeft });
+  function step(direction: number) {
+    setCurrent((i) => (i + direction + count) % count);
   }
+
+  useEffect(() => {
+    function followHash() {
+      const index = projects.findIndex(
+        (p) => location.hash === "#project-" + p.theme,
+      );
+      if (index >= 0) setCurrent(index);
+    }
+    followHash();
+    window.addEventListener("hashchange", followHash);
+    return () => window.removeEventListener("hashchange", followHash);
+  }, [projects]);
 
   return (
     <div
@@ -36,52 +48,79 @@ export default function ProjectCarousel({
         event.preventDefault();
         if (event.target instanceof HTMLAnchorElement)
           track.current?.focus({ preventScroll: true });
-        select(current + (event.key === "ArrowLeft" ? -1 : 1));
+        step(event.key === "ArrowLeft" ? -1 : 1);
       }}
     >
+      <div
+        className={lab ? "project-lab-grid" : "project-grid"}
+        ref={track}
+        tabIndex={count > 1 ? 0 : undefined}
+        onPointerDown={(event) => {
+          dragged.current = false;
+          if (
+            !event.isPrimary ||
+            event.button !== 0 ||
+            count < 2 ||
+            !(event.target as Element).closest(".project-visual")
+          )
+            return;
+          start.current = event.clientX;
+          (event.target as Element).setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          if (start.current === null || !event.isPrimary) return;
+          const dx = event.clientX - start.current;
+          if (Math.abs(dx) > 8) dragged.current = true;
+          event.currentTarget.style.setProperty(
+            "--pull",
+            Math.max(-48, Math.min(48, dx * 0.28)) + "px",
+          );
+        }}
+        onLostPointerCapture={(event) => {
+          if (!event.isPrimary) return;
+          start.current = null;
+          event.currentTarget.style.removeProperty("--pull");
+        }}
+        onPointerUp={(event) => {
+          if (!event.isPrimary || start.current === null) return;
+          const dx = event.clientX - start.current;
+          if (Math.abs(dx) > 35) step(dx < 0 ? 1 : -1);
+        }}
+        onClickCapture={(event) => {
+          if (dragged.current && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+      >
+        {projects.map((project, i) => {
+          // Shortest signed distance around the ring, including the last-to-first turn.
+          const half = Math.floor(count / 2);
+          const offset = ((i - current + half + count) % count) - half;
+          return children(project, offset, () => setCurrent(i));
+        })}
+      </div>
       {count > 1 && (
         <div className="folio-controls">
-          <button onClick={() => select(current - 1)}>
-            {translate("Previous")}
-          </button>
+          <button onClick={() => step(-1)}>{translate("Previous")}</button>
           <div className="folio-index">
             {projects.map((project, i) => (
               <button
                 key={project.id}
                 aria-label={project.name}
                 aria-current={current === i ? "true" : undefined}
-                onClick={() => select(i)}
+                onClick={() => setCurrent(i)}
               >
                 {String(i + 1).padStart(2, "0")}
               </button>
             ))}
           </div>
-          <button onClick={() => select(current + 1)}>
-            {translate("Next")}
-          </button>
+          <button onClick={() => step(1)}>{translate("Next")}</button>
           <span className="reader-only" aria-live="polite">
             {projects[current].name}, {current + 1} / {count}
           </span>
         </div>
       )}
-      <div
-        className={lab ? "project-lab-grid" : "project-grid"}
-        ref={track}
-        tabIndex={count > 1 ? 0 : undefined}
-        onScroll={({ currentTarget: list }) => {
-          const step = (list.children[1] as HTMLElement | undefined)
-            ?.offsetLeft;
-          if (step)
-            setCurrent(
-              Math.max(
-                0,
-                Math.min(count - 1, Math.round(list.scrollLeft / step)),
-              ),
-            );
-        }}
-      >
-        {children}
-      </div>
     </div>
   );
 }

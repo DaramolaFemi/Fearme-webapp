@@ -67,7 +67,9 @@ test("project filters and mobile keyboard menu", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /Flux & Form/ }),
   ).toBeVisible();
+  await page.locator(".folio-index").getByRole("button", { name: "Snippz" }).click();
   await expect(page.getByRole("heading", { name: /Snippz/ })).toBeVisible();
+  await page.locator(".folio-index").getByRole("button", { name: "Immortal Craft" }).click();
   await expect(
     page.getByRole("heading", { name: /Immortal Craft/ }),
   ).toBeVisible();
@@ -332,10 +334,12 @@ test("featured Flux, Immortal case study, and lab Cedius have correct destinatio
   await expect(
     page.getByRole("link", { name: "Visit Flux & Form (opens in a new tab)" }),
   ).toHaveAttribute("href", "https://flow-form-studio.vercel.app/");
+  await page.locator(".folio-index").getByRole("button", { name: "Immortal Craft" }).click();
   await expect(
     page.getByRole("link", { name: "Read Immortal Craft case study" }),
   ).toHaveAttribute("href", "/work/immortal-craft");
   await page.getByRole("button", { name: /Open the Project Lab/ }).click();
+  await page.locator(".folio-index").getByRole("button", { name: "Cedius" }).click();
   await expect(
     page.getByRole("link", { name: "Request a walkthrough of Cedius" }),
   ).toHaveAttribute("href", "#contact");
@@ -449,7 +453,8 @@ test("navigation is quiet and each project has exactly one CTA", async ({
   ).toHaveAttribute("src", "/Images/harmattan-desktop.png");
   await page.setViewportSize({ width: 390, height: 844 });
   for (const project of await page.locator("article.project").all()) {
-    await project.scrollIntoViewIfNeeded();
+    const name = await project.locator(".project-name-desktop").innerText();
+    await page.locator(".folio-index").getByRole("button", {name, exact:true}).click();
     await expect(project.locator("a.project-open")).toBeVisible();
     await expect(project.locator(".project-cta-label-mobile")).toBeVisible();
     await expect(
@@ -521,7 +526,7 @@ test("selected work keeps the featured order and reveals the Project Lab", async
     "Union Barbershop",
     "Immortal Craft",
   ]);
-  const [lead, snippz, tentio, union, immortal] = await featured.evaluateAll(
+  const [lead, snippz, tentio, union, immortal] = await featured.locator(".project-visual").evaluateAll(
     (cards) =>
       cards.map((card) => {
         const rect = card.getBoundingClientRect();
@@ -529,9 +534,11 @@ test("selected work keeps the featured order and reveals the Project Lab", async
       }),
   );
   for (const card of [snippz, tentio, union, immortal]) {
-    expect(card.width).toBe(lead.width);
-    expect(card.x).toBeGreaterThan(lead.x);
+    expect(card.width).toBeLessThan(lead.width);
   }
+  expect(immortal.x).toBeLessThan(lead.x);
+  expect(snippz.x).toBeGreaterThan(lead.x);
+  expect(union.y).toBeLessThan(tentio.y);
   const index = page.locator(".folio-index button[aria-current]").first();
   await page.locator(".folio-controls").getByText("Next", {exact:true}).click();
   await expect(index).toHaveAttribute("aria-label", "Snippz");
@@ -555,7 +562,7 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   await page.reload();
   const mobileFeatured = page.locator(".project-grid > article");
   await expect(mobileFeatured).toHaveCount(5);
-  const mobileCards = await mobileFeatured.evaluateAll((cards) =>
+  const mobileCards = await mobileFeatured.locator(".project-visual").evaluateAll((cards) =>
     cards.map((card) => {
       const rect = card.getBoundingClientRect();
       return { x: rect.x, y: rect.y };

@@ -35,6 +35,7 @@ test("Union preview also stays dormant until its card enters the viewport", asyn
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  await page.locator(".folio-index [aria-label=\"Union Barbershop\"]").click();
   const visual = page.locator(".project.union .project-visual");
   const video = visual.locator("video");
   await expect(video).not.toHaveAttribute("src");
@@ -51,6 +52,7 @@ test("Project Lab keeps Zer0 Lane preview intent-driven on desktop", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.getByRole("button", { name: /Open the Project Lab/ }).click();
+  await page.locator(".folio-index [aria-label=\"Zer0 Lane\"]").click();
   const visual = page.locator(".project.neon .project-visual");
   const video = visual.locator("video");
   await visual.scrollIntoViewIfNeeded();
