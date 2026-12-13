@@ -8,7 +8,7 @@ export default function SectionMotion() {
     if (root.dataset.cover === "true") root.dataset.cover = "ready";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const sections = document.querySelectorAll<HTMLElement>(
-      "main > .section-pad:not(.hero), main > .interlude, .case-section, .snippz-case-study > section:not(:first-child)",
+      "main > .section-pad:not(.hero, .contact), .case-section, .snippz-case-study > section:not(:first-child)",
     );
     let frame = 0;
     function update() {

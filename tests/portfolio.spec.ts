@@ -538,9 +538,11 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   }
   expect(immortal.x).toBeLessThan(lead.x);
   expect(snippz.x).toBeGreaterThan(lead.x);
-  expect(union.y).toBeLessThan(tentio.y);
+  expect(immortal.x + immortal.width).toBeLessThan(lead.x);
+  expect(lead.x + lead.width).toBeLessThan(snippz.x);
+  await expect(featured.locator(".project-visual:visible")).toHaveCount(3);
   const index = page.locator(".folio-index button[aria-current]").first();
-  await page.locator(".folio-controls").getByText("Next", {exact:true}).click();
+  await page.locator(".folio-controls").getByRole("button", {name:"Next", exact:true}).click();
   await expect(index).toHaveAttribute("aria-label", "Snippz");
   await page.locator(".project-grid").press("ArrowRight");
   await expect(index).toHaveAttribute("aria-label", "Tentio");
@@ -562,13 +564,11 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   await page.reload();
   const mobileFeatured = page.locator(".project-grid > article");
   await expect(mobileFeatured).toHaveCount(5);
-  const mobileCards = await mobileFeatured.locator(".project-visual").evaluateAll((cards) =>
-    cards.map((card) => {
-      const rect = card.getBoundingClientRect();
-      return { x: rect.x, y: rect.y };
-    }),
-  );
-  expect(new Set(mobileCards.map((card) => card.x)).size).toBe(5);
+  await expect(mobileFeatured.locator(".project-visual:visible")).toHaveCount(1);
+  await expect(page.locator(".folio-index button")).toHaveCount(5);
+  await expect(page.locator(".folio-turn")).toHaveText(["", ""]);
+  await expect(page.locator(".interlude")).toHaveCSS("border-top-left-radius", "0px");
+  await expect(page.locator(".contact")).toHaveCSS("margin-top", "0px");
   await page.locator(".folio-index button").last().click();
   await expect(index).toHaveAttribute("aria-label", "Immortal Craft");
   await expect(page.locator("#project-immortal")).toBeInViewport();

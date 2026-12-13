@@ -102,7 +102,11 @@ export default function ProjectCarousel({
       </div>
       {count > 1 && (
         <div className="folio-controls">
-          <button onClick={() => step(-1)}>{translate("Previous")}</button>
+          <button
+            className="folio-turn"
+            aria-label={translate("Previous")}
+            onClick={() => step(-1)}
+          />
           <div className="folio-index">
             {projects.map((project, i) => (
               <button
@@ -111,11 +115,18 @@ export default function ProjectCarousel({
                 aria-current={current === i ? "true" : undefined}
                 onClick={() => setCurrent(i)}
               >
-                {String(i + 1).padStart(2, "0")}
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundImage: `url("${project.image}")` }}
+                />
               </button>
             ))}
           </div>
-          <button onClick={() => step(1)}>{translate("Next")}</button>
+          <button
+            className="folio-turn"
+            aria-label={translate("Next")}
+            onClick={() => step(1)}
+          />
           <span className="reader-only" aria-live="polite">
             {projects[current].name}, {current + 1} / {count}
           </span>

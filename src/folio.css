@@ -1,48 +1,86 @@
 .work .filters {
   margin-bottom: 0;
 }
+
 .folio-controls,
 .folio-index {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 .folio-controls {
-  padding: 10px 0;
-  position: relative;
+  gap: clamp(4px, 2vw, 22px);
 }
 .folio-controls button {
   border: 0;
-  background: none;
   padding: 0;
+  background: none;
+  position: relative;
+  display: grid;
+  place-items: center;
   min-height: 44px;
   color: var(--ink);
-  font:
-    italic 24px "Instrument Serif",
-    serif;
 }
-.folio-index button {
-  width: clamp(32px, 4vw, 60px);
-  font:
-    12px "IBM Plex Mono",
-    monospace;
-  color: var(--muted);
-  position: relative;
+.folio-turn {
+  flex: 0 0 44px;
 }
-.folio-index button::after {
+.folio-turn::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.folio-turn::after {
   content: "";
   position: absolute;
-  inset: auto 22% 3px;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.4s;
+  width: 18px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(
+    0 44%,
+    85% 44%,
+    57% 7%,
+    62% 0,
+    100% 50%,
+    62% 100%,
+    57% 93%,
+    85% 56%,
+    0 56%
+  );
 }
-.folio-index button[aria-current]::after {
-  transform: scaleX(1);
+.folio-turn:first-child::after {
+  transform: rotate(180deg);
 }
-.folio-controls button:is(:hover, [aria-current]) {
-  color: var(--accent);
+.folio-turn:is(:hover, :focus-visible)::before {
+  border-color: currentColor;
+}
+.folio-index {
+  flex: 1;
+  min-width: 0;
+  max-width: 380px;
+}
+.folio-index button {
+  flex: 1;
+  max-width: 76px;
+  min-width: 0;
+}
+.folio-index button span {
+  width: 88%;
+  aspect-ratio: 1.65;
+  background: center/cover;
+  opacity: 0.56;
+  border-radius: 2px;
+}
+.folio-index button:is(:hover, [aria-current]) span {
+  opacity: 1;
+}
+.folio-index button[aria-current] span {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme="dark"] .folio-index button[aria-current] span {
+  outline-color: var(--night-cyan);
 }
 .reader-only {
   position: absolute;
@@ -168,13 +206,9 @@
 :root[data-theme="dark"] .folio .project .project-heading > span {
   color: var(--night-cyan);
 }
-:root[data-theme="dark"] .folio-index button::after {
-  background: var(--night-cyan);
-}
-
 .folio {
-  --plate: min(42vw, 700px);
-  --rise: calc(var(--plate) * 0.19);
+  --plate: min(40vw, 680px);
+  --rise: clamp(24px, 3vw, 54px);
   --image-height: calc(var(--plate) * 0.525);
   --stage: calc(var(--image-height) + 2 * var(--rise));
   --turn: cubic-bezier(0.22, 0.72, 0.16, 1);
@@ -245,44 +279,75 @@
   object-fit: contain;
   object-position: center;
 }
+
 .folio [data-offset="-1"] {
-  --x: -75%;
-  --angle: 29deg;
-  --tilt: -5deg;
-  --y: 18%;
-  --scale: 0.69;
+  --x: -82%;
+  --angle: 23deg;
 }
 .folio [data-offset="1"] {
-  --x: 75%;
-  --angle: -29deg;
-  --tilt: 5deg;
-  --y: -18%;
-  --scale: 0.69;
+  --x: 82%;
+  --angle: -23deg;
 }
 .folio [data-offset="-2"] {
-  --x: -45%;
-  --angle: -24deg;
-  --tilt: 6deg;
-  --y: -49%;
-  --scale: 0.47;
+  --x: -112%;
 }
 .folio [data-offset="2"] {
-  --x: 45%;
-  --angle: 24deg;
-  --tilt: -6deg;
-  --y: 49%;
-  --scale: 0.47;
+  --x: 112%;
 }
 .work .folio article.project:not([data-offset="0"]) .project-visual {
+  --scale: 0.58;
   z-index: 2;
-  filter: saturate(0.8) brightness(0.94);
+  filter: saturate(0.75) brightness(0.78);
 }
 .work
   .folio
   article.project:is([data-offset="-2"], [data-offset="2"])
   .project-visual {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
   z-index: 1;
-  filter: saturate(0.65) brightness(0.9);
+}
+.work .folio .immortal .project-visual {
+  container-type: inline-size;
+}
+.folio .immortal-card-nav {
+  min-height: 10cqw;
+  grid-template-columns: 1fr auto;
+  padding-inline: 4cqw;
+}
+.folio .immortal-card-links,
+.folio .immortal-card-foot,
+.folio .immortal-card-hero-copy > b {
+  display: none;
+}
+.folio .immortal-card-brand > strong {
+  font-size: 1.8cqw;
+}
+.folio .immortal-card-brand > small,
+.folio .immortal-card-booking small {
+  font-size: 1.1cqw;
+}
+.folio .immortal-card-booking strong {
+  font-size: 1.6cqw;
+}
+.folio .immortal-card-hero-copy {
+  top: 28%;
+  left: 4cqw;
+}
+.folio .immortal-card-hero-copy > span {
+  font-size: 1.25cqw;
+  margin-bottom: 2cqw;
+}
+.folio .immortal-card-hero-copy > strong {
+  font-size: 10cqw;
+  line-height: 0.93;
+}
+.folio .immortal-card-hero-copy > i {
+  margin: 2cqw 0;
+}
+.folio .immortal-card-hero-copy > small {
+  font-size: 1.55cqw;
 }
 .folio-controls {
   position: absolute;
@@ -373,56 +438,85 @@
 }
 @media (max-width: 800px) {
   .folio {
-    --plate: 58vw;
-    --rise: calc(var(--plate) * 0.24);
+    --gutter: 24px;
+    container-type: inline-size;
+    --plate: 100cqw;
+    --rise: 18px;
+    --image-height: calc(var(--plate) * 0.56);
   }
-  .folio [data-offset="-1"] {
-    --x: -55%;
-    --y: 21%;
-    --angle: 38deg;
-    --scale: 0.56;
+  .work .folio article.project:not([data-offset="0"]) .project-visual {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    --scale: 0.97;
+    --angle: 0deg;
+    --x: 0;
   }
-  .folio [data-offset="1"] {
-    --x: 55%;
-    --y: -21%;
-    --angle: -38deg;
-    --scale: 0.56;
+  .work .folio article.project .project-visual {
+    box-shadow: none;
   }
-  .folio [data-offset="-2"] {
-    --x: -37%;
-    --y: -49%;
+  .folio .project-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(43%);
+    align-content: start;
+    align-items: baseline;
+    column-gap: 10px;
+    text-align: left;
+    padding: 76px 0 0;
   }
-  .folio [data-offset="2"] {
-    --x: 37%;
-    --y: 49%;
+  .folio .project .project-heading {
+    display: contents;
   }
-  .folio-controls button {
-    font-size: 20px;
-  }
-  .folio-index button {
-    font-size: 11px;
-    width: clamp(26px, 8vw, 44px);
+  .folio .project .project-heading h3,
+  .folio .project-card-body > :is(h4, p:not(.project-status), .project-card-footer) {
+    grid-column: 1 / -1;
   }
   .folio .project .project-heading h3 {
-    font-size: clamp(40px, 11.8vw, 65px);
+    margin: 10px 0 14px;
+    font-size: clamp(37px, 11vw, 58px);
   }
   .folio .project .project-heading > span {
+    grid-area: 1 / 1;
+    text-align: left;
+    margin: 0;
     font-size: 10px;
   }
+  .folio .project .project-status {
+    grid-area: 1 / 2;
+    text-align: right;
+    margin: 0;
+  }
   .folio .project h4 {
-    font-size: 22px;
+    font-size: 23px;
+    text-wrap: balance;
   }
   .work .folio .project .project-card-body > p:not(.project-status) {
-    font-size: 13px;
+    font-size: 14px;
+    margin: 0;
+    max-width: 100%;
   }
   .folio .project .project-card-footer {
-    text-align: left;
+    width: 100%;
+  }
+  .folio .project .project-card-body[inert] {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .folio .project:not([data-offset="0"]) {
+    align-self: start;
+  }
+  .folio .project.flux-form .project-visual {
+    background: #111a2d;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .work .folio article.project .project-visual {
     transition:
       transform 1.05s var(--turn),
+      opacity 0.55s ease,
+      visibility 0.55s,
       filter 0.85s ease,
       z-index 0.85s ease,
       translate 0.22s ease-out;
@@ -462,15 +556,7 @@
     padding-bottom: clamp(32px, 5vw, 76px);
     background: var(--paper);
   }
-  .leaf.interlude {
-    border-radius: 50% 50% 0 0 / var(--lift) var(--lift) 0 0;
-  }
-  .leaf.interlude + .contact {
-    margin-top: calc(-1 * clamp(12px, 1.5vw, 22px));
-    border-radius: 50% 50% 0 0 / var(--lift) var(--lift) 0 0;
-  }
   .leaf > :is(.section-kicker, .case-section-heading, .snippz-section-marker),
-  .leaf.interlude > *,
   .leaf.snippz-case-statement > * {
     translate: 0 calc(var(--lift) * 0.6);
     opacity: calc(1 - 0.48 * var(--bend, 0));
