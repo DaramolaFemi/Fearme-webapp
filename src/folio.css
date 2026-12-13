@@ -35,10 +35,11 @@
   clip-path: polygon(0 0, 100% 50%, 0 100%, 0 86%, 73% 50%, 0 14%);
 }
 .folio-turn::before {
-  opacity: 0.42;
+  color: var(--accent);
   margin-right: 7px;
 }
 .folio-turn::after {
+  color: var(--ink);
   margin-left: 7px;
 }
 .folio-turn:first-child {
@@ -48,7 +49,35 @@
   translate: 3px 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .folio-turn::before,
   .folio-turn::after {
+    animation: pass-light 5.6s ease-in-out infinite;
+  }
+  @keyframes pass-light {
+    0%,
+    18%,
+    100% {
+      color: var(--accent);
+    }
+    35%,
+    68% {
+      color: var(--ink);
+    }
+  }
+  .folio-turn {
+    animation: edge-glow 2.8s ease-in-out infinite;
+  }
+  @keyframes edge-glow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    48% {
+      filter: drop-shadow(0 0 4px rgb(229 28 109 / 0.68));
+    }
+  }
+  .folio-turn::after {
+    animation-delay: -2.8s;
     transition: translate 0.35s ease;
   }
   :root[data-edition="philosophy"] {
@@ -550,8 +579,15 @@
   width: min(100%, 240px);
   padding: 12px 18px;
   min-height: 48px;
-  background: var(--ink);
-  color: var(--paper);
+  background:
+    linear-gradient(120deg, #f55f9733, transparent 42%, #ff80a818),
+    linear-gradient(175deg, #c2185b, #920f42);
+  box-shadow:
+    inset 0 1px 0 #ff9ac5a8,
+    inset 0 -1px 0 #fa6b9b60,
+    inset 0 0 0 1px #ff619951;
+  color: white;
+  position: relative;
   font:
     500 14px/1.25 "IBM Plex Sans",
     sans-serif;
@@ -571,12 +607,26 @@
     transparent 70%
   );
 }
-.project-visit:is(:hover, :focus-visible) {
-  background: var(--print);
-  color: white;
+.project-visit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      110deg,
+      transparent 30%,
+      #fff2 48%,
+      transparent 58%
+    )
+    95% 0 / 250% 100%;
 }
-:root[data-theme="dark"] .project-visit:is(:hover, :focus-visible) {
-  color: var(--paper);
+.project-visit:is(:hover, :focus-visible)::before {
+  background-position: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-visit::before {
+    transition: background-position 0.9s ease;
+  }
 }
 .project-visit:focus-visible {
   outline: 2px solid currentColor;
@@ -710,4 +760,11 @@
   .folio-index button {
     flex-basis: 33.33333%;
   }
+}
+
+/* Keep the entire phone composition in frame, including on wide plates. */
+.work .folio .project.flux-form .gameplay-preview {
+  object-fit: contain;
+  object-position: center;
+  background: #101c32;
 }

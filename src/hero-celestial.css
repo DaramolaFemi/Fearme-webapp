@@ -1333,3 +1333,67 @@
     width: min(44vw, 500px);
   }
 }
+
+/* Reserve the first phone screen for the introduction. Keep the artwork
+   independent of text reflow and Safari's collapsing toolbar. */
+@media (max-width: 600px) {
+  .hero.section-pad {
+    min-height: max(474px, calc(100svh - 76px));
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(30px, 11svh, 112px) clamp(30px, 7svh, 76px);
+  }
+  .hero .hero-meta { display: none; }
+  .hero h1 {
+    font-size: min(9.85vw, 52px);
+    margin: 0;
+  }
+  .hero .hero-bottom {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding-top: clamp(32px, 6svh, 80px);
+    min-height: 0;
+    align-items: stretch;
+  }
+  .hero .hero-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+  }
+  .hero-intro .small-label {
+    display: block;
+    font-size: clamp(15px, 4.2vw, 19px);
+    line-height: 1.4;
+    margin-top: auto;
+  }
+  .hero .hero-intro p {
+    font-size: clamp(19px, 6.15vw, 28px);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    max-width: 23ch;
+    text-wrap: balance;
+    margin: clamp(16px, 3svh, 32px) 0 clamp(28px, 6svh, 62px);
+  }
+  .hero .hero-intro .text-link {
+    margin-top: auto;
+    min-height: 44px;
+    font-size: clamp(16px, 4.3vw, 19px);
+    align-items: center;
+  }
+  .hero .hero-celestial {
+    top: 50%;
+    transform: translateY(-50%);
+    height: min(520px, 100%);
+  }
+  #work.section-pad { padding-top: 28px; }
+}
+@media (max-width: 600px) and (min-height: 710px) {
+  .hero .hero-celestial {
+    transform-origin: right center;
+    transform: translateY(-50%) scale(1.16);
+  }
+}

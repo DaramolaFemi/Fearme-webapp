@@ -251,9 +251,9 @@ export default function AboutPage() {
               said enough. That lesson has probably saved me more lines of code
               than I can count.
             </p>
+            <a className="essay-link" href="/philosophy">Read my design philosophy</a>
           </div>
         </section>
-        <a className="essay-link" href="/philosophy">Read my <em>design philosophy</em></a>
         <OffDuty />
         <nav className="bio-links" aria-label="Explore the portfolio">
           {[

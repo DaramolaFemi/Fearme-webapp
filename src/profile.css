@@ -1009,8 +1009,26 @@
   margin: 36px 0 0;
   padding-bottom: 6px;
 }
-.bio > .essay-link {
-  margin: 0 auto 8vw;
+.bio-essay .essay-link {
+  margin: 0;
+  font: italic clamp(19px, 1.6vw, 23px)/1.4 "Instrument Serif", serif;
+  text-decoration: none;
+  color: var(--signal);
+  border: 0;
+  padding: 0 0 8px;
+}
+.bio-essay .essay-link::after {
+  content: "";
+  display: block;
+  margin-top: 3px;
+  width: 60%;
+  height: 4px;
+  border-top: 1px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+.bio-essay .essay-link:hover {
+  color: var(--ink);
 }
 .type-study {
   margin: 0 0 clamp(42px, 6vw, 80px);
