@@ -17,7 +17,12 @@ const routes = [
     path: "/",
     title: "Daramola Femi | Software Engineer, Technical Writer & Poet",
     description:
-      "Daramola Femi is a software engineer, technical writer, and poet based in Nigeria. Explore his software projects, documentation, and poetry.",
+      "Daramola Femi is a software engineer, technical writer, and poet based in Africa. Explore his software projects, documentation, and poetry.",
+  },
+  {
+    path: "/about",
+    title: "About Femi | Daramola Femi",
+    description: "Daramola Femi on the pursuit of perfection, the habit of revision and the connections between software engineering, technical writing and poetry.",
   },
   {
     path: "/publications",
@@ -187,7 +192,7 @@ for (const page of routes) {
         ? { "@type": "CreativeWork", name: entry.publication }
         : undefined,
   }));
-  if (page.path === "/") {
+  if (page.path === "/" || page.path === "/about") {
     graph["@graph"].push({
       "@type": "ProfilePage",
       "@id": `${url}#profile`,

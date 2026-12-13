@@ -4,6 +4,7 @@ import PageBoundary from "./PageBoundary";
 import ScrollPositionRestoration from "./ScrollPositionRestoration";
 import { poems } from "../data/poetry";
 
+const AboutPage = lazy(() => import("./AboutPage"));
 const App = lazy(() => import("../App"));
 const PublicationsPage = lazy(() => import("./PublicationsPage"));
 const PoemPage = lazy(() => import("./PoemPage"));
@@ -22,6 +23,7 @@ function setMetaContent(selector: string, value: string) {
 
 export default function SitePage() {
   const pathname = window.location.pathname.replace(/[/]+$/, "") || "/";
+  const isAbout = pathname === "/about";
   const isPublications = pathname === "/publications";
   const isPoetry = pathname === "/poetry" || pathname.startsWith("/poetry/");
   const isImmortalCaseStudy = pathname === "/work/immortal-craft";
@@ -34,6 +36,7 @@ export default function SitePage() {
     // arrives via Vercel's default deployment address.
     const isKnownPage =
       pathname === "/" ||
+      isAbout ||
       isPublications ||
       isImmortalCaseStudy ||
       isUnionCaseStudy ||
@@ -55,30 +58,34 @@ export default function SitePage() {
       'meta[name="robots"]',
       "index, follow, max-image-preview:large",
     );
-    const title = isPublications
-      ? "Publications | Daramola Femi"
-      : poem
-        ? `${poem.title} — Daramola Femi`
-        : isUnionCaseStudy
-          ? "Union Barbershop Case Study — Daramola Femi"
-          : isSnippzCaseStudy
-            ? "Snippz Barber & Beauty Case Study — Daramola Femi"
-            : isImmortalCaseStudy
-              ? "Immortal Craft Case Study — Daramola Femi"
-              : "Daramola Femi | Software Engineer, Technical Writer & Poet";
-    const description = isPublications
-      ? "Poetry publication credits for Daramola Femi, also published as Femi Daramola and Daramola O. Femi, in The Dark Sire, Writers Space Africa, and Delicacies."
-      : poem
-        ? poem.seoDescription
-        : isUnionCaseStudy
-          ? "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking."
-          : isSnippzCaseStudy
-            ? "Snippz Barber & Beauty: a three-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking."
-            : isImmortalCaseStudy
-              ? "Immortal Craft: a barbershop website redesign case study by Daramola Femi."
-              : "Daramola Femi is a software engineer, technical writer, and poet based in Nigeria. Explore selected software projects, documentation, and poetry.";
+    const title = isAbout
+      ? "About Femi | Daramola Femi"
+      : isPublications
+        ? "Publications | Daramola Femi"
+        : poem
+          ? `${poem.title} — Daramola Femi`
+          : isUnionCaseStudy
+            ? "Union Barbershop Case Study — Daramola Femi"
+            : isSnippzCaseStudy
+              ? "Snippz Barber & Beauty Case Study — Daramola Femi"
+              : isImmortalCaseStudy
+                ? "Immortal Craft Case Study — Daramola Femi"
+                : "Daramola Femi | Software Engineer, Technical Writer & Poet";
+    const description = isAbout
+      ? "Daramola Femi on the pursuit of perfection, the habit of revision and the connections between software engineering, technical writing and poetry."
+      : isPublications
+        ? "Poetry publication credits for Daramola Femi, also published as Femi Daramola and Daramola O. Femi, in The Dark Sire, Writers Space Africa, and Delicacies."
+        : poem
+          ? poem.seoDescription
+          : isUnionCaseStudy
+            ? "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking."
+            : isSnippzCaseStudy
+              ? "Snippz Barber & Beauty: a three-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking."
+              : isImmortalCaseStudy
+                ? "Immortal Craft: a barbershop website redesign case study by Daramola Femi."
+                : "Daramola Femi is a software engineer, technical writer, and poet based in Africa. Explore selected software projects, documentation, and poetry.";
 
-    if (isUnionCaseStudy || isSnippzCaseStudy) {
+    if (isAbout || isUnionCaseStudy || isSnippzCaseStudy) {
       document.title = title;
       setMetaContent('meta[name="description"]', description);
     }
@@ -90,6 +97,7 @@ export default function SitePage() {
     pathname,
     poem,
     isImmortalCaseStudy,
+    isAbout,
     isPublications,
     isUnionCaseStudy,
     isSnippzCaseStudy,
@@ -105,7 +113,9 @@ export default function SitePage() {
           </main>
         }
       >
-        {isPublications ? (
+        {isAbout ? (
+          <AboutPage />
+        ) : isPublications ? (
           <PublicationsPage />
         ) : isSnippzCaseStudy ? (
           <SnippzCaseStudy />

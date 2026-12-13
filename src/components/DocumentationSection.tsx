@@ -2,7 +2,25 @@ import ScrollReveal from "./ScrollReveal";
 import { documentation } from "../data/documentation";
 import { useLanguage } from "../i18n";
 
-const romanNumerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const romanNumerals = ["I", "II", "III"];
+
+// Opening a later chapter collapses the one above it. Keep the chosen
+// heading in view after the browser has completed the native toggle.
+function alignChapter(summary: HTMLElement) {
+  requestAnimationFrame(() => {
+    const chapter = summary.closest("details");
+    if (!chapter?.open) return;
+    const rect = chapter.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      chapter.scrollIntoView({
+        block: "start",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+  });
+}
 
 export default function DocumentationSection() {
   const { translate } = useLanguage();
@@ -25,50 +43,83 @@ export default function DocumentationSection() {
         </h2>
         <p className="documentation-heading-copy">
           <span className="documentation-heading-copy-desktop">
-            {translate("Developer documentation, API references, and technical guides.")}
+            {translate(
+              "Developer documentation, API references, and technical guides.",
+            )}
           </span>
           <span className="documentation-heading-copy-mobile">
-            {translate("Developer documentation, API references, and technical guides built to make complex systems easier to use.")}
+            {translate(
+              "Developer documentation, API references, and technical guides built to make complex systems easier to use.",
+            )}
           </span>
         </p>
       </ScrollReveal>
 
-      <ol className="documentation-index">
+      <ol className="manual" aria-label={translate("Documentation")}>
         {documentation.map((entry, index) => (
           <li key={entry.id}>
-            <ScrollReveal className="documentation-entry" delay={index * 0.06}>
-              <div className="documentation-number">{romanNumerals[index] ?? entry.id}</div>
-              <div className="documentation-title">
-                <p>{translate(entry.category)}</p>
-                <h3>{entry.title}</h3>
-              </div>
-              <p className="documentation-description">{translate(entry.description)}</p>
-              <div className="documentation-meta">
-                <span
-                  className={`documentation-status status-${entry.status.toLowerCase().replace(" ", "-")}`}
-                >
-                  {translate(entry.status)}
+            <details name="manual" open={index === 0}>
+              <summary onClick={(event) => alignChapter(event.currentTarget)}>
+                <span className="documentation-number">
+                  {romanNumerals[index]}
                 </span>
-                {entry.href ? (
-                  <a
-                    className="documentation-cta"
-                    href={entry.href}
-                    target="_blank"
-                    rel="noreferrer"
+                <span>{entry.title}</span>
+                <i aria-hidden="true" />
+              </summary>
+              <div className="manual-sheet">
+                <figure aria-hidden="true">
+                  <figcaption>
+                    Fig. {entry.id} <span>{entry.tags[0]}</span>
+                  </figcaption>
+                  <svg
+                    viewBox="0 0 420 230"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth=".9"
                   >
-                    {translate("Read documentation")}
-                  </a>
-                ) : (
-                  <span className="documentation-cta">{translate("Coming soon")}</span>
-                )}
+                    {Array.from({ length: 32 }, (_, n) => {
+                      const t = n / 31;
+                      if (index === 0)
+                        return (
+                          <path
+                            key={n}
+                            d={`M 12 ${38 + 154 * t} C 114 ${38 + 154 * t} 124 ${202 - 174 * t} 210 115 S 324 ${26 + 178 * t} 408 ${26 + 178 * t}`}
+                          />
+                        );
+                      if (index === 1)
+                        return (
+                          <path
+                            key={n}
+                            transform={`translate(210 115) rotate(${n * 2.8})`}
+                            d="M -75 -75 H 75 V 75 H -75 Z"
+                          />
+                        );
+                      return (
+                        <path
+                          key={n}
+                          d={`M 8 ${135 + 76 * t} Q 84 ${135 + 76 * t} 132 ${87 + 119 * t} T 220 ${66 + 90 * t} T 311 ${76 + 103 * t} T 412 ${47 + 79 * t}`}
+                        />
+                      );
+                    })}
+                  </svg>
+                </figure>
+                <div className="manual-notes">
+                  <small>{translate(entry.category)}</small>
+                  <p>{translate(entry.description)}</p>
+                  <div className="manual-topics">{entry.tags.join(" / ")}</div>
+                  {entry.href && (
+                    <a
+                      href={entry.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {translate("Read documentation")}
+                      <span className="reader-only"> · {entry.title}</span>
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="documentation-tags tags">
-                {entry.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <span className="documentation-orbit" aria-hidden="true" />
-            </ScrollReveal>
+            </details>
           </li>
         ))}
       </ol>

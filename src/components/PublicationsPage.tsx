@@ -38,7 +38,7 @@ export default function PublicationsPage() {
         <h1>Publications</h1>
         <p className="publications-intro">
           I’m Daramola Femi, a software engineer, technical writer, and poet
-          based in Nigeria. My poetry has also been published under the names
+          based in Africa. My poetry has also been published under the names
           Femi Daramola and Daramola O. Femi. These credits bring that work
           together in one place.
         </p>

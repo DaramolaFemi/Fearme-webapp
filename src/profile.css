@@ -1,0 +1,435 @@
+.bio-header {
+  gap: clamp(16px, 3vw, 40px);
+  font-size: 13px;
+}
+.bio-header .wordmark {
+  margin-right: auto;
+}
+.bio,
+.manual {
+  --signal: var(--accent);
+}
+:root[data-theme="dark"] :is(.bio, .manual) {
+  --signal: var(--night-cyan);
+}
+.bio {
+  width: min(90%, 1320px);
+  margin: auto;
+}
+.bio-lead,
+.bio-essay {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: clamp(52px, 7vw, 120px) 0;
+}
+.bio-label,
+.portrait figcaption,
+.portrait-frame small {
+  font:
+    11px/1.5 "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.bio-label {
+  color: var(--signal);
+}
+.bio .bio-lead h1,
+.bio h2 {
+  font:
+    400 clamp(70px, 8.2vw, 128px)/0.96 "Instrument Serif",
+    serif;
+  letter-spacing: -0.037em;
+  margin: 32px 0;
+  max-width: none;
+  color: var(--ink);
+}
+.bio em {
+  color: var(--signal);
+  font-style: italic;
+}
+.bio-lead p:last-child {
+  font-size: clamp(17px, 1.36vw, 21px);
+  line-height: 1.65;
+  max-width: 42ch;
+  color: var(--muted);
+}
+.portrait {
+  margin: 0;
+  perspective: 1200px;
+}
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  transform: rotateY(var(--yaw, 0deg));
+  container-type: inline-size;
+  --scan: 64%;
+}
+.portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 10px;
+}
+.portrait-frame small {
+  position: absolute;
+  left: 5%;
+  top: 4%;
+  color: white;
+  mix-blend-mode: difference;
+}
+.exposure,
+.exposure svg,
+.exposure img,
+.exposure.digital::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exposure {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 15% 20%,
+    #e39083,
+    #b31b4f 60%,
+    #721237
+  );
+  color: #fff1d9;
+}
+.exposure span {
+  font:
+    100cqw/0.85 "Instrument Serif",
+    serif;
+  letter-spacing: -0.07em;
+  transform: translate(-4%, -8%);
+}
+.exposure svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+.exposure.digital {
+  clip-path: inset(0 0 0 var(--scan));
+  background: #042428;
+  color: #7de8d9;
+}
+.exposure.digital img {
+  filter: grayscale(1) contrast(1.5);
+}
+.exposure.digital::after {
+  content: "";
+  background:
+    radial-gradient(#063638 1px, transparent 1.4px) 0 0/4px 4px,
+    linear-gradient(#46c3b733, #0d817841);
+}
+.scan-hair {
+  position: absolute;
+  inset: 0 auto 0 var(--scan);
+  width: 1px;
+  background: #cbfff7;
+  box-shadow: 0 0 13px #7df1e4;
+}
+.scan-hair::before,
+.scan-hair::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 7%;
+  height: 1px;
+  width: 15px;
+  background: inherit;
+}
+.scan-hair::after {
+  top: 93%;
+}
+.bio-essay {
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+.bio h2 {
+  font-size: clamp(46px, 5vw, 78px);
+  margin: 0;
+  max-width: 13ch;
+  position: sticky;
+  top: 10vh;
+}
+.bio-essay p {
+  font:
+    400 clamp(17px, 1.36vw, 21px)/1.8 Literata,
+    serif;
+  margin: 0 0 1.5em;
+  max-width: 57ch;
+}
+.bio-essay p:last-child {
+  margin: 0;
+}
+.bio-links,
+.footer-directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.bio-links {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  font-size: 15px;
+}
+.bio-links a,
+.footer-directory a,
+.bio-header a:nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--line);
+}
+.bio-links a:hover,
+.footer-directory a:hover,
+.bio-header a:nth-child(2):hover {
+  text-decoration-color: currentColor;
+}
+.footer .footer-directory {
+  grid-column: 1/-1;
+  grid-row: 3;
+  padding: 24px 0 0;
+  justify-content: flex-start;
+  font-size: 13px;
+}
+.about-copy .bio-more {
+  display: block;
+  width: fit-content;
+  font:
+    italic 27px "Instrument Serif",
+    serif;
+  margin: 22px 0 10px;
+  border-bottom: 1px solid var(--accent);
+}
+@media (max-width: 900px) {
+  .footer .footer-directory {
+    grid-row: 5;
+    padding: 8px 0 4px;
+  }
+}
+@media (max-width: 760px) {
+  .bio-header .logo {
+    width: clamp(78px, 25vw, 116px);
+  }
+  .bio-header {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .bio {
+    width: calc(100% - 48px);
+  }
+  .bio-lead,
+  .bio-essay {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 42px 0;
+  }
+  .bio .bio-lead h1 {
+    font-size: clamp(50px, 15.6vw, 98px);
+    margin: 20px 0;
+  }
+  .bio h2 {
+    position: static;
+    font-size: clamp(40px, 11.6vw, 67px);
+  }
+  .bio-essay p {
+    font-size: 16px;
+  }
+  .bio-lead p:last-child {
+    margin: 0;
+    font-size: 16px;
+  }
+  .portrait {
+    width: min(100%, 430px);
+    justify-self: center;
+  }
+  .portrait figcaption {
+    font-size: 9px;
+  }
+}
+
+.manual {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.manual li {
+  border-bottom: 1px solid var(--line);
+}
+.manual summary {
+  display: grid;
+  grid-template-columns: 6% 1fr 32px;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  padding: 26px 0;
+  list-style: none;
+  font:
+    400 clamp(30px, 3.15vw, 54px)/1.14 "Instrument Serif",
+    serif;
+  letter-spacing: -0.015em;
+}
+.manual summary::-webkit-details-marker {
+  display: none;
+}
+.manual .documentation-number {
+  position: static;
+  display: block;
+  color: var(--signal);
+  font:
+    italic 22px "Instrument Serif",
+    serif;
+}
+.manual summary i {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  justify-self: end;
+}
+.manual summary i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: rotate(90deg);
+}
+.manual details[open] summary i::after {
+  transform: none;
+}
+.manual summary:hover,
+.manual details[open] summary i {
+  color: var(--signal);
+}
+.manual-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 6px 0 42px calc(6% + 20px);
+}
+.manual figure {
+  margin: 0;
+  padding: 16px 20px 12px;
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--signal) 20%, transparent) 0.7px,
+        transparent 0.9px
+      )
+      0 0/14px 14px,
+    color-mix(in srgb, var(--signal) 4%, var(--paper));
+  color: var(--signal);
+  overflow: hidden;
+}
+.manual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 275px;
+  overflow: visible;
+}
+.manual figcaption,
+.manual-notes small,
+.manual-topics {
+  font:
+    11px/1.6 "IBM Plex Mono",
+    monospace;
+  color: var(--muted);
+}
+.manual figcaption {
+  display: flex;
+  justify-content: space-between;
+}
+.manual-notes {
+  max-width: 53ch;
+}
+.manual-notes small {
+  text-transform: uppercase;
+  color: var(--signal);
+  letter-spacing: 0.06em;
+}
+.manual-notes p {
+  font:
+    400 clamp(16px, 1.3vw, 21px)/1.6 "IBM Plex Sans",
+    sans-serif;
+  margin: 14px 0;
+}
+.manual-notes a {
+  display: inline-block;
+  margin-top: 20px;
+  font:
+    italic 25px "Instrument Serif",
+    serif;
+  border-bottom: 1px solid var(--signal);
+  padding: 4px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .manual summary i::after {
+    transition: transform 0.4s;
+  }
+  .manual details[open] .manual-sheet {
+    animation: open-notes 0.64s ease-out;
+  }
+  .manual details[open] path {
+    stroke-dasharray: 1100;
+    animation: trace 1.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes open-notes {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .manual summary {
+    font-size: clamp(24px, 6.6vw, 34px);
+    grid-template-columns: 22px 1fr 16px;
+    gap: 10px;
+    padding: 19px 0;
+  }
+  .manual summary i {
+    width: 15px;
+  }
+  .manual .documentation-number {
+    font-size: 17px;
+  }
+  .manual-sheet {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 3px 0 30px;
+  }
+  .manual svg {
+    max-height: 168px;
+  }
+  .manual-notes p {
+    font-size: 15px;
+  }
+}
+
+.manual details {
+  scroll-margin-top: 24px;
+}
+.bio-essay a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--signal);
+}

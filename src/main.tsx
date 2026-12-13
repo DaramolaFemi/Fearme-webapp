@@ -26,6 +26,7 @@ import "./hero-editorial.css";
 import "./hero-celestial.css";
 import "./poem-reader-editorial.css";
 import "./folio.css";
+import "./profile.css";
 import SitePage from "./components/SitePage";
 import { LanguageProvider } from "./i18n";
 

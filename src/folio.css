@@ -151,53 +151,126 @@
   @view-transition {
     navigation: auto;
   }
+  :root {
+    --entrance: settle;
+    --duration: 0.74s;
+  }
+  :root[data-edition="about"] {
+    --entrance: focus-in;
+    --duration: 0.88s;
+  }
+  :root[data-edition="immortal-craft"] {
+    --entrance: spread;
+    --duration: 0.9s;
+  }
+  :root[data-edition="union-barbershop"] {
+    --entrance: slide-print;
+    --duration: 0.82s;
+  }
+  :root[data-edition="snippz"] {
+    --entrance: rising-edge;
+    --duration: 0.85s;
+  }
+  :root[data-edition="credits"] {
+    --entrance: uncover;
+  }
+  :root[data-edition="poem"] {
+    --entrance: under-page;
+    --duration: 1.04s;
+  }
+
   ::view-transition-group(root) {
-    animation-duration: 1.15s;
+    animation-duration: var(--duration);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
   }
   ::view-transition-old(root) {
-    z-index: 2;
-    transform-origin: left center;
-    backface-visibility: hidden;
-    box-shadow: 10px 0 40px #18081340;
-    animation: turn-page 1.15s cubic-bezier(0.55, 0.06, 0.24, 1) both;
+    animation: quiet-exit 0.52s ease-out both;
   }
   ::view-transition-new(root) {
-    animation: under-page 1.15s ease-out both;
+    animation: var(--entrance) var(--duration) cubic-bezier(0.22, 0.7, 0.2, 1)
+      both;
   }
-  @keyframes turn-page {
+  :root[data-edition="poem"]::view-transition-old(root) {
+    z-index: 2;
+    transform-origin: left center;
+    box-shadow: 8px 0 28px #13081825;
+    animation: turn-page var(--duration) cubic-bezier(0.38, 0.06, 0.19, 1) both;
+  }
+  @keyframes quiet-exit {
+    to {
+      opacity: 0;
+      transform: scale(0.995);
+    }
+  }
+  @keyframes settle {
     from {
-      transform: perspective(180vw) rotateY(0deg);
+      opacity: 0.2;
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes focus-in {
+    from {
+      opacity: 0;
+      transform: scale(1.026);
+    }
+  }
+  @keyframes spread {
+    from {
+      clip-path: inset(0 48%);
+      opacity: 0.5;
     }
     to {
-      transform: perspective(180vw) rotateY(-94deg);
-      filter: brightness(0.72);
+      clip-path: inset(0);
+    }
+  }
+  @keyframes slide-print {
+    from {
+      opacity: 0.25;
+      transform: translateX(4%) rotate(0.7deg);
+    }
+  }
+  @keyframes rising-edge {
+    from {
+      clip-path: polygon(0 80%, 100% 62%, 100% 100%, 0 100%);
+      opacity: 0.6;
+    }
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes uncover {
+    from {
+      clip-path: inset(0 0 90%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes turn-page {
+    0% {
+      transform: perspective(240vw) rotateY(0);
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.96;
+    }
+    100% {
+      transform: perspective(240vw) rotateY(-78deg);
+      opacity: 0;
     }
   }
   @keyframes under-page {
     from {
-      transform: translateX(5%);
-      filter: brightness(0.72);
-    }
-    to {
-      transform: none;
-      filter: none;
+      transform: translateX(1.4%);
+      filter: brightness(0.9);
     }
   }
-  @supports not (view-transition-name: root) {
-    [data-turn] body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: var(--paper);
-      pointer-events: none;
-      z-index: 9999;
-      transform-origin: left;
-      backface-visibility: hidden;
-      animation: turn-page 1.15s cubic-bezier(0.55, 0.06, 0.24, 1) forwards;
+  @supports not (selector(:active-view-transition)) {
+    [data-turn] #root {
+      animation: var(--entrance) var(--duration) ease-out backwards;
     }
   }
 }
@@ -468,7 +541,9 @@
     display: contents;
   }
   .folio .project .project-heading h3,
-  .folio .project-card-body > :is(h4, p:not(.project-status), .project-card-footer) {
+  .folio
+    .project-card-body
+    > :is(h4, p:not(.project-status), .project-card-footer) {
     grid-column: 1 / -1;
   }
   .folio .project .project-heading h3 {

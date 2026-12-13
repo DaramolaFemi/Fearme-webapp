@@ -150,7 +150,7 @@ test("contact and footer use the authored curve in both themes", async ({
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
     await page.goto("/#contact");
 
-    const curve = page.locator(".contact-footer-curve");
+    const curve = page.locator(".footer-curve");
     const path = curve.locator("path");
     const form = page.locator("#contact form");
     const footer = page.locator(".footer");
@@ -499,7 +499,7 @@ test("tablet actions show their labels and mobile footer keeps the reference rhy
   await footer.scrollIntoViewIfNeeded();
 
   await expect(footer.locator(".wordmark")).toBeVisible();
-  await expect(footer.getByRole("link", { name: "Back to top" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Back to top", exact: true })).toBeVisible();
   await expect(footer.locator(".footer-copyright")).toHaveCSS(
     "white-space",
     "nowrap",
@@ -606,7 +606,7 @@ test("documentation and poetry extend the editorial portfolio", async ({
   expect(sectionKickers).toEqual([
     "01 / Selected work",
     "II / Documentation",
-    "03 / The person behind the work",
+    "The person behind the work",
     "Selected poetry",
     "05 / A conversation",
   ]);
@@ -782,81 +782,36 @@ test("desktop CV action is text-led and intentionally compact", async ({
   expect(width).toBeLessThanOrEqual(350.5);
 });
 
-test("mobile dark documentation follows the reference card composition", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto("/#documentation");
-  await page.getByRole("switch", { name: "Dark mode" }).click();
-
-  const cards = page.locator("#documentation .documentation-entry");
-  await expect(cards).toHaveCount(3);
-
-  for (const card of await cards.all()) {
-    await card.scrollIntoViewIfNeeded();
-    const metrics = await card.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      const styles = getComputedStyle(el);
-      return {
-        width: rect.width,
-        height: rect.height,
-        radius: styles.borderRadius,
-        columns: styles.gridTemplateColumns,
-      };
-    });
-
-    expect(metrics.height).toBeLessThan(380);
-    expect(metrics.width / metrics.height).toBeGreaterThan(0.8);
-    expect(metrics.radius).toBe("12px");
-    expect(metrics.columns.split(" ").length).toBeGreaterThanOrEqual(3);
-  }
-
-  const first = cards.first();
-  const title = first.locator(".documentation-title h3");
-  expect(
-    await title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
-  ).toBeLessThanOrEqual(23);
-
-  const art = first.locator(".documentation-orbit");
-  const artBox = await art.boundingBox();
-  const cardBox = await first.boundingBox();
-  expect(artBox).not.toBeNull();
-  expect(cardBox).not.toBeNull();
-  expect(artBox!.x).toBeGreaterThan(cardBox!.x + cardBox!.width * 0.5);
-
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
-});
-
-test("dark documentation uses authored cards and no generic arrows", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 900 });
-  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto("/#documentation");
-  await page.getByRole("switch", { name: "Dark mode" }).click();
-
-  await expect(page.locator("#documentation .documentation-entry")).toHaveCount(
-    3,
-  );
-  await expect(page.locator("#documentation .documentation-orbit")).toHaveCount(
-    3,
-  );
-  await expect(
-    page.locator("#documentation .documentation-cta svg.direction-arrow"),
-  ).toHaveCount(0);
-
-  const firstCard = page.locator("#documentation .documentation-entry").first();
-  expect(
-    await firstCard.evaluate((el) => getComputedStyle(el).borderRadius),
-  ).toBe("12px");
-  expect(
-    await firstCard.evaluate((el) => getComputedStyle(el).backgroundColor),
-  ).not.toBe("rgba(0, 0, 0, 0)");
+for (const width of [390,1440]) {
+  test(`illustrated documentation index at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});
+    await page.goto("/#documentation");
+    const chapters = page.locator(".manual details");
+    await expect(chapters).toHaveCount(3);
+    for (const [i,slug] of ["cedius-developer-docs","erc20-escrow-smart-contract-docs","harmattan-developer-product-guide"].entries()) {
+      const chapter=chapters.nth(i);
+      if (i) await chapter.locator("summary").click();
+      await expect(page.locator(".manual [open]")).toHaveCount(1);
+      await expect(chapter.locator("summary")).toBeInViewport();
+      await expect(chapter.locator("svg")).toBeVisible();
+      await expect(chapter.locator("a")).toHaveAttribute("href",`https://daramolafemi.github.io/${slug}/`);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+}
+test("the profile opens from the homepage and links back to poetry",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/#about");
+  await expect(page.locator(".footer-directory a")).toHaveText(["About Femi","Poetry"]);
+  await page.locator(".bio-more").click();
+  await expect(page.locator(".bio")).toContainText("Based in Africa");
+  await expect(page.locator(".portrait-frame")).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://fearme.xyz/about");
+  await expect(page.locator("html")).toHaveAttribute("data-edition","about");
+  await page.reload();
+  await page.locator(".footer-directory a").last().click();
+  await expect(page.locator("#poetry")).toBeInViewport();
 });
 
 test("eight published poems link to reading pages", async ({ page }) => {

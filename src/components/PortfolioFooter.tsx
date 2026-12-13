@@ -24,6 +24,10 @@ export default function PortfolioFooter() {
           <a href="https://x.com/darams410" target="_blank" rel="noopener noreferrer">X</a>
           <a href="https://medium.com/@daramola772" target="_blank" rel="noopener noreferrer">Medium</a>
         </div>
+        <div className="footer-directory">
+          <a href="/about">About Femi</a>
+          <a href="/#poetry">Poetry</a>
+        </div>
         <a className="footer-back-to-top" href="#top">Back to top</a>
       </footer>
     </div>

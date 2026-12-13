@@ -15,7 +15,7 @@ export const documentation: DocumentationEntry[] = [
     category: "REST API / Developer Documentation",
     status: "Published",
     description:
-      "Developer documentation for a business-management platform covering authentication, resources, workflows, webhooks, errors, API conventions, integration behavior, and the practical patterns developers need to move through the system with clarity.",
+      "Follow a request through Cedius, from authentication to the webhook that reports what changed. The reference explains how resources fit together and what to do when a request fails.",
     tags: ["REST API", "Authentication", "Webhooks", "API Reference"],
     href: "https://daramolafemi.github.io/cedius-developer-docs/",
   },
@@ -25,7 +25,7 @@ export const documentation: DocumentationEntry[] = [
     category: "Web3 / Smart Contract Documentation",
     status: "Published",
     description:
-      "Developer documentation for an ERC-20 escrow system covering contract architecture, escrow lifecycle, client and freelancer roles, token funding, platform fees, refunds, withdrawals, events, custom errors, frontend integration, and germane security considerations.",
+      "What happens to a client’s tokens between funding a job and paying a freelancer? Trace the contract through deposits, fees, withdrawals and refunds, with events and errors for the frontend.",
     tags: ["Solidity", "Ethereum", "ERC-20", "Escrow", "Smart Contracts"],
     href: "https://daramolafemi.github.io/erc20-escrow-smart-contract-docs/",
   },
@@ -35,7 +35,7 @@ export const documentation: DocumentationEntry[] = [
     category: "Application Documentation",
     status: "Published",
     description:
-      "Developer and product documentation for Harmattan-The 9ja Skies, covering application architecture, Open-Meteo integration, weather-code interpretation, ambient audio, accessibility, troubleshooting, and the practical design decisions that shape a distinctly local weather product.",
+      "How does a weather code become the sound of rain? Follow a forecast from Open-Meteo into Harmattan’s interface, then explore the audio controls, accessibility choices and troubleshooting guide.",
     tags: ["Weather API", "Open-Meteo", "Troubleshooting"],
     href: "https://daramolafemi.github.io/harmattan-developer-product-guide/",
   },
