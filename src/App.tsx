@@ -10,7 +10,7 @@ import LanguageSwitcher from "./components/LanguageSwitcher";
 import {
   featuredProjects,
   filters,
-  projectLabProjects,
+  additionalProjects,
   type Project,
 } from "./data/projects";
 import Contact from "./components/Contact";
@@ -22,6 +22,8 @@ import { shouldRestoreReloadScroll } from "./utils/navigation";
 import heroPlanetDataUri from "./assets/celestial/planet";
 import heroLightPlanetDataUri from "./assets/celestial-light/planet";
 import { useLanguage } from "./i18n";
+
+const allProjects = [...featuredProjects, ...additionalProjects];
 
 type ProjectCardProps = {
   project: Project;
@@ -175,10 +177,9 @@ export default function App() {
   const { translate, locale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All work");
-  const selection = useMemo(() => featuredProjects.filter(
+  const selection = useMemo(() => allProjects.filter(
     (p) => filter === "All work" || p.category === filter,
   ), [filter]);
-  const [projectLabOpen, setProjectLabOpen] = useState(false);
   const reduced = useReducedMotion();
   const desktopMotion = useDesktopMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -510,12 +511,6 @@ export default function App() {
               </span>
             </a>
           </div>
-          <div className="hero-rule">
-            <span>{translate("Engineering / Documentation / Poetry")}</span>
-            <span className="hero-signature">
-              {translate("An engineer’s archive, with a poet inside.")}
-            </span>
-          </div>
         </section>
         <section id="work" className="work section-pad">
           <div className="section-kicker">
@@ -544,7 +539,7 @@ export default function App() {
                 {translate(item)}
                 <span>
                   {String(
-                    featuredProjects.filter(
+                    allProjects.filter(
                       (project) =>
                         item === "All work" || project.category === item,
                     ).length,
@@ -556,43 +551,6 @@ export default function App() {
           <ProjectCarousel projects={selection} key={filter}>
             {renderProject}
           </ProjectCarousel>
-          <div className="project-lab">
-            <button
-              type="button"
-              className="project-lab-toggle"
-              aria-expanded={projectLabOpen}
-              aria-controls="project-lab-collection"
-              onClick={() => setProjectLabOpen((open) => !open)}
-            >
-              <span className="project-lab-heading">
-                <span>
-                  {translate(
-                    projectLabOpen
-                      ? "Close the Project Lab"
-                      : "Open the Project Lab",
-                  )}
-                </span>
-                <small>
-                  {translate("Other projects in motion.")}
-                </small>
-              </span>
-              <span className="project-lab-count" aria-hidden="true">
-                {String(projectLabProjects.length).padStart(2, "0")}{" "}
-                {translate(projectLabProjects.length === 1 ? "project" : "projects")}
-              </span>
-            </button>
-            <div
-              id="project-lab-collection"
-              className="project-lab-collection"
-              aria-hidden={!projectLabOpen}
-            >
-              {projectLabOpen && (
-                <ProjectCarousel projects={projectLabProjects} lab>
-                  {renderProject}
-                </ProjectCarousel>
-              )}
-            </div>
-          </div>
         </section>
         <DocumentationSection />
         <section id="about" className="about section-pad">

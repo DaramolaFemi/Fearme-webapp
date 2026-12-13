@@ -1,3 +1,4 @@
+import PoemSound from "./PoemSound";
 import { useEffect, useRef, useState } from "react";
 import { boySceneDesktop, boySceneMobile } from "../assets/poetry/boyScene";
 import { wedSceneDesktop, wedSceneMobile } from "../assets/poetry/wedScene";
@@ -131,7 +132,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
         </div>
       </header>
 
-      <div className="poetry-context-bar" aria-label="Poetry context">
+      <div role="region" className="poetry-context-bar" aria-label="Poetry context">
         <a className="poem-back" href="/#poetry">
           {translate("Selected poetry")}
         </a>
@@ -140,6 +141,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
             {poem.title}
           </span>
         )}
+        {poem && <PoemSound slug={poem.slug} />}
       </div>
       <main
         id="main"
@@ -195,18 +197,18 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
                   </>
                 ) : isGraveyard ? (
                   <>
-                    <span className="poem-title-line">A Graveyard</span>
+                    <span className="poem-title-line">A Graveyard</span>{" "}
                     <span className="poem-title-line">for Lovers</span>
                   </>
                 ) : isMinutesSilence ? (
                   <>
-                    <span className="poem-title-line">A Minute’s</span>
+                    <span className="poem-title-line">A Minute’s</span>{" "}
                     <span className="poem-title-line">Silence</span>
                   </>
                 ) : isWedMoonlit ? (
                   <>
-                    <span className="poem-title-line">He Took</span>
-                    <span className="poem-title-line">the One</span>
+                    <span className="poem-title-line">He Took</span>{" "}
+                    <span className="poem-title-line">the One</span>{" "}
                     <span className="poem-title-line">I Wed</span>
                   </>
                 ) : (

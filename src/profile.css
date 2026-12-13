@@ -102,13 +102,6 @@
   );
   color: #fff1d9;
 }
-.exposure span {
-  font:
-    100cqw/0.85 "Instrument Serif",
-    serif;
-  letter-spacing: -0.07em;
-  transform: translate(-4%, -8%);
-}
 .exposure svg {
   fill: none;
   stroke: currentColor;
@@ -170,35 +163,23 @@
 .bio-essay p:last-child {
   margin: 0;
 }
-.bio-links,
-.footer-directory {
+.bio-links {
   display: flex;
   flex-wrap: wrap;
   gap: 16px 32px;
-}
-.bio-links {
   border-top: 1px solid var(--line);
   padding: 32px 0;
   font-size: 15px;
 }
 .bio-links a,
-.footer-directory a,
 .bio-header a:nth-child(2) {
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-color: var(--line);
 }
 .bio-links a:hover,
-.footer-directory a:hover,
 .bio-header a:nth-child(2):hover {
   text-decoration-color: currentColor;
-}
-.footer .footer-directory {
-  grid-column: 1/-1;
-  grid-row: 3;
-  padding: 24px 0 0;
-  justify-content: flex-start;
-  font-size: 13px;
 }
 .about-copy .bio-more {
   display: block;
@@ -208,12 +189,6 @@
     serif;
   margin: 22px 0 10px;
   border-bottom: 1px solid var(--accent);
-}
-@media (max-width: 900px) {
-  .footer .footer-directory {
-    grid-row: 5;
-    padding: 8px 0 4px;
-  }
 }
 @media (max-width: 760px) {
   .bio-header .logo {
@@ -274,7 +249,7 @@
   padding: 26px 0;
   list-style: none;
   font:
-    400 clamp(30px, 3.15vw, 54px)/1.14 "Instrument Serif",
+    400 clamp(27px, 2.8vw, 48px)/1.14 "Instrument Serif",
     serif;
   letter-spacing: -0.015em;
 }
@@ -401,7 +376,7 @@
 }
 @media (max-width: 760px) {
   .manual summary {
-    font-size: clamp(24px, 6.6vw, 34px);
+    font-size: clamp(22px, 5.9vw, 30px);
     grid-template-columns: 22px 1fr 16px;
     gap: 10px;
     padding: 19px 0;
@@ -432,4 +407,133 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--signal);
+}
+
+.exposure img {
+  object-position: center 20%;
+}
+.exposure.digital svg {
+  z-index: 1;
+  filter: drop-shadow(0 0 3px #00444c);
+}
+.exposure.digital img {
+  mix-blend-mode: luminosity;
+  opacity: 0.84;
+}
+.off-duty {
+  display: grid;
+  grid-template-columns: 1.24fr 0.82fr 1fr;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  width: min(100%, 1020px);
+  margin: 3vw auto clamp(72px, 10vw, 150px);
+}
+.off-duty h2 {
+  position: static;
+  margin-bottom: 0.55em;
+}
+.off-duty :is(img, video, button) {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.off-duty button {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: #102526;
+  margin-top: 38%;
+  cursor: pointer;
+}
+.off-duty video {
+  aspect-ratio: 512/910;
+  object-fit: cover;
+}
+.off-duty button span {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #001315bc);
+  padding: 32px 8px 12px;
+  color: white;
+  font:
+    10px "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.off-duty > img {
+  align-self: start;
+  margin-top: 10%;
+}
+#documentation h2,
+#about h2,
+#poetry h2 {
+  font-size: clamp(38px, 4vw, 66px);
+}
+:root[data-theme="dark"] #about .capabilities h3 {
+  font-size: clamp(27px, 2.85vw, 43px);
+}
+@media (max-width: 700px) {
+  #about h2,
+  #poetry h2 {
+    font-size: clamp(30px, 9vw, 38px);
+  }
+  #documentation h2 {
+    font-size: min(9.5vw, 38px);
+  }
+  :root[data-theme="dark"] #poetry h2 {
+    font-size: min(8vw, 31px);
+  }
+  .off-duty {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+  .off-duty h2 {
+    font-size: clamp(29px, 7.6vw, 42px);
+  }
+  .off-duty button {
+    margin-top: 74%;
+  }
+  .off-duty > img {
+    width: 82%;
+    justify-self: end;
+    margin-top: -30%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .manual li:first-child details[open] path {
+    animation:
+      trace 1.6s ease-out,
+      breathe 5s ease-in-out var(--phase) infinite alternate;
+    transform-origin: 210px 115px;
+  }
+  .manual li:nth-child(2) details[open] svg {
+    animation: orbit-diagram 36s linear infinite;
+  }
+  .manual li:last-child details[open] path {
+    animation:
+      trace 1.6s ease-out,
+      wind 4s ease-in-out var(--phase) infinite alternate;
+  }
+  @keyframes breathe {
+    from {
+      transform: scaleY(0.77) rotate(-2deg);
+    }
+    to {
+      transform: scaleY(1.09) rotate(2deg);
+    }
+  }
+  @keyframes orbit-diagram {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes wind {
+    from {
+      transform: translate(-6px, -14px);
+    }
+    to {
+      transform: translate(6px, 12px);
+    }
+  }
 }

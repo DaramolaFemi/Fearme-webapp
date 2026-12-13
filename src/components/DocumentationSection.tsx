@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import ScrollReveal from "./ScrollReveal";
 import { documentation } from "../data/documentation";
 import { useLanguage } from "../i18n";
@@ -83,6 +84,7 @@ export default function DocumentationSection() {
                         return (
                           <path
                             key={n}
+                            style={{ "--phase": `${-t * 3}s` } as CSSProperties}
                             d={`M 12 ${38 + 154 * t} C 114 ${38 + 154 * t} 124 ${202 - 174 * t} 210 115 S 324 ${26 + 178 * t} 408 ${26 + 178 * t}`}
                           />
                         );
@@ -90,6 +92,7 @@ export default function DocumentationSection() {
                         return (
                           <path
                             key={n}
+                            style={{ "--phase": `${-t * 3}s` } as CSSProperties}
                             transform={`translate(210 115) rotate(${n * 2.8})`}
                             d="M -75 -75 H 75 V 75 H -75 Z"
                           />
@@ -97,6 +100,7 @@ export default function DocumentationSection() {
                       return (
                         <path
                           key={n}
+                          style={{ "--phase": `${-t * 3}s` } as CSSProperties}
                           d={`M 8 ${135 + 76 * t} Q 84 ${135 + 76 * t} 132 ${87 + 119 * t} T 220 ${66 + 90 * t} T 311 ${76 + 103 * t} T 412 ${47 + 79 * t}`}
                         />
                       );

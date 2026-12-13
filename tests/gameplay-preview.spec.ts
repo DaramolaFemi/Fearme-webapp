@@ -9,7 +9,7 @@ test("Flux preview autoplays only when its featured card is in view", async ({
   await page.goto("/");
   const visual = page.locator(fluxVisual);
   const video = visual.locator("video");
-  await expect(page.locator(".project-grid video")).toHaveCount(2);
+  await expect(page.locator(".project-grid video")).toHaveCount(3);
   await expect(video).not.toHaveAttribute("src");
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
@@ -35,10 +35,10 @@ test("Union preview also stays dormant until its card enters the viewport", asyn
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.locator(".folio-index [aria-label=\"Union Barbershop\"]").click();
   const visual = page.locator(".project.union .project-visual");
   const video = visual.locator("video");
   await expect(video).not.toHaveAttribute("src");
+  await page.locator('.folio-index [aria-label="Union Barbershop"]').click();
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
   await expect(video).toHaveAttribute("src", "/Video/union-feature-loop.mp4");
@@ -46,12 +46,11 @@ test("Union preview also stays dormant until its card enters the viewport", asyn
   await expect(video).not.toHaveClass(/is-playing/);
 });
 
-test("Project Lab keeps Zer0 Lane preview intent-driven on desktop", async ({
+test("Carousel keeps Zer0 Lane preview intent-driven on desktop", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await page.getByRole("button", { name: /Open the Project Lab/ }).click();
   await page.locator(".folio-index [aria-label=\"Zer0 Lane\"]").click();
   const visual = page.locator(".project.neon .project-visual");
   const video = visual.locator("video");

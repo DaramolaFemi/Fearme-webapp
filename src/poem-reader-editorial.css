@@ -1383,3 +1383,15 @@
     letter-spacing: 0.14em;
   }
 }
+.poetry-context-bar .poem-sound {
+  min-height:44px; margin-block:-9px; padding:0;
+  display:flex; align-items:center; gap:13px;
+  color:inherit; font:11px "IBM Plex Mono",monospace;
+  background:none; border:0; cursor:pointer; white-space:nowrap;
+}
+.poem-sound i {width:1px;height:6px; background:currentColor; box-shadow:-4px 0,4px 0;}
+.poem-sound[aria-pressed=true] i {color:var(--night-cyan);height:14px;box-shadow:-4px 0 0 -0.1px,4px 0;}
+@media(prefers-reduced-motion:no-preference){
+  .poem-sound[aria-pressed=true] i {animation:sound-wave 1.65s ease-in-out infinite alternate;}
+  @keyframes sound-wave {to{transform:scaleY(.42)}}
+}

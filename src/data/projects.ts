@@ -105,9 +105,9 @@ export const featuredProjects: Project[] = [
   },
 ];
 
-export const projectLabProjects: Project[] = [
+export const additionalProjects: Project[] = [
   {
-    id: "09",
+    id: "06",
     name: "Gleez",
     subtitle: "More than a cut. A standard.",
     category: "Web applications",
@@ -122,7 +122,7 @@ export const projectLabProjects: Project[] = [
     tags: ["Next.js", "Booking experience", "Premium UI"],
   },
   {
-    id: "10",
+    id: "07",
     name: "Bouldwood",
     subtitle: "A slower kind of shopping.",
     category: "Websites",
@@ -138,7 +138,7 @@ export const projectLabProjects: Project[] = [
   },
 
   {
-    id: "06",
+    id: "08",
     name: "Cedius",
     subtitle: "Less chasing numbers. More building a business.",
     category: "Web applications",
@@ -153,7 +153,7 @@ export const projectLabProjects: Project[] = [
     tags: ["Next.js", "React", "Prisma", "PostgreSQL"],
   },
   {
-    id: "07",
+    id: "09",
     name: "Zer0 Lane",
     subtitle: "Find your line.",
     category: "Web applications",
@@ -169,7 +169,7 @@ export const projectLabProjects: Project[] = [
     tags: ["Game development", "Interaction design"],
   },
   {
-    id: "08",
+    id: "10",
     name: "Harmattan 9ja Skies",
     mobileName: "Harmattan",
     subtitle: "The skies, closer to home.",

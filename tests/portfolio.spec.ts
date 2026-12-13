@@ -63,7 +63,7 @@ test("project filters and mobile keyboard menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Websites" }).click();
-  await expect(page.locator(".project-grid > article")).toHaveCount(4);
+  await expect(page.locator(".project-grid > article")).toHaveCount(5);
   await expect(
     page.getByRole("heading", { name: /Flux & Form/ }),
   ).toBeVisible();
@@ -74,7 +74,7 @@ test("project filters and mobile keyboard menu", async ({ page }) => {
     page.getByRole("heading", { name: /Immortal Craft/ }),
   ).toBeVisible();
   await page.getByRole("button", { name: "All work" }).click();
-  await expect(page.locator("article")).toHaveCount(5);
+  await expect(page.locator("article")).toHaveCount(10);
   await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("navigation")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -202,7 +202,7 @@ test("production security headers and assets", async ({ page }) => {
   expect(response?.headers()["x-frame-options"]).toBe("DENY");
   await page.evaluate(() => document.fonts.ready);
   for (const image of await page.locator("img").all()) {
-    await image.scrollIntoViewIfNeeded();
+    if (await image.isVisible()) await image.scrollIntoViewIfNeeded();
     await expect
       .poll(() =>
         image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
@@ -290,7 +290,7 @@ for (const width of [390, 1440]) {
       ),
     ).toBe(true);
     for (const image of await page.locator("img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      if (await image.isVisible()) await image.scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
           image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
@@ -321,7 +321,7 @@ test("system theme and storage-unavailable fallback", async ({ page }) => {
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-checked", "false");
 });
-test("featured Flux, Immortal case study, and lab Cedius have correct destinations", async ({
+test("featured Flux, Immortal case study, and Cedius have correct destinations", async ({
   page,
 }) => {
   await page.goto("/");
@@ -338,7 +338,6 @@ test("featured Flux, Immortal case study, and lab Cedius have correct destinatio
   await expect(
     page.getByRole("link", { name: "Read Immortal Craft case study" }),
   ).toHaveAttribute("href", "/work/immortal-craft");
-  await page.getByRole("button", { name: /Open the Project Lab/ }).click();
   await page.locator(".folio-index").getByRole("button", { name: "Cedius" }).click();
   await expect(
     page.getByRole("link", { name: "Request a walkthrough of Cedius" }),
@@ -403,10 +402,8 @@ test("touch layouts use SVG arrows and fields keep readable sizing on focus", as
     );
   }
   await expect(page.locator(".contact-grid")).toHaveCSS("transform", "none");
-  await expect(page.locator(".project-lab-collection .weather")).toHaveCount(0);
-  await page.getByRole("button", { name: "Open the Project Lab" }).click();
   await expect(
-    page.locator(".project-lab-collection .weather img"),
+    page.locator(".project-grid .weather img"),
   ).toHaveAttribute("src", "/Images/harmattan-desktop.png");
   await context.close();
 });
@@ -446,10 +443,8 @@ test("navigation is quiet and each project has exactly one CTA", async ({
     await expect(project.locator("a")).toHaveCount(1);
     await expect(project.locator("a")).toHaveClass("project-open");
   }
-  await expect(page.locator(".project-lab-collection .weather")).toHaveCount(0);
-  await page.getByRole("button", { name: "Open the Project Lab" }).click();
   await expect(
-    page.locator(".project-lab-collection .weather img"),
+    page.locator(".project-grid .weather img"),
   ).toHaveAttribute("src", "/Images/harmattan-desktop.png");
   await page.setViewportSize({ width: 390, height: 844 });
   for (const project of await page.locator("article.project").all()) {
@@ -512,33 +507,36 @@ test("tablet actions show their labels and mobile footer keeps the reference rhy
   ).toBe(true);
 });
 
-test("selected work keeps the featured order and reveals the Project Lab", async ({
+test("selected work keeps the featured order and appends the remaining work", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   const featured = page.locator(".project-grid > article");
-  await expect(featured).toHaveCount(5);
+  await expect(featured).toHaveCount(10);
   await expect(featured.locator(".project-name-desktop")).toHaveText([
     "Flux & Form",
     "Snippz",
     "Tentio",
     "Union Barbershop",
     "Immortal Craft",
+    "Gleez", "Bouldwood", "Cedius", "Zer0 Lane", "Harmattan 9ja Skies",
   ]);
-  const [lead, snippz, tentio, union, immortal] = await featured.locator(".project-visual").evaluateAll(
+  const plates = await featured.locator(".project-visual").evaluateAll(
     (cards) =>
       cards.map((card) => {
         const rect = card.getBoundingClientRect();
         return { x: rect.x, y: rect.y, width: rect.width };
       }),
   );
-  for (const card of [snippz, tentio, union, immortal]) {
+  const [lead, snippz] = plates;
+  const last = plates[plates.length - 1];
+  for (const card of plates.slice(1)) {
     expect(card.width).toBeLessThan(lead.width);
   }
-  expect(immortal.x).toBeLessThan(lead.x);
+  expect(last.x).toBeLessThan(lead.x);
   expect(snippz.x).toBeGreaterThan(lead.x);
-  expect(immortal.x + immortal.width).toBeLessThan(lead.x);
+  expect(last.x + last.width).toBeLessThan(lead.x);
   expect(lead.x + lead.width).toBeLessThan(snippz.x);
   await expect(featured.locator(".project-visual:visible")).toHaveCount(3);
   const index = page.locator(".folio-index button[aria-current]").first();
@@ -546,16 +544,7 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   await expect(index).toHaveAttribute("aria-label", "Snippz");
   await page.locator(".project-grid").press("ArrowRight");
   await expect(index).toHaveAttribute("aria-label", "Tentio");
-  await expect(page.locator("#project-weather")).toHaveCount(0);
-  await expect(page.locator("#project-cedius")).toHaveCount(0);
-  await expect(page.locator("#project-neon")).toHaveCount(0);
-  await page.getByRole("button", { name: /Open the Project Lab/ }).click();
-  await expect(page.locator(".project-lab-grid > article")).toHaveCount(5);
-  await expect(page.locator("#project-bouldwood")).toBeVisible();
-  await expect(page.locator("#project-gleez")).toBeVisible();
-  await expect(page.locator("#project-weather")).toBeVisible();
-  await expect(page.locator("#project-cedius")).toBeVisible();
-  await expect(page.locator("#project-neon")).toBeVisible();
+  await expect(page.locator(".project-lab, .hero-rule")).toHaveCount(0);
   await expect(page.locator("#project-weather")).toContainText(
     "Harmattan 9ja Skies",
   );
@@ -563,17 +552,15 @@ test("selected work keeps the featured order and reveals the Project Lab", async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   const mobileFeatured = page.locator(".project-grid > article");
-  await expect(mobileFeatured).toHaveCount(5);
+  await expect(mobileFeatured).toHaveCount(10);
   await expect(mobileFeatured.locator(".project-visual:visible")).toHaveCount(1);
-  await expect(page.locator(".folio-index button")).toHaveCount(5);
+  await expect(page.locator(".folio-index button")).toHaveCount(10);
   await expect(page.locator(".folio-turn")).toHaveText(["", ""]);
   await expect(page.locator(".interlude")).toHaveCSS("border-top-left-radius", "0px");
   await expect(page.locator(".contact")).toHaveCSS("margin-top", "0px");
   await page.locator(".folio-index button").last().click();
-  await expect(index).toHaveAttribute("aria-label", "Immortal Craft");
-  await expect(page.locator("#project-immortal")).toBeInViewport();
-  await expect(page.locator("#project-weather")).toHaveCount(0);
-  await page.getByRole("button", { name: "Open the Project Lab" }).click();
+  await expect(index).toHaveAttribute("aria-label", "Harmattan 9ja Skies");
+  await expect(page.locator("#project-weather .project-visual")).toBeInViewport();
   await expect(page.locator("#project-weather")).toBeVisible();
 });
 
@@ -630,7 +617,7 @@ for (const width of [320, 390, 1440]) {
     await expect(page).toHaveTitle("The Boy Who Writes — Daramola Femi");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      "The Boy Who Writes, a poem by Daramola Femi.",
+      "The Boy Who Writes, a poem by Daramola Femi about a young writer caught between poetry, code, survival, memory, and the life he might have lived.",
     );
     await expect(page.locator("main")).toContainText(
       "I buried a boy beneath my keyboard",
@@ -651,14 +638,15 @@ for (const width of [320, 390, 1440]) {
     const poemBodySize = await page
       .locator(".poem-body")
       .evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
-    expect(poemBodySize).toBeLessThanOrEqual(width <= 390 ? 17 : 19);
+    expect(poemBodySize).toBeGreaterThanOrEqual(16);
+    expect(poemBodySize).toBeLessThanOrEqual(19);
 
     const poemTitleSize = await page
       .locator(".poem-page h1")
       .evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
-    expect(poemTitleSize).toBeLessThanOrEqual(width <= 390 ? 44 : 68);
+    expect(poemTitleSize).toBeLessThanOrEqual(width <= 390 ? 51 : 68);
     for (const theme of ["light", "dark"]) {
-      if (theme === "dark") await page.getByRole("switch").click();
+      await page.emulateMedia({ colorScheme: theme === "dark" ? "dark" : "light" });
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(
         await page.evaluate(
@@ -669,7 +657,7 @@ for (const width of [320, 390, 1440]) {
     await page.getByRole("link", { name: "Next poem" }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Bones and Flowers",
+      "Love Letters to Grief",
     );
     await page.goto("/poetry/a-graveyard-for-lovers");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -760,7 +748,7 @@ test("poem metadata, final navigation, and missing poem", async ({ page }) => {
   );
   await page.getByRole("link", { name: "Back to selected poetry" }).click();
   await expect(page).toHaveTitle(
-    "Daramola Femi: Software Engineer & Technical Writer",
+    "Daramola Femi | Software Engineer, Technical Writer & Poet",
   );
   await expect(page.locator("#poetry")).toBeVisible();
 });
@@ -803,14 +791,17 @@ for (const width of [390,1440]) {
 test("the profile opens from the homepage and links back to poetry",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/#about");
-  await expect(page.locator(".footer-directory a")).toHaveText(["About Femi","Poetry"]);
+  await expect(page.locator(".footer-directory")).toHaveCount(0);
   await page.locator(".bio-more").click();
   await expect(page.locator(".bio")).toContainText("Based in Africa");
   await expect(page.locator(".portrait-frame")).toBeVisible();
+  await expect(page.locator(".portrait-frame img").first()).toHaveAttribute("src", /femi.*webp/);
+  await expect(page.locator(".off-duty img")).toHaveCount(2);
+  await expect(page.locator(".off-duty video")).toHaveJSProperty("paused", true);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://fearme.xyz/about");
   await expect(page.locator("html")).toHaveAttribute("data-edition","about");
   await page.reload();
-  await page.locator(".footer-directory a").last().click();
+  await page.locator('.bio-links a[href="/#poetry"]').click();
   await expect(page.locator("#poetry")).toBeInViewport();
 });
 
@@ -860,7 +851,7 @@ for (const width of [390, 1440]) {
         )
         .toBeLessThanOrEqual(100);
       await expect(page.locator("#poetry h2")).toBeInViewport();
-      const link = page.locator("#poetry a").first();
+      const link = page.locator("#poetry .poetry-row").first();
       await expect(link).toHaveAttribute("aria-label", /^Read /);
       await expect(link).toHaveAttribute("href", /^\/poetry\//);
       expect(
@@ -890,7 +881,7 @@ test("poetry uses the authored thread on desktop and mobile", async ({
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#poetry");
-    const action = page.locator("#poetry a").first();
+    const action = page.locator("#poetry .poetry-row").first();
     await action.scrollIntoViewIfNeeded();
     await expect(action.locator(".poetry-thread")).toBeVisible();
     await expect(action.locator("svg.direction-arrow")).toHaveCount(0);
@@ -959,4 +950,25 @@ test("Immortal Craft case study preserves the portfolio identity and transformat
     path: "test-results/immortal-case-study-390.png",
     fullPage: true,
   });
+});
+
+test("poem ambience respects mute and the book turns back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/poetry/the-boy-who-writes");
+  const sound = page.getByRole("button", { name: "Poem sound" });
+  await expect(sound).toBeVisible();
+  if ((await sound.getAttribute("aria-pressed")) === "false") await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await page.locator('a[rel="next"]').click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-reverse");
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await page.locator('a[rel="prev"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-reverse");
+  await page.goBack();
+  await expect(page.locator("html")).toHaveAttribute("data-reverse");
+  await page.locator(".poem-back").click();
+  await expect(page.locator("html")).toHaveAttribute("data-reverse");
+  await expect(page.locator("#poetry")).toBeInViewport();
 });

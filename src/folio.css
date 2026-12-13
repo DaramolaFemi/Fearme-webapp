@@ -58,10 +58,15 @@
 .folio-index {
   flex: 1;
   min-width: 0;
-  max-width: 380px;
+  max-width: 720px;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: safe center;
+  padding-block: 6px;
 }
 .folio-index button {
-  flex: 1;
+  flex: 1 0 max(44px, 10%);
   max-width: 76px;
   min-width: 0;
 }
@@ -111,7 +116,7 @@
       400 clamp(118px, 18vw, 250px)/1 "Instrument Serif",
       serif;
     letter-spacing: -0.055em;
-    animation: typeset 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: typeset 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .front-cover i {
     color: var(--accent);
@@ -157,7 +162,7 @@
   }
   :root[data-edition="about"] {
     --entrance: focus-in;
-    --duration: 0.88s;
+    --duration: 1.18s;
   }
   :root[data-edition="immortal-craft"] {
     --entrance: spread;
@@ -165,7 +170,7 @@
   }
   :root[data-edition="union-barbershop"] {
     --entrance: slide-print;
-    --duration: 0.82s;
+    --duration: 1.05s;
   }
   :root[data-edition="snippz"] {
     --entrance: rising-edge;
@@ -213,8 +218,15 @@
   }
   @keyframes focus-in {
     from {
-      opacity: 0;
-      transform: scale(1.026);
+      clip-path: inset(49.9% 0);
+      transform: scale(1.12);
+    }
+    22% {
+      clip-path: inset(46% 0);
+    }
+    to {
+      clip-path: inset(0);
+      transform: scale(1);
     }
   }
   @keyframes spread {
@@ -229,7 +241,7 @@
   @keyframes slide-print {
     from {
       opacity: 0.25;
-      transform: translateX(4%) rotate(0.7deg);
+      transform: translateX(24%) rotate(1deg);
     }
   }
   @keyframes rising-edge {
@@ -268,10 +280,32 @@
       filter: brightness(0.9);
     }
   }
-  @supports not (selector(:active-view-transition)) {
-    [data-turn] #root {
-      animation: var(--entrance) var(--duration) ease-out backwards;
-    }
+  :root[data-reverse]::view-transition-old(root) {
+    z-index: 0;
+    animation: under-page 1.04s ease-in-out reverse both;
+  }
+  :root[data-reverse]::view-transition-new(root) {
+    z-index: 2;
+    transform-origin: left center;
+    box-shadow: 8px 0 28px #13081825;
+    animation: turn-page 1.04s cubic-bezier(0.8, 0, 0.62, 0.94) reverse both;
+  }
+  [data-turn]:not([data-native]) #root {
+    animation: var(--entrance) var(--duration) ease-out backwards;
+  }
+  [data-turn][data-reverse]:not([data-native]) #root {
+    transform-origin: left top;
+    animation: turn-page 1s ease-in reverse backwards;
+  }
+  [data-turn][data-edition="poem"]:not([data-native], [data-reverse]) #root {
+    transform-origin: right top;
+    animation: turn-page 1s ease-in reverse backwards;
+  }
+  .leaf:is(.documentation, .poetry)
+    > :is(.documentation-heading, .poetry-intro, .section-kicker) {
+    translate: calc(-1 * var(--lift)) 0;
+    clip-path: inset(-1em calc(var(--bend, 0) * 74%) -1em -1em);
+    opacity: calc(1 - var(--bend, 0) * 0.7);
   }
 }
 
@@ -289,7 +323,7 @@
   isolation: isolate;
   --gutter: max(5vw, 24px);
 }
-.folio :is(.project-grid, .project-lab-grid) {
+.folio .project-grid {
   display: grid;
   grid-template-columns: 100%;
   gap: 0;
@@ -374,7 +408,7 @@
 }
 .work
   .folio
-  article.project:is([data-offset="-2"], [data-offset="2"])
+  article.project:not([data-offset="-1"], [data-offset="0"], [data-offset="1"])
   .project-visual {
   opacity: 0;
   pointer-events: none;
@@ -589,7 +623,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .work .folio article.project .project-visual {
     transition:
-      transform 1.05s var(--turn),
+      transform 0.82s var(--turn),
       opacity 0.55s ease,
       visibility 0.55s,
       filter 0.85s ease,
@@ -614,7 +648,7 @@
     --lift: calc(var(--bend, 0) * clamp(22px, 4.5vw, 62px));
     position: relative;
   }
-  .leaf:is(.work, .documentation, .about, .poetry)::before {
+  .leaf:is(.work, .about)::before {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -628,12 +662,22 @@
     opacity: min(1, calc(var(--bend, 0) * 8));
   }
   .leaf.work {
-    padding-bottom: clamp(32px, 5vw, 76px);
     background: var(--paper);
   }
   .leaf > :is(.section-kicker, .case-section-heading, .snippz-section-marker),
   .leaf.snippz-case-statement > * {
     translate: 0 calc(var(--lift) * 0.6);
     opacity: calc(1 - 0.48 * var(--bend, 0));
+  }
+}
+
+@media (max-width: 600px) {
+  .folio-index button {
+    flex-basis: 20%;
+  }
+}
+@media (max-width: 365px) {
+  .folio-index button {
+    flex-basis: 33.33333%;
   }
 }

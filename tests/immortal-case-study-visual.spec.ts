@@ -18,8 +18,8 @@ for (const width of [390, 1440]) {
         .evaluate((el) =>
           getComputedStyle(el).getPropertyValue("--case-red").trim(),
         ),
-    ).toBe("var(--accent)");
-    await expect(page.locator(".case-study img")).toHaveCount(3);
+    ).toBe(await page.locator(".case-study").evaluate(el => getComputedStyle(el).getPropertyValue("--accent").trim()));
+    await expect(page.locator(".case-study img")).toHaveCount(6);
     await expect(
       page.locator(".case-decision-number, .case-result-index"),
     ).toHaveCount(0);

@@ -1,21 +1,87 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import PortfolioFooter from "./PortfolioFooter";
 
-// A single portrait in src/assets/portrait replaces the letterpress artwork.
-const [portrait] = Object.values(
-  import.meta.glob<string>("../assets/portrait/*.{webp,jpg,jpeg,avif,png}", {
-    eager: true,
-    import: "default",
-  }),
-);
+import portrait from "../assets/portrait/femi.webp";
+
+function OffDuty() {
+  const film = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const video = film.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) video.pause();
+        else if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !video.dataset.paused
+        )
+          void video.play().catch(() => {});
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section className="off-duty" aria-label="Off the clock">
+      <div>
+        <h2>
+          Off the <em>clock.</em>
+        </h2>
+        <img
+          src="/off-duty/day.webp"
+          alt="Femi in a flat cap, relaxing by the window"
+          loading="lazy"
+          width="1086"
+          height="1448"
+        />
+      </div>
+      <button
+        type="button"
+        aria-label={playing ? "Pause clip" : "Play clip"}
+        onClick={() => {
+          const video = film.current!;
+          if (video.paused) {
+            delete video.dataset.paused;
+            void video.play().catch(() => {});
+          } else {
+            video.dataset.paused = "true";
+            video.pause();
+          }
+        }}
+      >
+        <video
+          ref={film}
+          src="/off-duty/motion.mp4"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          aria-label="Femi waving on the court"
+        />
+        <span>{playing ? "Pause" : "Play"} / 00:05</span>
+      </button>
+      <img
+        src="/off-duty/night.webp"
+        alt="Femi in mirrored sunglasses under violet light"
+        loading="lazy"
+        width="1440"
+        height="1800"
+      />
+    </section>
+  );
+}
 
 function Portrait() {
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = frame.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = matchMedia("(hover: none)");
     let raf = 0;
     let pointer: number | null = null;
     function draw() {
@@ -23,8 +89,11 @@ function Portrait() {
       const r = el.getBoundingClientRect();
       const progress = (innerHeight - r.top) / (innerHeight + r.height);
       const x = reduced.matches
-        ? 0.64
-        : (pointer ?? Math.max(0.14, Math.min(0.86, 1.15 - progress)));
+        ? 1
+        : (pointer ??
+          (touch.matches
+            ? Math.max(0.35, Math.min(1, 1.55 - progress * 1.5))
+            : 1));
       el.style.setProperty("--scan", (100 * x).toFixed(2) + "%");
       el.style.setProperty(
         "--yaw",
@@ -65,11 +134,7 @@ function Portrait() {
         ref={frame}
         className="portrait-frame"
         role="img"
-        aria-label={
-          portrait
-            ? "Portrait of Daramola Femi"
-            : "Femi’s monogram in type and digital halftone"
-        }
+        aria-label="Portrait of Daramola Femi"
       >
         {[false, true].map((scan) => (
           <div
@@ -77,22 +142,17 @@ function Portrait() {
             key={String(scan)}
             className={scan ? "exposure digital" : "exposure"}
           >
-            {portrait ? (
-              <img src={portrait} alt="" />
-            ) : (
-              <>
-                <span>
-                  F<i>.</i>
-                </span>
-                <svg viewBox="0 0 400 500" preserveAspectRatio="none">
-                  {Array.from({ length: 46 }, (_, n) => (
-                    <path
-                      key={n}
-                      d={`M -10 ${250 + n * 6} C 130 ${550 - n * 3} 250 ${70 + n * 10} 410 ${210 + n * 6}`}
-                    />
-                  ))}
-                </svg>
-              </>
+            <img src={portrait} alt="" />
+            {scan && (
+              <svg viewBox="0 0 1024 1280">
+                <g strokeWidth="2.5">
+                  <circle cx="642" cy="547" r="44" strokeDasharray="55 7 3 4" />
+                  <circle cx="642" cy="547" r="31" strokeDasharray="2 5" />
+                  <path d="M580 547h39m46 0h149l91-91h119M642 488v35m0 48v30M760 583h78l112-112h74M559 753l63-63h92l113-113V316l80-80h117M587 990l100-100v-80l96-96h241M699 938V819l91-91h234" />
+                  <circle cx="559" cy="753" r="6" />
+                  <circle cx="587" cy="990" r="6" />
+                </g>
+              </svg>
             )}
           </div>
         ))}
@@ -200,6 +260,7 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
+        <OffDuty />
         <div className="bio-links">
           <a href="/#work">Selected work</a>
           <a href="/#documentation">Documentation</a>

@@ -4,21 +4,36 @@ import { useLanguage } from "../i18n";
 
 type Props = {
   projects: Project[];
-  lab?: boolean;
   children: (project: Project, offset: number, select: () => void) => ReactNode;
 };
 
-export default function ProjectCarousel({
-  projects,
-  lab = false,
-  children,
-}: Props) {
+export default function ProjectCarousel({ projects, children }: Props) {
   const { translate } = useLanguage();
   const [current, setCurrent] = useState(0);
   const count = projects.length;
   const start = useRef<number | null>(null);
   const dragged = useRef(false);
   const track = useRef<HTMLDivElement>(null);
+
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = strip.current;
+    const selected = rail?.children[current] as HTMLElement | undefined;
+    if (!rail || !selected) return;
+    function center() {
+      if (!rail || !selected) return;
+      rail.scrollTo({
+        left:
+          selected.offsetLeft + (selected.offsetWidth - rail.clientWidth) / 2,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+    const observer = new ResizeObserver(center);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [current]);
 
   function step(direction: number) {
     setCurrent((i) => (i + direction + count) % count);
@@ -41,7 +56,7 @@ export default function ProjectCarousel({
       className="folio"
       role="region"
       aria-roledescription="carousel"
-      aria-label={translate(lab ? "Project Lab" : "Selected work")}
+      aria-label={translate("Selected work")}
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey || count < 2) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -52,7 +67,7 @@ export default function ProjectCarousel({
       }}
     >
       <div
-        className={lab ? "project-lab-grid" : "project-grid"}
+        className="project-grid"
         ref={track}
         tabIndex={count > 1 ? 0 : undefined}
         onPointerDown={(event) => {
@@ -107,7 +122,7 @@ export default function ProjectCarousel({
             aria-label={translate("Previous")}
             onClick={() => step(-1)}
           />
-          <div className="folio-index">
+          <div className="folio-index" ref={strip}>
             {projects.map((project, i) => (
               <button
                 key={project.id}
