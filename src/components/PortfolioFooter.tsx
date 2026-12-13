@@ -16,7 +16,11 @@ const socials = [
   },
   { name: "X", href: "https://x.com/darams410", Icon: FaXTwitter },
   { name: "Medium", href: "https://medium.com/@daramola772", Icon: FaMedium },
-  { name: "Instagram", href: "", Icon: FaInstagram },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/femidarams/",
+    Icon: FaInstagram,
+  },
 ];
 const edge = "M0 4 C155 4 205 124 370 124 H1165 C1305 124 1365 103 1440 4";
 
@@ -42,20 +46,18 @@ export default function PortfolioFooter() {
           © {new Date().getFullYear()} Daramola Femi
         </span>
         <div className="footer-socials">
-          {socials
-            .filter(({ href }) => href)
-            .map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                aria-label={name}
-                title={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon aria-hidden="true" focusable="false" />
-              </a>
-            ))}
+          {socials.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              aria-label={name}
+              title={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon aria-hidden="true" focusable="false" />
+            </a>
+          ))}
         </div>
         <a className="footer-back-to-top" href="#top">
           Back to top

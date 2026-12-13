@@ -500,7 +500,11 @@ test("tablet actions show their labels and mobile footer keeps the reference rhy
     "nowrap",
   );
   const icons = footer.locator(".footer-socials a[aria-label] svg");
-  await expect(icons).toHaveCount(4);
+  await expect(icons).toHaveCount(5);
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/femidarams/",
+  );
   const positions = await icons.evaluateAll((nodes) =>
     nodes.map((node) => node.getBoundingClientRect().top),
   );
