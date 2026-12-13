@@ -1,3 +1,4 @@
+import SectionMotion from "./SectionMotion";
 import { lazy, Suspense, useEffect } from "react";
 import PageBoundary from "./PageBoundary";
 import ScrollPositionRestoration from "./ScrollPositionRestoration";
@@ -117,6 +118,7 @@ export default function SitePage() {
         ) : (
           <App />
         )}
+        <SectionMotion />
       </Suspense>
     </PageBoundary>
   );

@@ -1,0 +1,354 @@
+.work .filters {
+  margin-bottom: 0;
+}
+.folio-controls,
+.folio-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio-controls {
+  padding: 10px 0;
+  position: relative;
+}
+.folio-controls button {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 44px;
+  color: var(--ink);
+  font:
+    italic 24px "Instrument Serif",
+    serif;
+}
+.folio-index button {
+  width: clamp(32px, 4vw, 60px);
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  color: var(--muted);
+  position: relative;
+}
+.folio-index button::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 3px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.folio-index button[aria-current]::after {
+  transform: scaleX(1);
+}
+.folio-controls button:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+.reader-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.folio :is(.project-grid, .project-lab-grid) {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  margin: 0;
+  padding: 0;
+}
+.folio .project {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border-radius: 0;
+  border-inline: 0;
+  box-shadow: none;
+}
+.folio .project .project-heading h3 {
+  font:
+    400 clamp(36px, 3.8vw, 72px)/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.025em;
+}
+.folio .project-number {
+  display: none;
+}
+.folio .project .project-card-footer .tags span {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 0;
+  font:
+    10px/1.5 "IBM Plex Mono",
+    monospace;
+}
+.folio .tags span:not(:last-child)::after {
+  content: " /" !important;
+  color: var(--accent);
+}
+.folio .project .project-card-body > p:not(.project-status) {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.folio .project .project-card-body {
+  padding: 22px 2px;
+}
+.folio .project .project-heading {
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.folio .project .project-heading > span {
+  text-align: left;
+}
+.folio .project .project-open:focus-visible {
+  outline-offset: -2px;
+}
+@media (min-width: 901px) {
+  .folio .project {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    align-items: center;
+    background: var(--panel);
+  }
+  .folio .project .project-card-body {
+    height: 100%;
+    background: var(--paper);
+    padding: clamp(22px, 3vw, 58px);
+    padding-right: 6px;
+  }
+  .work .folio .project .project-visual {
+    width: 100%;
+    aspect-ratio: 1.72;
+    border: none;
+  }
+  .folio .project .project-heading {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .folio .project .project-heading > span {
+    font:
+      11px "IBM Plex Mono",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .folio .project .project-status {
+    margin-bottom: clamp(16px, 2vw, 40px);
+  }
+  .folio .project h4 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .work .folio .project .project-visual {
+    aspect-ratio: 1.65;
+  }
+  .folio-controls button {
+    font-size: 20px;
+  }
+  .folio-index button {
+    font-size: 11px;
+    width: clamp(26px, 8vw, 44px);
+  }
+  .folio .project .project-card-body > p:not(.project-status) {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio :is(.project-grid, .project-lab-grid) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-cover] .front-cover {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    color: var(--ink);
+    background: var(--paper);
+    pointer-events: none;
+    text-align: center;
+    animation: lift-cover 0.78s 4s cubic-bezier(0.72, 0, 0.18, 1) forwards;
+  }
+  [data-cover="ready"] .front-cover {
+    animation-delay: 1.15s;
+  }
+  .front-cover strong {
+    display: block;
+    font:
+      400 clamp(118px, 18vw, 250px)/1 "Instrument Serif",
+      serif;
+    letter-spacing: -0.055em;
+    animation: typeset 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .front-cover i {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .front-cover span {
+    display: block;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--accent);
+    font:
+      11px "IBM Plex Mono",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    animation: typeset 0.68s 0.32s both;
+  }
+  @keyframes typeset {
+    from {
+      clip-path: inset(0 0 100%);
+      transform: translateY(18px);
+    }
+    to {
+      clip-path: inset(0);
+      transform: none;
+    }
+  }
+  @keyframes lift-cover {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 100%);
+      visibility: hidden;
+    }
+  }
+  .print-tiles,
+  .print-line {
+    position: relative;
+  }
+  :is(.print-line, .print-tiles).in-print::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: right;
+    animation: ink-rule 1.15s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+  }
+  .print-tiles.in-print::after {
+    height: clamp(24px, 4vw, 60px);
+    --unit: clamp(12px, 2vw, 30px);
+    background: conic-gradient(
+        from 90deg,
+        var(--accent) 25%,
+        transparent 0 50%,
+        var(--accent) 0 75%,
+        transparent 0
+      )
+      0 0 / calc(2 * var(--unit)) calc(2 * var(--unit));
+    transform-origin: bottom left;
+    top: auto;
+    bottom: 100%;
+    animation-name: ink-tiles;
+  }
+  @keyframes ink-rule {
+    0% {
+      transform: scaleX(0);
+    }
+    68% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes ink-tiles {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    50% {
+      clip-path: inset(0);
+      transform: scaleY(1);
+    }
+    100% {
+      clip-path: inset(0 0 0 100%);
+      transform: scaleY(0.05);
+      opacity: 0;
+    }
+  }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 1.15s;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    z-index: 2;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 10px 0 40px #18081340;
+    animation: turn-page 1.15s cubic-bezier(0.55, 0.06, 0.24, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: under-page 1.15s ease-out both;
+  }
+  @keyframes turn-page {
+    from {
+      transform: perspective(180vw) rotateY(0deg);
+    }
+    to {
+      transform: perspective(180vw) rotateY(-94deg);
+      filter: brightness(0.72);
+    }
+  }
+  @keyframes under-page {
+    from {
+      transform: translateX(5%);
+      filter: brightness(0.72);
+    }
+    to {
+      transform: none;
+      filter: none;
+    }
+  }
+  @supports not (view-transition-name: root) {
+    [data-turn] body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      pointer-events: none;
+      z-index: 9999;
+      transform-origin: left;
+      backface-visibility: hidden;
+      animation: turn-page 1.15s cubic-bezier(0.55, 0.06, 0.24, 1) forwards;
+    }
+  }
+}
+
+.folio .project.flux-form .project-visual :is(img, video) {
+  object-fit: contain;
+  object-position: center;
+}
+.work .folio .project.flux-form .project-visual {
+  aspect-ratio: 1280/654;
+}
+
+:root[data-theme="dark"] .folio-controls button:is(:hover, [aria-current]),
+:root[data-theme="dark"] .folio .project .project-heading > span {
+  color: var(--night-cyan);
+}
+:root[data-theme="dark"] .folio-index button::after {
+  background: var(--night-cyan);
+}

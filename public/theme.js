@@ -5,3 +5,14 @@
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#201c27' : '#f3f0e8');
 })();
+
+// Decide before first paint so returning from a poem never replays the cover.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const internal = document.referrer.startsWith(location.origin + '/');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation?.type === 'navigate') {
+    if (internal) document.documentElement.dataset.turn = 'true';
+    else if (location.pathname === '/' && !location.hash)
+      document.documentElement.dataset.cover = 'true';
+  }
+}

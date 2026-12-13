@@ -1,3 +1,4 @@
+import ProjectCarousel from "./components/ProjectCarousel";
 import Arrow from "./components/Arrow";
 import ScrollReveal, { ReadingProgress } from "./components/ScrollReveal";
 import { useDesktopMotion } from "./hooks/useDesktopMotion";
@@ -172,6 +173,9 @@ export default function App() {
   const { translate, locale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All work");
+  const selection = featuredProjects.filter(
+    (p) => filter === "All work" || p.category === filter,
+  );
   const [projectLabOpen, setProjectLabOpen] = useState(false);
   const reduced = useReducedMotion();
   const desktopMotion = useDesktopMotion();
@@ -418,7 +422,6 @@ export default function App() {
                   {translate("Code with")}{" "}
                   <em
                     className="hero-emphasis hero-emphasis-intent"
-                    aria-label={translate("intent.")}
                   >
                     {locale === "en" ? (
                       <>
@@ -429,6 +432,7 @@ export default function App() {
                         <span className="hero-letter" aria-hidden="true" style={{ "--x": "-0.016em", "--r": "-0.35deg" } as CSSProperties}>n</span>
                         <span className="hero-letter" aria-hidden="true" style={{ "--x": "0.014em", "--r": "0.25deg" } as CSSProperties}>t</span>
                         <span className="hero-letter hero-letter-punctuation" aria-hidden="true" style={{ "--x": "0.008em", "--r": "0deg" } as CSSProperties}>.</span>
+                        <span className="reader-only">intent.</span>
                       </>
                     ) : (
                       translate("intent.")
@@ -449,7 +453,6 @@ export default function App() {
                   {translate("Words with")}{" "}
                   <em
                     className="hero-emphasis hero-emphasis-weight"
-                    aria-label={translate("weight.")}
                   >
                     {locale === "en" ? (
                       <>
@@ -460,6 +463,7 @@ export default function App() {
                         <span className="hero-letter" aria-hidden="true">h</span>
                         <span className="hero-letter" aria-hidden="true">t</span>
                         <span className="hero-letter hero-letter-punctuation" aria-hidden="true">.</span>
+                        <span className="reader-only">weight.</span>
                       </>
                     ) : (
                       translate("weight.")
@@ -494,6 +498,7 @@ export default function App() {
             <a
               className="hero-index featured-shortcut"
               href="#project-flux-form"
+              onClick={() => setFilter("All work")}
             >
               {translate("Latest work / Flux & Form")}
               <br />
@@ -546,10 +551,8 @@ export default function App() {
               </button>
             ))}
           </div>
-          <div className="project-grid">
-            {featuredProjects
-              .filter((p) => filter === "All work" || p.category === filter)
-              .map((project) => (
+          <ProjectCarousel projects={selection} key={filter}>
+            {selection.map((project) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
@@ -557,7 +560,7 @@ export default function App() {
                   desktopMotion={desktopMotion}
                 />
               ))}
-          </div>
+          </ProjectCarousel>
           <div className="project-lab">
             <button
               type="button"
@@ -589,12 +592,7 @@ export default function App() {
               aria-hidden={!projectLabOpen}
             >
               {projectLabOpen && (
-                <motion.div
-                  className="project-lab-grid"
-                  initial={reduced ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <ProjectCarousel projects={projectLabProjects} lab>
                   {projectLabProjects.map((project) => (
                     <ProjectCard
                       key={project.id}
@@ -603,7 +601,7 @@ export default function App() {
                       desktopMotion={desktopMotion}
                     />
                   ))}
-                </motion.div>
+                </ProjectCarousel>
               )}
             </div>
           </div>

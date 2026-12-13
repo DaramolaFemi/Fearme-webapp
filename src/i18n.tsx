@@ -30,6 +30,8 @@ const MANUAL_STORAGE_KEY = "fearme-language-manual";
 
 const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
   nl: {
+    Previous: "Vorige",
+    Next: "Volgende",
     "Barbershop redesign": "Herontwerp van een barbershop",
     "Redesign preview": "Voorbeeld van het herontwerp",
     "The shop’s character, brought online.": "Het karakter van de zaak, online gebracht.",
@@ -189,6 +191,8 @@ const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Poem not found": "Gedicht niet gevonden",
   },
   de: {
+    Previous: "Zurück",
+    Next: "Weiter",
     "Barbershop redesign": "Barbershop-Neugestaltung",
     "Redesign preview": "Vorschau der Neugestaltung",
     "The shop’s character, brought online.": "Der Charakter des Shops, online gebracht.",
@@ -348,6 +352,8 @@ const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Poem not found": "Gedicht nicht gefunden",
   },
   fr: {
+    Previous: "Précédent",
+    Next: "Suivant",
     "Barbershop redesign": "Refonte de barbershop",
     "Redesign preview": "Aperçu de la refonte",
     "The shop’s character, brought online.": "Le caractère du salon, porté en ligne.",
@@ -507,6 +513,8 @@ const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Poem not found": "Poème introuvable",
   },
   es: {
+    Previous: "Anterior",
+    Next: "Siguiente",
     "Barbershop redesign": "Rediseño de barbería",
     "Redesign preview": "Vista previa del rediseño",
     "The shop’s character, brought online.": "El carácter del local, llevado a la web.",
@@ -666,6 +674,8 @@ const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Poem not found": "Poema no encontrado",
   },
   pt: {
+    Previous: "Anterior",
+    Next: "Próximo",
     "Barbershop redesign": "Redesign de barbearia",
     "Redesign preview": "Prévia do redesign",
     "The shop’s character, brought online.": "O caráter da barbearia, levado para a web.",

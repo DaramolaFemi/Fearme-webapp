@@ -17,7 +17,8 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     expect(errors).toEqual([]);
     for (const image of await page.locator("img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      // The inactive theme’s planet is loaded but has no layout box.
+      if (await image.isVisible()) await image.scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
           image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
@@ -527,10 +528,15 @@ test("selected work keeps the featured order and reveals the Project Lab", async
         return { x: rect.x, y: rect.y, width: rect.width };
       }),
   );
-  expect(lead.width).toBeGreaterThan(snippz.width * 1.9);
-  expect(snippz.y).toBe(tentio.y);
-  expect(union.y).toBe(immortal.y);
-  expect(union.y).toBeGreaterThan(snippz.y);
+  for (const card of [snippz, tentio, union, immortal]) {
+    expect(card.width).toBe(lead.width);
+    expect(card.x).toBeGreaterThan(lead.x);
+  }
+  const index = page.locator(".folio-index button[aria-current]").first();
+  await page.locator(".folio-controls").getByText("Next", {exact:true}).click();
+  await expect(index).toHaveAttribute("aria-label", "Snippz");
+  await page.locator(".project-grid").press("ArrowRight");
+  await expect(index).toHaveAttribute("aria-label", "Tentio");
   await expect(page.locator("#project-weather")).toHaveCount(0);
   await expect(page.locator("#project-cedius")).toHaveCount(0);
   await expect(page.locator("#project-neon")).toHaveCount(0);
@@ -555,10 +561,10 @@ test("selected work keeps the featured order and reveals the Project Lab", async
       return { x: rect.x, y: rect.y };
     }),
   );
-  expect(new Set(mobileCards.map((card) => card.x)).size).toBe(1);
-  expect(mobileCards.map((card) => card.y)).toEqual(
-    [...mobileCards.map((card) => card.y)].sort((a, b) => a - b),
-  );
+  expect(new Set(mobileCards.map((card) => card.x)).size).toBe(5);
+  await page.locator(".folio-index button").last().click();
+  await expect(index).toHaveAttribute("aria-label", "Immortal Craft");
+  await expect(page.locator("#project-immortal")).toBeInViewport();
   await expect(page.locator("#project-weather")).toHaveCount(0);
   await page.getByRole("button", { name: "Open the Project Lab" }).click();
   await expect(page.locator("#project-weather")).toBeVisible();
