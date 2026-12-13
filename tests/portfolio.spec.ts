@@ -525,9 +525,9 @@ test("selected work keeps the featured order and appends the remaining work", as
   await expect(featured).toHaveCount(10);
   await expect(featured.locator(".project-name-desktop")).toHaveText([
     "Flux & Form",
-    "Snippz",
-    "Tentio",
     "Union Barbershop",
+    "Tentio",
+    "Snippz",
     "Immortal Craft",
     "Gleez", "Bouldwood", "Cedius", "Zer0 Lane", "Harmattan 9ja Skies",
   ]);
@@ -538,19 +538,19 @@ test("selected work keeps the featured order and appends the remaining work", as
         return { x: rect.x, y: rect.y, width: rect.width };
       }),
   );
-  const [lead, snippz] = plates;
+  const [lead, union] = plates;
   const last = plates[plates.length - 1];
   for (const card of plates.slice(1)) {
     expect(card.width).toBeLessThan(lead.width);
   }
   expect(last.x).toBeLessThan(lead.x);
-  expect(snippz.x).toBeGreaterThan(lead.x);
+  expect(union.x).toBeGreaterThan(lead.x);
   expect(last.x + last.width).toBeLessThan(lead.x);
-  expect(lead.x + lead.width).toBeLessThan(snippz.x);
+  expect(lead.x + lead.width).toBeLessThan(union.x);
   await expect(featured.locator(".project-visual:visible")).toHaveCount(3);
   const index = page.locator(".folio-index button[aria-current]").first();
   await page.locator(".folio-controls").getByRole("button", {name:"Next", exact:true}).click();
-  await expect(index).toHaveAttribute("aria-label", "Snippz");
+  await expect(index).toHaveAttribute("aria-label", "Union Barbershop");
   await page.locator(".project-grid").press("ArrowRight");
   await expect(index).toHaveAttribute("aria-label", "Tentio");
   await expect(page.locator(".project-lab, .hero-rule")).toHaveCount(0);
@@ -1025,4 +1025,20 @@ test("phone hero contains the planet and documentation scrolls without masking t
     await expect(heading).toHaveCSS("clip-path", "none");
   }
   await expect(heading).toHaveCSS("opacity", "1");
+});
+
+test("horizontal trackpad swipes turn one card per gesture and preserve vertical scrolling",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/#work");
+ const track=page.locator(".project-grid");
+ await track.scrollIntoViewIfNeeded();
+ const selected=page.locator(".folio-index [aria-current]");
+ const wheel=(x:number,y:number)=>track.evaluate((el,[deltaX,deltaY])=>el.dispatchEvent(new WheelEvent("wheel",{deltaX,deltaY,bubbles:true,cancelable:true})),[x,y]);
+ expect(await wheel(4,80)).toBe(true);
+ await track.evaluate(el=>[58,64,35,17,4].forEach(deltaX=>el.dispatchEvent(new WheelEvent("wheel",{deltaX,cancelable:true}))));
+ await expect(selected).toHaveAttribute("aria-label","Union Barbershop");
+ await page.waitForTimeout(220);
+ expect(await wheel(-68,3)).toBe(false);
+ await expect(selected).toHaveAttribute("aria-label","Flux & Form");
 });

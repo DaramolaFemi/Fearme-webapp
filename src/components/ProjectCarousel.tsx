@@ -35,6 +35,50 @@ export default function ProjectCarousel({ projects, children }: Props) {
     return () => observer.disconnect();
   }, [current]);
 
+  useEffect(() => {
+    const area = track.current;
+    if (!area || count < 2) return;
+    let last = -Infinity;
+    let distance = 0;
+    let turned = false;
+
+    function swipe(event: WheelEvent) {
+      const { deltaX, deltaY, timeStamp } = event;
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        Math.abs(deltaX) <= Math.abs(deltaY) * 1.25
+      )
+        return;
+      // Consume horizontal gestures only. Momentum belongs to the same turn.
+      event.preventDefault();
+      if (timeStamp - last > 160) {
+        turned = false;
+        distance = 0;
+      }
+      last = timeStamp;
+      if (turned) return;
+      distance +=
+        deltaX *
+        (event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? window.innerWidth
+            : 1);
+      if (Math.abs(distance) < 36) return;
+      turned = true;
+      if (
+        document.activeElement instanceof HTMLAnchorElement &&
+        area?.contains(document.activeElement)
+      )
+        area.focus({ preventScroll: true });
+      setCurrent((i) => (i + Math.sign(distance) + count) % count);
+    }
+
+    area.addEventListener("wheel", swipe, { passive: false });
+    return () => area.removeEventListener("wheel", swipe);
+  }, [count]);
+
   function step(direction: number) {
     setCurrent((i) => (i + direction + count) % count);
   }

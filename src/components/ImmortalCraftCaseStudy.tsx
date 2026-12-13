@@ -288,7 +288,7 @@ export default function ImmortalCraftCaseStudy() {
                     src="/Images/case-studies/immortal-redesign-hero.webp"
                     alt="The finished Immortal Craft desktop homepage with the lounge, navigation, booking action and editorial hero typography"
                     width={1600}
-                    height={1000}
+                    height={870}
                     loading="lazy"
                   />
                   <figcaption>

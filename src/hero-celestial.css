@@ -1341,7 +1341,7 @@
     min-height: max(474px, calc(100svh - 76px));
     display: flex;
     flex-direction: column;
-    padding-block: clamp(30px, 11svh, 112px) clamp(30px, 7svh, 76px);
+    padding-block: clamp(30px, 10svh, 100px) clamp(30px, 7svh, 76px);
   }
   .hero .hero-meta { display: none; }
   .hero h1 {
@@ -1366,22 +1366,22 @@
   }
   .hero-intro .small-label {
     display: block;
-    font-size: clamp(15px, 4.2vw, 19px);
+    font-size: clamp(13px, 3.65vw, 17px);
     line-height: 1.4;
     margin-top: auto;
   }
   .hero .hero-intro p {
-    font-size: clamp(19px, 6.15vw, 28px);
+    font-size: clamp(17px, 5.35vw, 25px);
     line-height: 1.45;
     letter-spacing: -0.015em;
     max-width: 23ch;
     text-wrap: balance;
-    margin: clamp(16px, 3svh, 32px) 0 clamp(28px, 6svh, 62px);
+    margin: clamp(14px, 2.3svh, 22px) 0 12px;
   }
   .hero .hero-intro .text-link {
-    margin-top: auto;
+    margin: 0 0 clamp(16px, 6svh, 76px);
     min-height: 44px;
-    font-size: clamp(16px, 4.3vw, 19px);
+    font: italic 21px/1.2 "Instrument Serif", serif;
     align-items: center;
   }
   .hero .hero-celestial {
@@ -1389,11 +1389,25 @@
     transform: translateY(-50%);
     height: min(520px, 100%);
   }
-  #work.section-pad { padding-top: 28px; }
+  .hero-intro .text-link .hero-action-line { background: var(--accent); }
+  #work.section-pad { padding-top: 0; }
+  #work .section-heading {
+    margin-top: 0;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    gap: 14px;
+  }
+  #work h2 { font-size:clamp(30px,8.5vw,41px); text-wrap: balance; }
+  #work .section-heading > p {line-height:1.6;padding-bottom:0}
+
 }
 @media (max-width: 600px) and (min-height: 710px) {
   .hero .hero-celestial {
     transform-origin: right center;
     transform: translateY(-50%) scale(1.16);
   }
+}
+
+@media (min-width: 901px) {
+  #work h2 {font-size:clamp(39px,4.12vw,68px)}
 }

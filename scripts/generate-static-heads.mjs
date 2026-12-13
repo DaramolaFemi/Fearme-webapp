@@ -20,6 +20,11 @@ const routes = [
       "Daramola Femi is a software engineer, technical writer, and poet based in Africa. Explore his software projects, documentation, and poetry.",
   },
   {
+    path: "/reviews",
+    title: "Client Reviews | Daramola Femi",
+    description: "A collection of client reviews for Daramola Femi, with links to the Immortal Craft and Union Barbershop website case studies.",
+  },
+  {
     path: "/philosophy",
     title: "Philosophy | Daramola Femi",
     description: "Daramola Femi on choosing typography, designing for real people and finding the right visual language for a brand through editorial design, minimalism and neo-brutalism.",
@@ -134,6 +139,8 @@ function replaceRequired(document, pattern, replacement) {
 for (const page of routes) {
   const url = `https://fearme.xyz${page.path}`;
   let html = source;
+  // Keep the direct preview out of search until client quotes are supplied.
+  if (page.path === "/reviews") html = html.replace("index, follow, max-image-preview:large", "noindex, follow");
   html = replaceRequired(
     html,
     /<title>[^<]*<\/title>/,

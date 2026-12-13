@@ -444,47 +444,6 @@
   visibility: hidden;
   z-index: 1;
 }
-.work .folio .immortal .project-visual {
-  container-type: inline-size;
-}
-.folio .immortal-card-nav {
-  min-height: 10cqw;
-  grid-template-columns: 1fr auto;
-  padding-inline: 4cqw;
-}
-.folio .immortal-card-links,
-.folio .immortal-card-foot,
-.folio .immortal-card-hero-copy > b {
-  display: none;
-}
-.folio .immortal-card-brand > strong {
-  font-size: 1.8cqw;
-}
-.folio .immortal-card-brand > small,
-.folio .immortal-card-booking small {
-  font-size: 1.1cqw;
-}
-.folio .immortal-card-booking strong {
-  font-size: 1.6cqw;
-}
-.folio .immortal-card-hero-copy {
-  top: 28%;
-  left: 4cqw;
-}
-.folio .immortal-card-hero-copy > span {
-  font-size: 1.25cqw;
-  margin-bottom: 2cqw;
-}
-.folio .immortal-card-hero-copy > strong {
-  font-size: 10cqw;
-  line-height: 0.93;
-}
-.folio .immortal-card-hero-copy > i {
-  margin: 2cqw 0;
-}
-.folio .immortal-card-hero-copy > small {
-  font-size: 1.55cqw;
-}
 .folio-controls {
   position: absolute;
   inset: var(--stage) 0 auto;
@@ -571,30 +530,57 @@
 .plate-note {
   grid-area: 1 / 2 / 3 / 3;
 }
+.plate-action {
+  --rim: var(--accent);
+  width: min(100%, 218px);
+  filter: drop-shadow(0 0 5px rgb(222 29 106 / 0.25));
+}
+:root[data-theme="dark"] .plate-action {
+  --rim: #ef478b;
+}
 .project-visit {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  width: min(100%, 240px);
-  padding: 12px 18px;
-  min-height: 48px;
-  background:
-    linear-gradient(120deg, #f55f9733, transparent 42%, #ff80a818),
-    linear-gradient(175deg, #c2185b, #920f42);
-  box-shadow:
-    inset 0 1px 0 #ff9ac5a8,
-    inset 0 -1px 0 #fa6b9b60,
-    inset 0 0 0 1px #ff619951;
-  color: white;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  color: var(--ink);
   position: relative;
   font:
     500 14px/1.25 "IBM Plex Sans",
     sans-serif;
   text-decoration: none;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.project-visit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    var(--rim),
+    var(--accent) 65%,
+    var(--rim)
+  );
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%,
+    0 0,
+    2px 2px,
+    2px calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 11px,
+    calc(100% - 11px) 2px,
+    2px 2px
+  );
 }
 .project-visit::after {
+  color: var(--rim);
   content: "";
   width: 10px;
   height: 16px;
@@ -607,30 +593,23 @@
     transparent 70%
   );
 }
-.project-visit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-      110deg,
-      transparent 30%,
-      #fff2 48%,
-      transparent 58%
-    )
-    95% 0 / 250% 100%;
-}
-.project-visit:is(:hover, :focus-visible)::before {
-  background-position: 0 0;
+.plate-action:is(:hover, :focus-within) {
+  filter: drop-shadow(0 0 7px rgb(229 28 109 / 0.58));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-visit::before {
-    transition: background-position 0.9s ease;
+  .plate-action {
+    transition: filter 0.4s ease;
+  }
+  .project-visit::after {
+    transition: transform 0.4s ease;
+  }
+  .project-visit:hover::after {
+    transform: translateX(3px);
   }
 }
 .project-visit:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: -5px;
+  outline-offset: 3px;
 }
 @media (max-width: 800px) {
   .folio {
@@ -682,7 +661,7 @@
   }
   .plate-action {
     align-self: start;
-    width: clamp(158px, 47vw, 240px);
+    width: clamp(148px, 43vw, 218px);
   }
   .plate-note ul {
     font-size: 10px;

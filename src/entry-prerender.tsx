@@ -1,4 +1,5 @@
 import { renderToString } from "react-dom/server";
+import ReviewsPage from "./components/ReviewsPage";
 import PhilosophyPage from "./components/PhilosophyPage";
 import AboutPage from "./components/AboutPage";
 import App from "./App";
@@ -15,6 +16,8 @@ export function renderPage(pathname: string) {
   const page =
     pathname === "/" ? (
       <App />
+    ) : pathname === "/reviews" ? (
+      <ReviewsPage />
     ) : pathname === "/philosophy" ? (
       <PhilosophyPage />
     ) : pathname === "/about" ? (
