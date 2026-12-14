@@ -533,7 +533,7 @@
 .plate-action {
   --rim: var(--accent);
   width: min(100%, 218px);
-  filter: drop-shadow(0 0 5px rgb(222 29 106 / 0.25));
+  filter: drop-shadow(0 0 3px rgb(222 29 106 / 0.14));
 }
 :root[data-theme="dark"] .plate-action {
   --rim: #ef478b;
@@ -571,30 +571,24 @@
     100% 100%,
     0 100%,
     0 0,
-    2px 2px,
-    2px calc(100% - 2px),
-    calc(100% - 2px) calc(100% - 2px),
-    calc(100% - 2px) 11px,
-    calc(100% - 11px) 2px,
-    2px 2px
+    1px 1px,
+    1px calc(100% - 1px),
+    calc(100% - 1px) calc(100% - 1px),
+    calc(100% - 1px) 10.5px,
+    calc(100% - 10.5px) 1px,
+    1px 1px
   );
 }
 .project-visit::after {
   color: var(--rim);
   content: "";
-  width: 10px;
-  height: 16px;
-  background: linear-gradient(
-    110deg,
-    transparent 30%,
-    currentColor 30% 45%,
-    transparent 45% 55%,
-    currentColor 55% 70%,
-    transparent 70%
-  );
+  flex: 0 0 20px;
+  width: 20px;
+  height: 1px;
+  background: currentColor;
 }
 .plate-action:is(:hover, :focus-within) {
-  filter: drop-shadow(0 0 7px rgb(229 28 109 / 0.58));
+  filter: drop-shadow(0 0 5px rgb(229 28 109 / 0.32));
 }
 @media (prefers-reduced-motion: no-preference) {
   .plate-action {
@@ -746,4 +740,37 @@
   object-fit: contain;
   object-position: center;
   background: #101c32;
+}
+
+/* Use lightweight editorial page motion on phones. Desktop editions retain
+   their original transitions; reduced-motion users retain instant navigation. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  :root::view-transition-group(root) {
+    animation-duration: 0.98s;
+  }
+  :root::view-transition-old(root),
+  :root[data-edition="poem"]::view-transition-old(root),
+  :root[data-reverse]::view-transition-old(root) {
+    z-index: 0;
+    box-shadow: none;
+    animation: phone-page-exit 0.64s ease-out both;
+  }
+  :root::view-transition-new(root),
+  :root[data-reverse]::view-transition-new(root) {
+    z-index: 1;
+    box-shadow: none;
+    animation: phone-page-enter 0.98s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-turn]:not([data-native]) #root,
+  [data-turn][data-reverse]:not([data-native]) #root,
+  [data-turn][data-edition="poem"]:not([data-native], [data-reverse]) #root {
+    animation: phone-page-enter 0.98s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes phone-page-exit {
+    to { opacity: 0; }
+  }
+  @keyframes phone-page-enter {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
 }
