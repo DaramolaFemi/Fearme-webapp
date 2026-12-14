@@ -441,6 +441,24 @@ export default function App() {
             {renderProject}
           </ProjectCarousel>
         </section>
+        <section id="shop-identities" className="shop-study" aria-labelledby="shop-title">
+          <h2 id="shop-title">Three shops. <em>Three identities.</em></h2>
+          <div className="shop-spread">
+            {[
+              ["immortal", "Quiet light, deep shadows and fine serif lettering draw you into the Las Vegas lounge."],
+              ["union", "A forest-green wall, a name that fills it and snapshots taped up like a neighbourhood noticeboard."],
+              ["snippz", "A flash of red, a bent wordmark and a window full of cuts. The work sets the pace."],
+            ].map(([theme, note]) => {
+              const shop = featuredProjects.find(item => item.theme === theme);
+              return shop && <a key={theme} href={shop.caseStudyPath}>
+                <img loading="lazy" src={shop.image} width="640" height="360" alt={shop.name + " homepage"} />
+                <strong>{shop.name}</strong>
+                <span>{note}</span>
+              </a>;
+            })}
+          </div>
+          <a className="essay-link" href="/reviews">Read <em>client notes</em></a>
+        </section>
         <DocumentationSection />
         <section id="about" className="about section-pad">
           <div className="section-kicker">

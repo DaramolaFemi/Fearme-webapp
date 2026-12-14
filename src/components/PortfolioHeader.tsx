@@ -38,6 +38,7 @@ export default function PortfolioHeader({ home = false }: { home?: boolean }) {
           ["Poetry", "#poetry"],
           ["About", "/about"],
           ["Philosophy", "/philosophy"],
+          ["Testimonials", "/reviews"],
           ["Contact", "#contact"],
         ].map(([label, href]) => (
           <a

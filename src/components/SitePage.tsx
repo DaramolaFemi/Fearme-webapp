@@ -62,10 +62,10 @@ export default function SitePage() {
 
     setMetaContent(
       'meta[name="robots"]',
-      isReviews ? "noindex, follow" : "index, follow, max-image-preview:large",
+      "index, follow, max-image-preview:large",
     );
     const title = isReviews
-      ? "Client Reviews | Daramola Femi"
+      ? "Client Testimonials | Daramola Femi"
       : isPhilosophy
         ? "Philosophy | Daramola Femi"
         : isAbout
@@ -82,7 +82,7 @@ export default function SitePage() {
                     ? "Immortal Craft Case Study — Daramola Femi"
                     : "Daramola Femi | Software Engineer, Technical Writer & Poet";
     const description = isReviews
-      ? "A collection of client reviews for Daramola Femi, with links to the Immortal Craft and Union Barbershop website case studies."
+      ? "Read what Jae and Megan shared with Daramola Femi about Immortal Craft after launch and the first look at Union Barbershop’s redesign."
       : isPhilosophy
         ? "Daramola Femi on choosing typography, designing for real people and finding the right visual language for a brand through editorial design, minimalism and neo-brutalism."
         : isAbout

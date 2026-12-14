@@ -1161,112 +1161,254 @@
   color: var(--tone);
   font-family: inherit;
 }
-.voices article {
-  display: grid;
-  grid-template-columns: 5% 15% 1fr auto;
-  gap: 4%;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding: clamp(32px, 4.5vw, 72px) 0;
+.shop-study {
+  margin: clamp(24px, 4vw, 72px) max(5vw, 24px) clamp(64px, 8vw, 120px);
+  --tone: var(--accent);
 }
-.voice-no {
+:root[data-theme="dark"] .shop-study {
+  --tone: var(--night-cyan);
+}
+.shop-study h2 {
   font:
-    12px "IBM Plex Mono",
-    monospace;
+    400 clamp(30px, 3vw, 50px)/1.14 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0 0 30px;
+}
+.shop-study h2 em {
+  font-family: Literata, serif;
   color: var(--tone);
 }
-.voice-print {
+.shop-spread {
   display: grid;
-  place-items: center;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: 48% 3% 48% 3%;
-  font:
-    italic clamp(52px, 9vw, 124px)/1 "Instrument Serif",
-    serif;
-  background:
-    repeating-radial-gradient(
-      ellipse at 110% 130%,
-      transparent 0 6px,
-      #fff3 7px,
-      transparent 8px
-    ),
-    var(--tone);
-  color: var(--paper);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.7vw, 34px);
 }
-.voices article:nth-child(odd) .voice-print {
-  border-radius: 3% 48% 3% 48%;
-  background-color: var(--ink);
+.shop-spread a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
 }
-.voice-print img {
+.shop-spread img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
   object-fit: cover;
-  object-position: center 16%;
+  object-position: top;
 }
-.voice-copy h2 {
+.shop-spread strong {
+  display: block;
   font:
-    400 clamp(40px, 5.5vw, 84px)/1 "Instrument Serif",
+    400 clamp(26px, 2.3vw, 40px)/1.1 "Instrument Serif",
     serif;
-  margin: 0 0 8px;
+  margin: 20px 0 9px;
 }
-.voice-copy p {
-  font-size: clamp(14px, 1.4vw, 20px);
+.shop-spread span {
+  display: block;
+  max-width: 38ch;
   color: var(--muted);
+  font:
+    16px/1.55 "IBM Plex Sans",
+    sans-serif;
+}
+.shop-spread a:hover strong {
+  color: var(--tone);
+}
+.shop-study .essay-link,
+.voices .essay-link {
+  font-size: clamp(22px, 2vw, 30px);
+  text-decoration: none;
+  border-color: var(--tone);
+}
+.shop-study .essay-link em,
+.voices .essay-link em {
+  color: var(--tone);
+}
+.letter {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 9%;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(42px, 6vw, 96px);
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6vw;
+  z-index: -1;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--tone) 13%, transparent),
+    transparent 70%
+  );
+}
+.letter:nth-of-type(even) {
+  grid-template-columns: 1fr 38%;
+}
+.letter:nth-of-type(even)::before {
+  transform: scaleX(-1);
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--accent) 13%, transparent),
+    transparent 70%
+  );
+}
+.letter:nth-of-type(even) figure {
+  order: 1;
+}
+.letter figure {
+  margin: 0;
+  position: relative;
+}
+.letter figure img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  border-radius: 48% 48% 0 0;
+}
+.letter:nth-of-type(even) img {
+  border-radius: 0 0 48% 48%;
+}
+.letter figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  font:
+    14px "IBM Plex Mono",
+    monospace;
+  margin-top: 14px;
+}
+.letter strong {
+  font:
+    italic 36px/1 "Instrument Serif",
+    serif;
+  color: var(--tone);
+}
+.letter blockquote {
+  font:
+    400 clamp(46px, 5.6vw, 86px)/1.03 "Instrument Serif",
+    serif;
+  letter-spacing: -0.025em;
+  margin: 30px 0;
+  text-wrap: balance;
+  hanging-punctuation: first;
+}
+.letter-note {
+  font:
+    clamp(17px, 1.4vw, 21px)/1.65 "IBM Plex Sans",
+    sans-serif;
+  color: var(--muted);
+  max-width: 43ch;
   margin: 0;
 }
-.voices .voice-note {
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 60px;
   font:
-    400 clamp(17px, 1.5vw, 23px)/1.65 Literata,
+    32px "Instrument Serif",
     serif;
-  margin: 1.4em 0 0;
-  white-space: pre-line;
 }
-.voices article a {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--tone);
-  font-size: 14px;
-  justify-self: start;
+.credit img {
+  width: 110px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50% 0;
 }
-.voices article a:hover {
+.credit em {
   color: var(--tone);
 }
-@media (max-width: 700px) {
-  .voices-lead {
-    padding: 72px 0 56px;
+.credit .essay-link {
+  margin: 0 0 0 auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shop-spread img {
+    transition: transform 0.55s ease;
   }
-  .quotation {
-    top: 30%;
-    width: 46%;
-    opacity: 0.35;
+  .shop-spread a:hover img {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 740px) {
+  .shop-spread {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .shop-spread strong {
+    margin-top: 14px;
+  }
+  .shop-study h2 em {
+    display: block;
+  }
+  .voices-lead {
+    padding: 64px 0 48px;
   }
   .voices .voices-lead h1 {
-    font-size: 16vw;
+    font-size: 15vw;
   }
-  .voices article {
-    grid-template-columns: 24% 1fr auto;
-    gap: 12px 18px;
+  .quotation {
+    width: 41%;
+    top: 51%;
   }
-  .voice-no {
-    grid-area: 1/3;
-    align-self: start;
+  .letter,
+  .letter:nth-of-type(even) {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
   }
-  .voice-copy {
-    grid-area: 1/2;
+  .letter:nth-of-type(even) figure {
+    order: 0;
   }
-  .voice-print {
-    grid-area: 1/1;
-    align-self: start;
+  .letter figure {
+    display: flex;
+    align-items: center;
+    gap: 20px;
   }
-  .voices article a {
-    grid-column: 2/4;
-    font-size: 13px;
+  .letter figure img,
+  .letter:nth-of-type(even) img {
+    width: 43%;
+    border-radius: 50% 0;
+    aspect-ratio: 1;
+    object-position: center 20%;
   }
-  .voices .voice-note { font-size: 16px; line-height: 1.6; }
-}
-.voices article .voice-note { grid-area: 2 / 3 / 3 / -1; max-width: 54ch; margin: 0; color: var(--ink); }
-.voices article { row-gap: 24px; }
-@media (max-width: 700px) {
-  .voices article .voice-note { grid-column: 1 / -1; }
-  .voices article a { grid-column: 1 / -1; }
+  .letter figcaption {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .letter strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 42px;
+  }
+  .letter blockquote {
+    font-size: clamp(36px, 10.5vw, 56px);
+    margin: 16px 0 20px;
+  }
+  .credit {
+    font-size: 24px;
+    gap: 14px;
+  }
+  .credit img {
+    width: 25%;
+  }
+  .credit div {
+    flex: 1;
+  }
+  .credit em {
+    display: block;
+  }
+  .credit .essay-link {
+    margin: 26px 0;
+  }
 }

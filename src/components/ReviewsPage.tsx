@@ -1,34 +1,24 @@
 import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
 
-type Review = {
-  name: string;
-  business: string;
-  project?: string;
-  feedback?: string;
-  portrait?: string;
-};
-const reviews: Review[] = [
+const reviews = [
   {
     name: "Jae",
     business: "Immortal Craft",
-    feedback:
-      "Since launch, Jae has seen new faces booking with his barbers. He found the site easy to manage after watching the walkthrough and has already recommended my work to a friend.",
+    moment: "After launch",
+    excerpt: "New faces have been booking with my guys",
+    note: "Jae told me business was picking up. He’d already recommended me to a friend. Later, when I sent him a walkthrough of the site editor, he logged in and tried it himself.",
     project: "/work/immortal-craft",
     portrait: "/Images/reviews/jae.webp",
   },
   {
     name: "Megan",
     business: "Union Barbershop",
-    feedback:
-      "Megan loved the first look at Union’s redesign. She wanted to bring it to the shop’s existing address and give clients a way to book directly from the site.",
+    moment: "First impressions",
+    excerpt: "What you did is beautiful",
+    note: "Megan asked how to bring the design to Union’s own web address and connect it to the booking system her clients already use.",
     project: "/work/union-barbershop",
     portrait: "/Images/reviews/megan.webp",
-  },
-  {
-    name: "Victoria",
-    business: "Livic Studios",
-    portrait: "/Images/reviews/victoria.jpeg",
   },
 ];
 
@@ -66,25 +56,48 @@ export default function ReviewsPage() {
       <main id="main" className="voices">
         <div className="voices-lead">
           <Quotation />
-          <p className="bio-label">Client reviews</p>
+          <p className="bio-label">Testimonials</p>
           <h1>
             Notes from <em>clients.</em>
           </h1>
         </div>
-        {reviews.map(({ name, business, project, portrait, feedback }, i) => (
-          <article key={business}>
-            <span className="voice-no">0{i + 1}</span>
-            <div className="voice-print" aria-hidden="true">
-              {portrait ? <img src={portrait} alt="" /> : name[0]}
-            </div>
-            <div className="voice-copy">
-              <h2>{name}</h2>
-              <p>{business}</p>
-            </div>
-            {feedback ? <p className="voice-note">{feedback}</p> : null}
-            {project && <a href={project}>Read case study</a>}
-          </article>
-        ))}
+        {reviews.map(
+          ({ name, business, moment, excerpt, note, portrait, project }, i) => (
+            <article key={business} className="letter">
+              <figure>
+                <img src={portrait} alt={name} />
+                <figcaption>
+                  <strong>{name}</strong>
+                  {business}
+                </figcaption>
+              </figure>
+              <div>
+                <p className="bio-label">
+                  0{i + 1} / {moment}
+                </p>
+                <blockquote>“{excerpt}”</blockquote>
+                <p className="letter-note">{note}</p>
+                <a className="essay-link" href={project}>
+                  Inside <em>{business}</em>
+                </a>
+              </div>
+            </article>
+          ),
+        )}
+        <aside className="credit">
+          <img
+            src="/Images/reviews/victoria.jpeg"
+            alt="Victoria"
+            loading="lazy"
+          />
+          <div>
+            <p className="bio-label">Client credit</p>Victoria{" "}
+            <em>/ Livic Studios</em>
+          </div>
+          <a className="essay-link" href="/#contact">
+            Work <em>with me</em>
+          </a>
+        </aside>
       </main>
       <PortfolioFooter />
     </div>

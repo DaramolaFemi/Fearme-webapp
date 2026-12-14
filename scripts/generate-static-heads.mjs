@@ -21,8 +21,8 @@ const routes = [
   },
   {
     path: "/reviews",
-    title: "Client Reviews | Daramola Femi",
-    description: "A collection of client reviews for Daramola Femi, with links to the Immortal Craft and Union Barbershop website case studies.",
+    title: "Client Testimonials | Daramola Femi",
+    description: "Read what Jae and Megan shared with Daramola Femi about Immortal Craft after launch and the first look at Union Barbershop’s redesign.",
   },
   {
     path: "/philosophy",
@@ -139,8 +139,6 @@ function replaceRequired(document, pattern, replacement) {
 for (const page of routes) {
   const url = `https://fearme.xyz${page.path}`;
   let html = source;
-  // Keep the direct preview out of search until client quotes are supplied.
-  if (page.path === "/reviews") html = html.replace("index, follow, max-image-preview:large", "noindex, follow");
   html = replaceRequired(
     html,
     /<title>[^<]*<\/title>/,

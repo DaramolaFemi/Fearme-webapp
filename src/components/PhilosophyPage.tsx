@@ -74,8 +74,8 @@ export default function PhilosophyPage() {
             <p>
               I reach for editorial design when a story needs a change of pace.
               I lean on minimalism when someone has a decision to make. And I
-              love the bluntness of neo-brutalism when a brand has the nerve
-              to speak that way. Sometimes all three belong on the same site.
+              love the bluntness of neo-brutalism when a brand has the nerve to
+              speak that way. Sometimes all three belong on the same site.
             </p>
             <p>
               My test is simple. If I can swap in another company’s name and
@@ -112,7 +112,44 @@ export default function PhilosophyPage() {
         </figure>
         <section>
           <h2>
-            03 <em> / </em> The rhythm
+            03 <em> / </em> The business
+          </h2>
+          <div>
+            <p>
+              I want the first screen to feel like walking through the door. At
+              Immortal Craft, that means seeing the depth of the lounge before
+              you choose a chair. At Union, it’s the photographs that look like
+              someone taped them up between appointments. At Snippz, it’s the
+              range of cuts and colours, all jostling for a place in the window.
+            </p>
+            <p>
+              An app has a front door too. If I’m designing a dating app, I ask
+              what kind of introduction it promises. Are people hoping to meet
+              over coffee this afternoon, or would they rather trade a few long
+              messages first? A countdown might help one person make a plan and
+              make another feel rushed. Even the time I give someone to reply
+              says something about the brand.
+            </p>
+            <p>
+              For an inventory tool, I’d spend time at the counter. When someone
+              asks, “Do we have one left?”, does the last item on the shelf
+              count if a customer has already paid for it? That distinction
+              changes the number I put in front of the person making the sale.
+            </p>
+            <p>
+              On Cedius, I had to think about who was looking at the numbers.
+              The person chasing an invoice needs the customer’s details and the
+              balance due. The owner looking at expenses needs a wider view. The
+              way a product respects those roles is part of its identity.
+            </p>
+            <a className="essay-link" href="/#shop-identities">
+              See the three <em>shop identities</em>
+            </a>
+          </div>
+        </section>
+        <section>
+          <h2>
+            04 <em> / </em> The rhythm
           </h2>
           <div>
             <p>
@@ -129,7 +166,7 @@ export default function PhilosophyPage() {
         </section>
         <section>
           <h2>
-            04 <em> / </em> The last pass
+            05 <em> / </em> The last pass
           </h2>
           <div>
             <p>
