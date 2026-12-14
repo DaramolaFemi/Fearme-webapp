@@ -1162,20 +1162,21 @@
   font-family: inherit;
 }
 .shop-study {
-  margin: clamp(24px, 4vw, 72px) max(5vw, 24px) clamp(64px, 8vw, 120px);
+  grid-column: 1 / -1;
+  margin-block: 24px;
   --tone: var(--accent);
 }
 :root[data-theme="dark"] .shop-study {
   --tone: var(--night-cyan);
 }
-.shop-study h2 {
+.shop-study h3 {
   font:
     400 clamp(30px, 3vw, 50px)/1.14 "DM Sans",
     sans-serif;
   letter-spacing: -0.04em;
   margin: 0 0 30px;
 }
-.shop-study h2 em {
+.shop-study h3 em {
   font-family: Literata, serif;
   color: var(--tone);
 }
@@ -1184,17 +1185,16 @@
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(14px, 1.7vw, 34px);
 }
-.shop-spread a {
-  display: block;
-  text-decoration: none;
-  color: inherit;
+.shop-spread figure {
+  margin: 0;
+  min-width: 0;
 }
 .shop-spread img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;
-  object-fit: cover;
+  object-fit: contain;
   object-position: top;
 }
 .shop-spread strong {
@@ -1212,16 +1212,11 @@
     16px/1.55 "IBM Plex Sans",
     sans-serif;
 }
-.shop-spread a:hover strong {
-  color: var(--tone);
-}
-.shop-study .essay-link,
 .voices .essay-link {
   font-size: clamp(22px, 2vw, 30px);
   text-decoration: none;
   border-color: var(--tone);
 }
-.shop-study .essay-link em,
 .voices .essay-link em {
   color: var(--tone);
 }
@@ -1306,37 +1301,6 @@
   max-width: 43ch;
   margin: 0;
 }
-.credit {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-top: 60px;
-  font:
-    32px "Instrument Serif",
-    serif;
-}
-.credit img {
-  width: 110px;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50% 0;
-}
-.credit em {
-  color: var(--tone);
-}
-.credit .essay-link {
-  margin: 0 0 0 auto;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .shop-spread img {
-    transition: transform 0.55s ease;
-  }
-  .shop-spread a:hover img {
-    transform: translateY(-6px);
-  }
-}
 @media (max-width: 740px) {
   .shop-spread {
     grid-template-columns: 1fr;
@@ -1345,7 +1309,7 @@
   .shop-spread strong {
     margin-top: 14px;
   }
-  .shop-study h2 em {
+  .shop-study h3 em {
     display: block;
   }
   .voices-lead {
@@ -1394,21 +1358,5 @@
   .letter blockquote {
     font-size: clamp(36px, 10.5vw, 56px);
     margin: 16px 0 20px;
-  }
-  .credit {
-    font-size: 24px;
-    gap: 14px;
-  }
-  .credit img {
-    width: 25%;
-  }
-  .credit div {
-    flex: 1;
-  }
-  .credit em {
-    display: block;
-  }
-  .credit .essay-link {
-    margin: 26px 0;
   }
 }

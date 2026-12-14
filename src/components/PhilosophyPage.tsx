@@ -1,3 +1,4 @@
+import { featuredProjects } from "../data/projects";
 import { useState } from "react";
 import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
@@ -116,12 +117,52 @@ export default function PhilosophyPage() {
           </h2>
           <div>
             <p>
-              I want the first screen to feel like walking through the door. At
-              Immortal Craft, that means seeing the depth of the lounge before
-              you choose a chair. At Union, it’s the photographs that look like
-              someone taped them up between appointments. At Snippz, it’s the
-              range of cuts and colours, all jostling for a place in the window.
+              I want the first screen to feel like walking through the door. All
+              three shops need people to book a chair. The first thing I want
+              you to notice about each one is different.
             </p>
+          </div>
+          <div id="shop-identities" className="shop-study">
+            <h3>
+              Three shops. <em>Three identities.</em>
+            </h3>
+            <div className="shop-spread">
+              {[
+                [
+                  "immortal",
+                  "The room comes first. Fine serif lettering and deep shadows let you look down the length of the lounge.",
+                ],
+                [
+                  "union",
+                  "The people come first. Photographs overlap the forest-green storefront lettering like snapshots pinned up by the team.",
+                ],
+                [
+                  "snippz",
+                  "The cuts come first. A curved strip of colour and texture runs beneath the wordmark, like a row of mirrors.",
+                ],
+              ].map(([theme, note]) => {
+                const shop = featuredProjects.find(
+                  (item) => item.theme === theme,
+                );
+                return (
+                  shop && (
+                    <figure key={theme}>
+                      <img
+                        loading="lazy"
+                        src={shop.image}
+                        alt={shop.name + " homepage"}
+                      />
+                      <figcaption>
+                        <strong>{shop.name}</strong>
+                        <span>{note}</span>
+                      </figcaption>
+                    </figure>
+                  )
+                );
+              })}
+            </div>
+          </div>
+          <div style={{ gridColumn: "-2 / -1" }}>
             <p>
               An app has a front door too. If I’m designing a dating app, I ask
               what kind of introduction it promises. Are people hoping to meet
@@ -142,9 +183,6 @@ export default function PhilosophyPage() {
               balance due. The owner looking at expenses needs a wider view. The
               way a product respects those roles is part of its identity.
             </p>
-            <a className="essay-link" href="/#shop-identities">
-              See the three <em>shop identities</em>
-            </a>
           </div>
         </section>
         <section>

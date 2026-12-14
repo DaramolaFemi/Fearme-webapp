@@ -20,6 +20,14 @@ const reviews = [
     project: "/work/union-barbershop",
     portrait: "/Images/reviews/megan.webp",
   },
+  {
+    name: "Victoria",
+    business: "Livic Studios",
+    moment: "Studio visibility",
+    excerpt: "The studio has gained more visibility.",
+    note: "Victoria told me people had started asking who designed the site. What stood out to her was how much better the photographs looked when she saw them together in the galleries.",
+    portrait: "/Images/reviews/victoria.jpeg",
+  },
 ];
 
 function Quotation() {
@@ -77,27 +85,18 @@ export default function ReviewsPage() {
                 </p>
                 <blockquote>“{excerpt}”</blockquote>
                 <p className="letter-note">{note}</p>
-                <a className="essay-link" href={project}>
-                  Inside <em>{business}</em>
-                </a>
+                {project && (
+                  <a className="essay-link" href={project}>
+                    Inside <em>{business}</em>
+                  </a>
+                )}
               </div>
             </article>
           ),
         )}
-        <aside className="credit">
-          <img
-            src="/Images/reviews/victoria.jpeg"
-            alt="Victoria"
-            loading="lazy"
-          />
-          <div>
-            <p className="bio-label">Client credit</p>Victoria{" "}
-            <em>/ Livic Studios</em>
-          </div>
-          <a className="essay-link" href="/#contact">
-            Work <em>with me</em>
-          </a>
-        </aside>
+        <a className="essay-link" href="/#contact">
+          Work <em>with me</em>
+        </a>
       </main>
       <PortfolioFooter />
     </div>

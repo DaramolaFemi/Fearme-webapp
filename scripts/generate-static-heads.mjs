@@ -22,7 +22,7 @@ const routes = [
   {
     path: "/reviews",
     title: "Client Testimonials | Daramola Femi",
-    description: "Read what Jae and Megan shared with Daramola Femi about Immortal Craft after launch and the first look at Union Barbershop’s redesign.",
+    description: "Read feedback from Jae at Immortal Craft, Megan at Union Barbershop and Victoria at Livic Studios about working with Daramola Femi.",
   },
   {
     path: "/philosophy",

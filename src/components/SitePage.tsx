@@ -82,7 +82,7 @@ export default function SitePage() {
                     ? "Immortal Craft Case Study — Daramola Femi"
                     : "Daramola Femi | Software Engineer, Technical Writer & Poet";
     const description = isReviews
-      ? "Read what Jae and Megan shared with Daramola Femi about Immortal Craft after launch and the first look at Union Barbershop’s redesign."
+      ? "Read feedback from Jae at Immortal Craft, Megan at Union Barbershop and Victoria at Livic Studios about working with Daramola Femi."
       : isPhilosophy
         ? "Daramola Femi on choosing typography, designing for real people and finding the right visual language for a brand through editorial design, minimalism and neo-brutalism."
         : isAbout
