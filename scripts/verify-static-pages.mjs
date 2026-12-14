@@ -9,9 +9,31 @@ const sitemap = await readFile(
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
-assert.ok(urls.length >= 11, "All public pages must be represented");
+assert.ok(urls.length > 0, "Sitemap must not be empty");
+assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
+const requiredPaths = ["/", "/about", "/philosophy", "/reviews", "/publications"];
+for (const path of requiredPaths) {
+  assert.ok(urls.includes(origin + path), `Missing public page: ${path}`);
+}
+const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+const exactRoutes = config.rewrites.filter(({ source }) => !source.includes(":"));
+assert.deepEqual(
+  new Set(exactRoutes.map(({ source }) => origin + source)),
+  new Set(urls.filter((url) => url !== origin + "/")),
+  "Sitemap and explicit Vercel page rewrites must match",
+);
+const titles = new Set();
+const descriptions = new Set();
 for (const url of urls) {
-  const path = new URL(url).pathname.replace(/\/$/, "");
+  const parsed = new URL(url);
+  assert.equal(parsed.origin, origin, `Non-production sitemap URL: ${url}`);
+  assert.ok(!parsed.search && !parsed.hash, `Non-canonical sitemap URL: ${url}`);
+  const path = parsed.pathname.replace(/\/$/, "");
+  if (path) {
+    const rewrite = config.rewrites.find(({ source }) => source === path || (source.endsWith("/:path*") && path.startsWith(source.slice(0, -6))));
+    assert.equal(rewrite?.source, path, `Missing or shadowed rewrite: ${path}`);
+    assert.equal(rewrite.destination, `${path}/index.html`, `Wrong HTML destination: ${path}`);
+  }
   const html = await readFile(
     new URL(`../dist${path}/index.html`, import.meta.url),
     "utf8",
@@ -26,7 +48,7 @@ for (const url of urls) {
     `${path}: JavaScript requirement remains`,
   );
   assert.ok(
-    html.includes(`href="${origin}${path || "/"}"`),
+    html.includes(`<link rel="canonical" href="${url}" />`),
     `${path}: canonical missing`,
   );
   const description = html.match(
@@ -36,6 +58,12 @@ for (const url of urls) {
     description?.[1].length >= 100,
     `${path}: description is too generic`,
   );
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+  assert.ok(title && !titles.has(title), `${path}: missing or duplicate title`);
+  titles.add(title);
+  assert.ok(!descriptions.has(description[1]), `${path}: duplicate description`);
+  descriptions.add(description[1]);
+  assert.ok(!/<meta\b[^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*noindex/i.test(html), `${path}: unexpected noindex`);
   const root = html.slice(html.indexOf('<div id="root">'));
   assert.ok(
     !/opacity:0[;"]/.test(root),

@@ -19,6 +19,10 @@
       "destination": "/work/union-barbershop/index.html"
     },
     {
+      "source": "/work/snippz",
+      "destination": "/work/snippz/index.html"
+    },
+    {
       "source": "/poetry/the-boy-who-writes",
       "destination": "/poetry/the-boy-who-writes/index.html"
     },

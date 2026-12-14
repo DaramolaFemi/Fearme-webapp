@@ -346,4 +346,14 @@ for (const page of routes) {
   await writeFile(destination, html);
 }
 
+// Generate the production sitemap from the same routes as the static HTML.
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map(({ path }) => `  <url><loc>https://fearme.xyz${path}</loc></url>`),
+  "</urlset>",
+  "",
+].join("\n");
+await writeFile(new URL("sitemap.xml", dist), sitemap);
+
 console.log(`Generated ${routes.length} route-specific HTML heads.`);
