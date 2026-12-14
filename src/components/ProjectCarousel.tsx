@@ -174,10 +174,20 @@ export default function ProjectCarousel({ projects, children }: Props) {
                 aria-current={current === i ? "true" : undefined}
                 onClick={() => setCurrent(i)}
               >
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundImage: `url("${project.image}")` }}
-                />
+                <span aria-hidden="true">
+                  <picture>
+                    {project.mobileImage && (
+                      <source media="(max-width: 600px)" srcSet={project.mobileImage} />
+                    )}
+                    <img
+                      alt=""
+                      draggable={false}
+                      srcSet={project.imageSrcSet}
+                      sizes="76px"
+                      src={project.image}
+                    />
+                  </picture>
+                </span>
               </button>
             ))}
           </div>

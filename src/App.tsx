@@ -2,6 +2,7 @@ import { Flourish, PracticeMark } from "./components/PracticeArt";
 import ProjectCarousel from "./components/ProjectCarousel";
 import PortfolioHeader from "./components/PortfolioHeader";
 import ScrollReveal, { ReadingProgress } from "./components/ScrollReveal";
+import { useFrontCover } from "./hooks/useFrontCover";
 import { useDesktopMotion } from "./hooks/useDesktopMotion";
 import GameplayPreview from "./components/GameplayPreview";
 import Logo from "./components/Logo";
@@ -119,6 +120,7 @@ function renderProject(project: Project, offset: number, select: () => void) {
 }
 
 export default function App() {
+  useFrontCover();
   const { translate, locale } = useLanguage();
   const [filter, setFilter] = useState("All work");
   const selection = useMemo(() => allProjects.filter(

@@ -23,8 +23,14 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const navigation = performance.getEntriesByType("navigation")[0];
   if (navigation?.type === "navigate") {
     if (internal) document.documentElement.dataset.turn = "true";
-    else if (location.pathname === "/" && !location.hash)
-      document.documentElement.dataset.cover = "true";
+    else if (location.pathname === "/" && !location.hash) {
+      const root = document.documentElement;
+      root.dataset.cover = "true";
+      // Keep the prerendered page accessible even if the app never mounts.
+      setTimeout(() => {
+        if (root.dataset.cover === "true") delete root.dataset.cover;
+      }, 12000);
+    }
   }
 }
 

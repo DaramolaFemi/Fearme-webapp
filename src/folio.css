@@ -103,9 +103,16 @@
 .folio-index button span {
   width: 88%;
   aspect-ratio: 1.65;
-  background: center/cover;
+  overflow: hidden;
   opacity: 0.56;
   border-radius: 2px;
+}
+.folio-index button span picture,
+.folio-index button span img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .folio-index button:is(:hover, [aria-current]) span {
   opacity: 1;
@@ -125,6 +132,9 @@
   overflow: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
+  html[data-cover] {
+    overflow: hidden;
+  }
   [data-cover] .front-cover {
     display: grid;
     place-items: center;
@@ -133,14 +143,8 @@
     z-index: 99999;
     color: var(--ink);
     background: var(--paper);
-    pointer-events: none;
+    touch-action: none;
     text-align: center;
-    /* The static homepage is still accessible if the app fails to mount. */
-    --load-time: 1.25s;
-    animation: open-cover 4s steps(1, end) forwards;
-  }
-  [data-cover="ready"] .front-cover {
-    animation-duration: var(--load-time);
   }
   .front-cover > div {
     width: clamp(190px, 22vw, 280px);
@@ -171,17 +175,8 @@
     height: 2px;
     background: var(--accent);
     transform-origin: left;
-    animation: load-line 4s linear both;
-  }
-  [data-cover="ready"] .front-cover span::before {
-    animation-duration: var(--load-time);
-  }
-  @keyframes load-line {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-  @keyframes open-cover {
-    to { visibility: hidden; }
+    transform: scaleX(var(--loaded, 0.05));
+    transition: transform 180ms ease-out;
   }
   @view-transition {
     navigation: auto;

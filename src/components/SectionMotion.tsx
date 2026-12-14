@@ -4,8 +4,6 @@ import { useEffect } from "react";
 // half a viewport and retraces the same path when the reader scrolls back.
 export default function SectionMotion() {
   useEffect(() => {
-    const root = document.documentElement;
-    if (root.dataset.cover === "true") root.dataset.cover = "ready";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const sections = document.querySelectorAll<HTMLElement>(
       "main > .section-pad:not(.hero, .contact), .case-section, .snippz-case-study > section:not(:first-child)",
