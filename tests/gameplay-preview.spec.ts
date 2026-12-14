@@ -9,7 +9,7 @@ test("Flux preview autoplays only when its featured card is in view", async ({
   await page.goto("/");
   const visual = page.locator(fluxVisual);
   const video = visual.locator("video");
-  await expect(page.locator(".project-grid video")).toHaveCount(4);
+  await expect(page.locator(".project-grid video")).toHaveCount(5);
   await expect(video).not.toHaveAttribute("src");
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
@@ -64,23 +64,23 @@ test("Snippz preview autoplays in view and includes the full 24-second showcase"
   await expect(caseVideo).toHaveJSProperty("paused", true);
 });
 
-test("Carousel keeps Zer0 Lane preview intent-driven on desktop", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
-  await page.locator(".folio-index [aria-label=\"Zer0 Lane\"]").click();
-  const visual = page.locator(".project.neon .project-visual");
-  const video = visual.locator("video");
-  await visual.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  await expect(video).not.toHaveAttribute("src");
-  await visual.hover();
-  await expect(video).toHaveClass(/is-playing/);
-  await expect(video).toHaveAttribute("src", "/Video/zer0-lane-gameplay.mp4");
-  await page.mouse.move(0, 0);
-  await expect(video).not.toHaveClass(/is-playing/);
-});
+for (const width of [390, 1440]) {
+  test(`Zer0 Lane plays the full showcase in view at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const visual = page.locator(".project.neon .project-visual");
+    const video = visual.locator("video");
+    await expect(video).not.toHaveAttribute("src");
+    await page.locator('.folio-index [aria-label="Zer0 Lane"]').click();
+    await visual.scrollIntoViewIfNeeded();
+    await expect(video).toHaveClass(/is-playing/);
+    await expect(video).toHaveCSS("object-fit", "contain");
+    await expect(video).toHaveAttribute("poster", /zer0-lane-feature-poster/);
+    expect(await video.evaluate((el) => el.duration)).toBeCloseTo(24, 1);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(video).not.toHaveClass(/is-playing/);
+  });
+}
 
 for (const width of [390, 768]) {
   test(`Flux preview plays in view on touch at ${width}px`, async ({

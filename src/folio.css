@@ -736,6 +736,7 @@
 }
 
 /* Keep the entire phone composition in frame, including on wide plates. */
+.work .folio .project.neon .gameplay-preview,
 .work .folio .project.flux-form .gameplay-preview {
   object-fit: contain;
   object-position: center;
