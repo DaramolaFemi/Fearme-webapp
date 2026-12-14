@@ -80,10 +80,6 @@
     animation-delay: -2.8s;
     transition: translate 0.35s ease;
   }
-  :root[data-edition="philosophy"] {
-    --entrance: uncover;
-    --duration: 1s;
-  }
 }
 .folio-index {
   flex: 1;
@@ -182,27 +178,8 @@
     navigation: auto;
   }
   :root {
-    --entrance: settle;
-    --duration: 1.08s;
-  }
-  :root[data-edition="about"] {
     --entrance: focus-in;
     --duration: 1.18s;
-  }
-  :root[data-edition="immortal-craft"] {
-    --entrance: spread;
-    --duration: 0.9s;
-  }
-  :root[data-edition="union-barbershop"] {
-    --entrance: slide-print;
-    --duration: 1.05s;
-  }
-  :root[data-edition="snippz"] {
-    --entrance: rising-edge;
-    --duration: 0.85s;
-  }
-  :root[data-edition="credits"] {
-    --entrance: uncover;
   }
   :root[data-edition="poem"] {
     --entrance: under-page;
@@ -235,12 +212,6 @@
       transform: scale(0.995);
     }
   }
-  @keyframes settle {
-    from {
-      opacity: 0.2;
-      transform: translateY(5vh);
-    }
-  }
   @keyframes focus-in {
     from {
       clip-path: inset(49.9% 0);
@@ -252,38 +223,6 @@
     to {
       clip-path: inset(0);
       transform: scale(1);
-    }
-  }
-  @keyframes spread {
-    from {
-      clip-path: inset(0 48%);
-      opacity: 0.5;
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
-  @keyframes slide-print {
-    from {
-      opacity: 0.25;
-      transform: translateX(24%) rotate(1deg);
-    }
-  }
-  @keyframes rising-edge {
-    from {
-      clip-path: polygon(0 80%, 100% 62%, 100% 100%, 0 100%);
-      opacity: 0.6;
-    }
-    to {
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-  }
-  @keyframes uncover {
-    from {
-      clip-path: inset(0 0 90%);
-    }
-    to {
-      clip-path: inset(0);
     }
   }
   @keyframes turn-page {

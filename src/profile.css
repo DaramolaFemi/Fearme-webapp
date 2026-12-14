@@ -1149,6 +1149,14 @@
   color: var(--tone);
   z-index: -1;
 }
+@media (min-width: 1024px) {
+  .philosophy .essay-opening h1 {
+    font-size: clamp(36px, 7vw, 105px);
+  }
+  .quotation {
+    width: 37.4%;
+  }
+}
 .voices .voices-lead h1 {
   margin: 24px 0 0;
   font:
