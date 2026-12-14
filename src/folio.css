@@ -411,7 +411,7 @@
 .folio .project-visual :is(img, video) {
   pointer-events: none;
 }
-.work .folio .project.flux-form .project-visual :is(img, video) {
+.work .folio .project:is(.flux-form, .snippz) .project-visual :is(img, video) {
   object-fit: contain;
   object-position: center;
 }

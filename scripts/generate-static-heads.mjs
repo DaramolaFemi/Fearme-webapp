@@ -56,7 +56,7 @@ const routes = [
     path: "/work/snippz",
     title: "Snippz Barber & Beauty Case Study — Daramola Femi",
     description:
-      "Snippz Barber & Beauty: a three-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking.",
+      "Snippz Barber & Beauty: a two-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking.",
   },
   ...[
     {

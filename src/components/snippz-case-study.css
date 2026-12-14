@@ -104,6 +104,15 @@
   object-position: top;
   border: 1px solid #282629;
 }
+.snippz-hero-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #18191b;
+  border: 1px solid #282629;
+}
 .snippz-frame-label {
   display: block;
   width: max-content;

@@ -6,7 +6,7 @@ import "./immortal-case-study.css";
 import "./snippz-case-study.css";
 
 const previewUrl =
-  "https://snippz-barbershop-pcc0v4zb4-daramola-femis-projects.vercel.app/";
+  "https://snippz-barbershop.vercel.app/";
 
 export default function SnippzCaseStudy() {
   return (
@@ -36,12 +36,12 @@ export default function SnippzCaseStudy() {
         <section className="snippz-case-hero" aria-labelledby="snippz-title">
           <div className="snippz-case-rail">
             <span>Brand direction / UX / Development</span>
-            <span>Chino · Jurupa Valley · Menifee</span>
+            <span>Chino · Jurupa Valley</span>
           </div>
           <ScrollReveal className="snippz-case-title">
             <p>SNIPPZ BARBER / BEAUTY</p>
             <h1 id="snippz-title">
-              Three shops.
+              Two shops.
               <em>One unmistakable rhythm.</em>
             </h1>
           </ScrollReveal>
@@ -50,7 +50,7 @@ export default function SnippzCaseStudy() {
               <p>
                 I rebuilt Snippz as an editorial experience for both barbering
                 and beauty: real shop photography, direct booking routes, and a
-                visual system capable of holding three distinct locations.
+                visual system capable of holding two distinct locations.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.08}>
@@ -71,13 +71,21 @@ export default function SnippzCaseStudy() {
             </ScrollReveal>
           </div>
           <ScrollReveal className="snippz-hero-frame">
-            <img
-              src="/Images/case-studies/snippz/hero.webp"
-              alt="Snippz homepage showing the Good Taste. No Rulebook. hero, real shop photography, and the old-school/new-school barber tool composition"
-              width={1024}
-              height={1800}
-            />
-            <span className="snippz-frame-label">01 / First impression</span>
+            <video
+              controls
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster="/Images/case-studies/snippz/feature-poster.webp"
+              aria-label="Snippz responsive website showcase"
+              width={1280}
+              height={720}
+            >
+              <source src="/Video/snippz-feature-loop.mp4" type="video/mp4" />
+              <a href="/Video/snippz-feature-loop.mp4">Download the responsive showcase</a>
+            </video>
+            <span className="snippz-frame-label">01 / Desktop and mobile · 24 seconds</span>
           </ScrollReveal>
         </section>
 
@@ -189,7 +197,7 @@ export default function SnippzCaseStudy() {
             <span>Why this direction</span>
             <p>
               We kept the real interiors, the directness and the old-school
-              confidence. We removed the template rhythm, gave all three shops
+              confidence. We removed the template rhythm, gave both shops
               one editorial spine, and made photography, location and booking
               behave like parts of the same brand.
             </p>
@@ -262,12 +270,12 @@ export default function SnippzCaseStudy() {
                 <div className="snippz-decision-label"><span>A</span><span>Identity system</span></div>
                 <div className="snippz-decision-visual snippz-spine-visual" aria-hidden="true">
                   <div className="snippz-palette"><i /><i /><i /><i /></div>
-                  <div className="snippz-spine-words"><span>BARBER</span><span>BEAUTY</span><span>THREE SHOPS</span></div>
+                  <div className="snippz-spine-words"><span>BARBER</span><span>BEAUTY</span><span>TWO SHOPS</span></div>
                 </div>
                 <h3>One visual spine</h3>
                 <p>
                   Black, warm ivory, brass and red hold together men’s cuts,
-                  color work, makeup and three shop interiors.
+                  color work, makeup and two shop interiors.
                 </p>
               </article>
             </ScrollReveal>
@@ -275,8 +283,8 @@ export default function SnippzCaseStudy() {
               <article>
                 <div className="snippz-decision-label"><span>B</span><span>Booking path</span></div>
                 <div className="snippz-decision-visual snippz-route-visual" aria-hidden="true">
-                  <div className="snippz-route-locations"><span>CHI</span><span>JRV</span><span>MEN</span></div>
-                  <div className="snippz-route-line"><i /><i /><i /></div>
+                  <div className="snippz-route-locations"><span>CHI</span><span>JRV</span></div>
+                  <div className="snippz-route-line"><i /><i /></div>
                   <strong>FIND YOUR CHAIR</strong>
                 </div>
                 <h3>Booking stays close</h3>
@@ -319,7 +327,7 @@ export default function SnippzCaseStudy() {
             </p>
             <div className="snippz-full-notes">
               <p>
-                The opening frames all three shops with one clear identity,
+                The opening frames the original three-location build with one clear identity,
                 while keeping the real people, chairs and interiors intact.
               </p>
               <p>

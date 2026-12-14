@@ -9,7 +9,7 @@ test("Flux preview autoplays only when its featured card is in view", async ({
   await page.goto("/");
   const visual = page.locator(fluxVisual);
   const video = visual.locator("video");
-  await expect(page.locator(".project-grid video")).toHaveCount(3);
+  await expect(page.locator(".project-grid video")).toHaveCount(4);
   await expect(video).not.toHaveAttribute("src");
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
@@ -44,6 +44,24 @@ test("Union preview also stays dormant until its card enters the viewport", asyn
   await expect(video).toHaveAttribute("src", "/Video/union-feature-loop.mp4");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(video).not.toHaveClass(/is-playing/);
+});
+
+test("Snippz preview autoplays in view and includes the full 24-second showcase", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const visual = page.locator(".project.snippz .project-visual");
+  const video = visual.locator("video");
+  await expect(video).not.toHaveAttribute("src");
+  await page.locator('.folio-index [aria-label="Snippz"]').click();
+  await visual.scrollIntoViewIfNeeded();
+  await expect(video).toHaveClass(/is-playing/);
+  await expect(video).toHaveAttribute("src", "/Video/snippz-feature-loop.mp4");
+  await expect(video).toHaveAttribute("poster", /feature-poster/);
+  expect(await video.evaluate((el) => el.duration)).toBeCloseTo(24, 0);
+  await page.goto("/work/snippz");
+  const caseVideo = page.getByLabel("Snippz responsive website showcase");
+  await expect(caseVideo).toBeVisible();
+  await expect(caseVideo).toHaveJSProperty("paused", true);
 });
 
 test("Carousel keeps Zer0 Lane preview intent-driven on desktop", async ({

@@ -169,12 +169,12 @@ export default function UnionCaseStudy() {
                       src="/Images/case-studies/union-after-hero.webp"
                       alt="Union redesign with oversized cream UNION lettering, forest green background, pink booking ticket and barber photographs"
                       width={1440}
-                      height={740}
+                      height={900}
                       loading="lazy"
                     />
                     <figcaption>
                       <strong>After</strong>
-                      <span>Redesigned homepage / working preview</span>
+                      <span>Redesigned homepage / refreshed December 14, 2026</span>
                     </figcaption>
                   </figure>
                 </ScrollReveal>
@@ -257,7 +257,7 @@ export default function UnionCaseStudy() {
                     src="/Images/case-studies/union-review-motion.webp"
                     alt="Union’s Word Gets Around review section with layered review cards, SQUIRE and Google ratings"
                     width={1440}
-                    height={740}
+                    height={900}
                     loading="lazy"
                   />
                   <figcaption>

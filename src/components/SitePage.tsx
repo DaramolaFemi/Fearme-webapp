@@ -94,7 +94,7 @@ export default function SitePage() {
               : isUnionCaseStudy
                 ? "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking."
                 : isSnippzCaseStudy
-                  ? "Snippz Barber & Beauty: a three-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking."
+                  ? "Snippz Barber & Beauty: a two-location editorial redesign by Daramola Femi, combining real photography, service discovery, motion, and Booksy booking."
                   : isImmortalCaseStudy
                     ? "Immortal Craft: a barbershop website redesign case study by Daramola Femi."
                     : "Daramola Femi is a software engineer, technical writer, and poet based in Africa. Explore selected software projects, documentation, and poetry.";
