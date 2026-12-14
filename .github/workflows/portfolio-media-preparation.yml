@@ -1,0 +1,49 @@
+name: Portfolio media preparation
+on:
+  push:
+    branches: [fix/portfolio-mobile-finish]
+    paths: [".github/workflows/portfolio-media-preparation.yml"]
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.repository == 'DaramolaFemi/Fearme-webapp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Fix vulnerable locked dependencies
+        run: |
+          npm ci --ignore-scripts
+          npm audit fix --ignore-scripts
+          npm audit --audit-level=high
+      - name: Install browser and media tools
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Capture actual website media
+        run: node scripts/capture-portfolio-showcase.mjs
+      - name: Verify build
+        run: |
+          npm run lint
+          npm run build
+      - name: Commit only verified generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "Daramola Femi"
+          git config user.email "68006992+DaramolaFemi@users.noreply.github.com"
+          git add package-lock.json public/Video/snippz-feature-loop.mp4 public/Images/case-studies/snippz/feature-poster.webp public/Images/case-studies/union-after-hero.webp public/Images/case-studies/union-review-motion.webp
+          git diff --cached --stat
+          git commit -m "Refresh portfolio project media and audit lockfile"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/fix/portfolio-mobile-finish
