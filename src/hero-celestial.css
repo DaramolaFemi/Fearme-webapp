@@ -1341,11 +1341,11 @@
     min-height: max(474px, calc(100svh - 76px));
     display: flex;
     flex-direction: column;
-    padding-block: clamp(30px, 10svh, 100px) clamp(30px, 7svh, 76px);
+    padding-block: clamp(36px, 12svh, 112px) clamp(30px, 7svh, 76px);
   }
   .hero .hero-meta { display: none; }
   .hero h1 {
-    font-size: min(9.85vw, 52px);
+    font-size: min(10.1vw, 53px);
     margin: 0;
   }
   .hero .hero-bottom {
@@ -1366,12 +1366,12 @@
   }
   .hero-intro .small-label {
     display: block;
-    font-size: clamp(13px, 3.65vw, 17px);
+    font-size: clamp(12px, 3.25vw, 15px);
     line-height: 1.4;
     margin-top: auto;
   }
   .hero .hero-intro p {
-    font-size: clamp(17px, 5.35vw, 25px);
+    font-size: clamp(16px, 4.9vw, 23px);
     line-height: 1.45;
     letter-spacing: -0.015em;
     max-width: 23ch;
@@ -1381,20 +1381,28 @@
   .hero .hero-intro .text-link {
     margin: 0 0 clamp(16px, 6svh, 76px);
     min-height: 44px;
-    font: italic 21px/1.2 "Instrument Serif", serif;
+    font: italic 19px/1.2 "Instrument Serif", serif;
     align-items: center;
   }
   .hero .hero-celestial {
     top: 50%;
-    transform: translateY(-50%);
+    transform-origin: right center;
+    transform: translateY(-50%) scale(1.12);
     height: min(520px, 100%);
   }
-  .hero-intro .text-link .hero-action-line { background: var(--accent); }
+  .hero .hero-intro .text-link .hero-action-line {
+    display: inline-block;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 1px;
+    opacity: 1;
+    background: var(--accent);
+  }
   #work.section-pad { padding-top: 0; }
   #work .section-heading {
     margin-top: 0;
     padding-top: 30px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
     gap: 14px;
   }
   #work h2 { font-size:clamp(30px,8.5vw,41px); text-wrap: balance; }
@@ -1404,7 +1412,7 @@
 @media (max-width: 600px) and (min-height: 710px) {
   .hero .hero-celestial {
     transform-origin: right center;
-    transform: translateY(-50%) scale(1.16);
+    transform: translateY(-50%) scale(1.25);
   }
 }
 

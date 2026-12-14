@@ -15,7 +15,8 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1904 / 978;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   background: #1d3c30;
 }
 .union-reel figcaption {

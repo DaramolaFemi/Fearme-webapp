@@ -1202,6 +1202,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 16%;
+}
+.voice-copy .voice-pending {
+  margin-top: 1.2em;
+  font-size: 14px;
+  font-style: italic;
 }
 .voice-copy h2 {
   font:

@@ -9,11 +9,17 @@ type Review = {
   portrait?: string;
 };
 const reviews: Review[] = [
-  { name: "Jay", business: "Immortal Craft", project: "/work/immortal-craft" },
+  {
+    name: "Jae",
+    business: "Immortal Craft",
+    project: "/work/immortal-craft",
+    portrait: "/Images/reviews/jae.webp",
+  },
   {
     name: "Megan",
     business: "Union Barbershop",
     project: "/work/union-barbershop",
+    portrait: "/Images/reviews/megan.webp",
   },
   { name: "Vic", business: "Frosty Foods" },
 ];
@@ -66,7 +72,11 @@ export default function ReviewsPage() {
             <div className="voice-copy">
               <h2>{name}</h2>
               <p>{business}</p>
-              {quote && <blockquote>{quote}</blockquote>}
+              {quote ? (
+                <blockquote>{quote}</blockquote>
+              ) : (
+                <p className="voice-pending">Review text forthcoming.</p>
+              )}
             </div>
             {project && <a href={project}>Read case study</a>}
           </article>
