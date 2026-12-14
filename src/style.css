@@ -1193,8 +1193,8 @@ textarea::placeholder {
   --night-cyan: #6eddd4;
 }
 .logo {
-  width: 136px;
-  height: 40px;
+  width: 110px;
+  height: auto;
   display: block;
 }
 .logo-mark {
@@ -1304,8 +1304,8 @@ textarea::placeholder {
   color: var(--ink);
 }
 .footer .logo {
-  width: 112px;
-  height: 34px;
+  width: 104px;
+  height: auto;
 }
 @media (max-width: 600px) {
   .project-name-mobile {
@@ -1319,8 +1319,8 @@ textarea::placeholder {
     gap: 12px;
   }
   .logo {
-    width: 108px;
-    height: 36px;
+    width: 88px;
+    height: auto;
   }
   .logo-mark {
     width: 30px;
