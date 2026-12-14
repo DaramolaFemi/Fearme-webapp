@@ -135,18 +135,20 @@
     background: var(--paper);
     pointer-events: none;
     text-align: center;
-    animation: lift-cover 0.78s 4s cubic-bezier(0.72, 0, 0.18, 1) forwards;
+    /* The static homepage is still accessible if the app fails to mount. */
+    --load-time: 1.25s;
+    animation: open-cover 4s steps(1, end) forwards;
   }
   [data-cover="ready"] .front-cover {
-    animation-delay: 1.15s;
+    animation-duration: var(--load-time);
+  }
+  .front-cover > div {
+    width: clamp(190px, 22vw, 280px);
   }
   .front-cover strong {
     display: block;
-    font:
-      400 clamp(118px, 18vw, 250px)/1 "Instrument Serif",
-      serif;
+    font: 400 clamp(72px, 9vw, 124px)/1 "Instrument Serif", serif;
     letter-spacing: -0.055em;
-    animation: typeset 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .front-cover i {
     color: var(--accent);
@@ -154,34 +156,32 @@
   }
   .front-cover span {
     display: block;
-    margin-top: 20px;
+    position: relative;
+    margin-top: 22px;
     padding-top: 16px;
-    border-top: 1px solid var(--accent);
-    font:
-      11px "IBM Plex Mono",
-      monospace;
+    background: linear-gradient(var(--line), var(--line)) top / 100% 2px no-repeat;
+    font: 11px "IBM Plex Mono", monospace;
     text-transform: uppercase;
     letter-spacing: 0.17em;
-    animation: typeset 0.68s 0.32s both;
   }
-  @keyframes typeset {
-    from {
-      clip-path: inset(0 0 100%);
-      transform: translateY(18px);
-    }
-    to {
-      clip-path: inset(0);
-      transform: none;
-    }
+  .front-cover span::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: load-line 4s linear both;
   }
-  @keyframes lift-cover {
-    from {
-      clip-path: inset(0);
-    }
-    to {
-      clip-path: inset(0 0 100%);
-      visibility: hidden;
-    }
+  [data-cover="ready"] .front-cover span::before {
+    animation-duration: var(--load-time);
+  }
+  @keyframes load-line {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes open-cover {
+    to { visibility: hidden; }
   }
   @view-transition {
     navigation: auto;
