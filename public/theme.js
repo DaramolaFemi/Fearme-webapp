@@ -30,7 +30,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // The destination chooses its own entrance, including on history traversal.
 const path = location.pathname.replace(/\/+$/, "");
-document.documentElement.dataset.edition = path.startsWith("/poetry/")
+document.documentElement.dataset.edition = path === "/poetry" || path.startsWith("/poetry/")
   ? "poem"
   : path.startsWith("/work/")
     ? path.slice(6)
@@ -72,8 +72,8 @@ function direction(event) {
     activation?.navigationType === "traverse" &&
     activation.from?.index > activation.entry?.index;
   const reverse =
-    from?.startsWith("/poetry/") &&
-    (!path.startsWith("/poetry/") ||
+    (from?.startsWith("/poetry/") || from === "/poetry") &&
+    ((path !== "/poetry" && !path.startsWith("/poetry/")) ||
       historyBack ||
       (activation?.navigationType !== "traverse" && last?.previous === path));
   root.toggleAttribute("data-reverse", Boolean(reverse));

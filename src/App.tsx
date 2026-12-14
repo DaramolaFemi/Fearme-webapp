@@ -405,6 +405,7 @@ export default function App() {
           </div>
         </section>
         <section id="work" className="work section-pad">
+          <div className="work-divider" aria-hidden="true" />
           <ScrollReveal className="section-heading">
             <h2>
               {translate("A few things")}
