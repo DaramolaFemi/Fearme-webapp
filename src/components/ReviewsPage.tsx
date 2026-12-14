@@ -5,23 +5,31 @@ type Review = {
   name: string;
   business: string;
   project?: string;
-  quote?: string;
+  feedback?: string;
   portrait?: string;
 };
 const reviews: Review[] = [
   {
     name: "Jae",
     business: "Immortal Craft",
+    feedback:
+      "Since launch, Jae has seen new faces booking with his barbers. He found the site easy to manage after watching the walkthrough and has already recommended my work to a friend.",
     project: "/work/immortal-craft",
     portrait: "/Images/reviews/jae.webp",
   },
   {
     name: "Megan",
     business: "Union Barbershop",
+    feedback:
+      "Megan loved the first look at Union’s redesign. She wanted to bring it to the shop’s existing address and give clients a way to book directly from the site.",
     project: "/work/union-barbershop",
     portrait: "/Images/reviews/megan.webp",
   },
-  { name: "Vic", business: "Frosty Foods" },
+  {
+    name: "Victoria",
+    business: "Livic Studios",
+    portrait: "/Images/reviews/victoria.jpeg",
+  },
 ];
 
 function Quotation() {
@@ -60,10 +68,10 @@ export default function ReviewsPage() {
           <Quotation />
           <p className="bio-label">Client reviews</p>
           <h1>
-            In their <em>own words.</em>
+            Notes from <em>clients.</em>
           </h1>
         </div>
-        {reviews.map(({ name, business, project, portrait, quote }, i) => (
+        {reviews.map(({ name, business, project, portrait, feedback }, i) => (
           <article key={business}>
             <span className="voice-no">0{i + 1}</span>
             <div className="voice-print" aria-hidden="true">
@@ -72,12 +80,8 @@ export default function ReviewsPage() {
             <div className="voice-copy">
               <h2>{name}</h2>
               <p>{business}</p>
-              {quote ? (
-                <blockquote>{quote}</blockquote>
-              ) : (
-                <p className="voice-pending">Review text forthcoming.</p>
-              )}
             </div>
+            {feedback ? <p className="voice-note">{feedback}</p> : null}
             {project && <a href={project}>Read case study</a>}
           </article>
         ))}

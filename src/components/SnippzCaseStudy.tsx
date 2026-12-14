@@ -1,12 +1,10 @@
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
-import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
+import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 import "./snippz-case-study.css";
 
-const previewUrl =
-  "https://snippz-barbershop.vercel.app/";
+const previewUrl = "https://snippz-barbershop.vercel.app/";
 
 export default function SnippzCaseStudy() {
   return (
@@ -15,22 +13,14 @@ export default function SnippzCaseStudy() {
       <a className="skip-link" href="#snippz-case-main">
         Skip to case study
       </a>
-      <header id="top" className="case-header snippz-case-header">
-        <a
-          href="/#work"
-          className="wordmark"
-          aria-label="Femi: back to selected work"
-        >
-          <Logo />
+      <div id="top">
+        <PortfolioHeader />
+      </div>
+      <nav aria-label="Project carousel">
+        <a className="case-return" href="/#project-snippz">
+          Back to selected work
         </a>
-        <span className="case-header-title">Snippz / Case study</span>
-        <div className="case-header-actions">
-          <ThemeToggle />
-          <a href="/#work" className="case-back-link">
-            Back to work
-          </a>
-        </div>
-      </header>
+      </nav>
 
       <main id="snippz-case-main" className="snippz-case-study">
         <section className="snippz-case-hero" aria-labelledby="snippz-title">
@@ -83,9 +73,13 @@ export default function SnippzCaseStudy() {
               height={720}
             >
               <source src="/Video/snippz-feature-loop.mp4" type="video/mp4" />
-              <a href="/Video/snippz-feature-loop.mp4">Download the responsive showcase</a>
+              <a href="/Video/snippz-feature-loop.mp4">
+                Download the responsive showcase
+              </a>
             </video>
-            <span className="snippz-frame-label">01 / Desktop and mobile · 24 seconds</span>
+            <span className="snippz-frame-label">
+              01 / Desktop and mobile · 24 seconds
+            </span>
           </ScrollReveal>
         </section>
 
@@ -126,8 +120,8 @@ export default function SnippzCaseStudy() {
               <p>
                 The original Squarespace site carried real history, useful
                 booking links and strong shop photography. But its inherited
-                structure treated those pieces as separate blocks instead of
-                one experience across three locations.
+                structure treated those pieces as separate blocks instead of one
+                experience across three locations.
               </p>
             </ScrollReveal>
           </div>
@@ -197,9 +191,9 @@ export default function SnippzCaseStudy() {
             <span>Why this direction</span>
             <p>
               We kept the real interiors, the directness and the old-school
-              confidence. We removed the template rhythm, gave both shops
-              one editorial spine, and made photography, location and booking
-              behave like parts of the same brand.
+              confidence. We removed the template rhythm, gave both shops one
+              editorial spine, and made photography, location and booking behave
+              like parts of the same brand.
             </p>
           </ScrollReveal>
         </section>
@@ -267,10 +261,25 @@ export default function SnippzCaseStudy() {
           <div className="snippz-decision-grid">
             <ScrollReveal>
               <article>
-                <div className="snippz-decision-label"><span>A</span><span>Identity system</span></div>
-                <div className="snippz-decision-visual snippz-spine-visual" aria-hidden="true">
-                  <div className="snippz-palette"><i /><i /><i /><i /></div>
-                  <div className="snippz-spine-words"><span>BARBER</span><span>BEAUTY</span><span>TWO SHOPS</span></div>
+                <div className="snippz-decision-label">
+                  <span>A</span>
+                  <span>Identity system</span>
+                </div>
+                <div
+                  className="snippz-decision-visual snippz-spine-visual"
+                  aria-hidden="true"
+                >
+                  <div className="snippz-palette">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <div className="snippz-spine-words">
+                    <span>BARBER</span>
+                    <span>BEAUTY</span>
+                    <span>TWO SHOPS</span>
+                  </div>
                 </div>
                 <h3>One visual spine</h3>
                 <p>
@@ -281,10 +290,22 @@ export default function SnippzCaseStudy() {
             </ScrollReveal>
             <ScrollReveal delay={0.06}>
               <article>
-                <div className="snippz-decision-label"><span>B</span><span>Booking path</span></div>
-                <div className="snippz-decision-visual snippz-route-visual" aria-hidden="true">
-                  <div className="snippz-route-locations"><span>CHI</span><span>JRV</span></div>
-                  <div className="snippz-route-line"><i /><i /></div>
+                <div className="snippz-decision-label">
+                  <span>B</span>
+                  <span>Booking path</span>
+                </div>
+                <div
+                  className="snippz-decision-visual snippz-route-visual"
+                  aria-hidden="true"
+                >
+                  <div className="snippz-route-locations">
+                    <span>CHI</span>
+                    <span>JRV</span>
+                  </div>
+                  <div className="snippz-route-line">
+                    <i />
+                    <i />
+                  </div>
                   <strong>FIND YOUR CHAIR</strong>
                 </div>
                 <h3>Booking stays close</h3>
@@ -296,12 +317,31 @@ export default function SnippzCaseStudy() {
             </ScrollReveal>
             <ScrollReveal delay={0.12}>
               <article>
-                <div className="snippz-decision-label"><span>C</span><span>Motion language</span></div>
-                <div className="snippz-decision-visual snippz-motion-visual" aria-hidden="true">
-                  <div className="snippz-motion-frame"><i /><b /></div>
-                  <div className="snippz-motion-frame"><i /><b /></div>
-                  <div className="snippz-motion-frame"><i /><b /></div>
-                  <div className="snippz-motion-count"><span>01</span><span>02</span><span>03</span></div>
+                <div className="snippz-decision-label">
+                  <span>C</span>
+                  <span>Motion language</span>
+                </div>
+                <div
+                  className="snippz-decision-visual snippz-motion-visual"
+                  aria-hidden="true"
+                >
+                  <div className="snippz-motion-frame">
+                    <i />
+                    <b />
+                  </div>
+                  <div className="snippz-motion-frame">
+                    <i />
+                    <b />
+                  </div>
+                  <div className="snippz-motion-frame">
+                    <i />
+                    <b />
+                  </div>
+                  <div className="snippz-motion-count">
+                    <span>01</span>
+                    <span>02</span>
+                    <span>03</span>
+                  </div>
                 </div>
                 <h3>Motion with restraint</h3>
                 <p>
@@ -327,8 +367,9 @@ export default function SnippzCaseStudy() {
             </p>
             <div className="snippz-full-notes">
               <p>
-                The opening frames the original three-location build with one clear identity,
-                while keeping the real people, chairs and interiors intact.
+                The opening frames the original three-location build with one
+                clear identity, while keeping the real people, chairs and
+                interiors intact.
               </p>
               <p>
                 From there, each location moves directly into its services,

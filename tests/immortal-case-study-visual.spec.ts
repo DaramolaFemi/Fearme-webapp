@@ -20,6 +20,8 @@ for (const width of [390, 1440]) {
         ),
     ).toBe(await page.locator(".case-study").evaluate(el => getComputedStyle(el).getPropertyValue("--accent").trim()));
     await expect(page.locator(".case-study img")).toHaveCount(6);
+    await expect(page.locator(".craft-film video")).toHaveAttribute("src", "/Video/immortal-feature-loop.mp4");
+    await expect(page.locator(".case-return")).toHaveAttribute("href", "/#project-immortal");
     await expect(
       page.locator(".case-decision-number, .case-result-index"),
     ).toHaveCount(0);
@@ -40,7 +42,7 @@ for (const width of [390, 1440]) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
     if (width === 390) {
-      await expect(page.locator(".case-header")).not.toHaveCSS(
+      await expect(page.locator("header.header")).not.toHaveCSS(
         "position",
         "sticky",
       );

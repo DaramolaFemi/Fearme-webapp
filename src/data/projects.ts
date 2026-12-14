@@ -102,6 +102,8 @@ export const featuredProjects: Project[] = [
     ctaLabel: "Study",
     image: "/Images/case-studies/immortal-redesign-hero.webp",
     imageSrcSet: "/Images/case-studies/immortal-redesign-hero.webp 1600w",
+    preview: "/Video/immortal-feature-loop.mp4",
+    previewAutoplay: true,
     theme: "immortal",
     tags: ["Next.js", "Client project", "UX writing", "SQUIRE booking"],
   },

@@ -1204,11 +1204,6 @@
   object-fit: cover;
   object-position: center 16%;
 }
-.voice-copy .voice-pending {
-  margin-top: 1.2em;
-  font-size: 14px;
-  font-style: italic;
-}
 .voice-copy h2 {
   font:
     400 clamp(40px, 5.5vw, 84px)/1 "Instrument Serif",
@@ -1220,7 +1215,7 @@
   color: var(--muted);
   margin: 0;
 }
-.voices blockquote {
+.voices .voice-note {
   font:
     400 clamp(17px, 1.5vw, 23px)/1.65 Literata,
     serif;
@@ -1267,7 +1262,11 @@
     grid-column: 2/4;
     font-size: 13px;
   }
-  .voices blockquote {
-    margin-left: -28%;
-  }
+  .voices .voice-note { font-size: 16px; line-height: 1.6; }
+}
+.voices article .voice-note { grid-area: 2 / 3 / 3 / -1; max-width: 54ch; margin: 0; color: var(--ink); }
+.voices article { row-gap: 24px; }
+@media (max-width: 700px) {
+  .voices article .voice-note { grid-column: 1 / -1; }
+  .voices article a { grid-column: 1 / -1; }
 }

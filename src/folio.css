@@ -533,7 +533,7 @@
 .plate-action {
   --rim: var(--accent);
   width: min(100%, 218px);
-  filter: drop-shadow(0 0 3px rgb(222 29 106 / 0.14));
+  filter: drop-shadow(0 0 4px rgb(222 29 106 / 0.29));
 }
 :root[data-theme="dark"] .plate-action {
   --rim: #ef478b;

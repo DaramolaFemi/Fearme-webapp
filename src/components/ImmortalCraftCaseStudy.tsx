@@ -7,8 +7,7 @@ import {
 } from "motion/react";
 import { useDesktopMotion } from "../hooks/useDesktopMotion";
 import { ReadingProgress } from "./ScrollReveal";
-import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
+import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 
@@ -114,23 +113,15 @@ export default function ImmortalCraftCaseStudy() {
       <a className="skip-link" href="#case-study-main">
         Skip to case study
       </a>
-      <header id="top" className="case-header">
-        <a
-          href="/#work"
-          className="wordmark"
-          aria-label="Femi: back to selected work"
-        >
-          <Logo />
+      <div id="top">
+        <PortfolioHeader />
+      </div>
+      <nav aria-label="Project carousel">
+        <a className="case-return" href="/#project-immortal">
+          Back to selected work
         </a>
-        <span className="case-header-title">Immortal Craft / Case study</span>
-        <div className="case-header-actions">
-          <ThemeToggle />
-          <a href="/#work" className="case-back-link">
-            Back to work
-          </a>
-        </div>
-      </header>
-      <main id="case-study-main" className="case-study">
+      </nav>
+      <main id="case-study-main" className="case-study craft-study">
         <section className="case-hero" aria-labelledby="case-title">
           <div className="case-kicker">
             <span>Client work / Full-stack development</span>
@@ -139,12 +130,8 @@ export default function ImmortalCraftCaseStudy() {
           <div className="case-hero-grid">
             <Reveal className="case-hero-title">
               <h1 id="case-title">
-                The craft was already there.
-                <em>
-                  The website had
-                  <br />
-                  to catch up.
-                </em>
+                Immortal Craft
+                <em>Barber Lounge</em>
               </h1>
             </Reveal>
             <Reveal className="case-hero-note" delay={0.1}>
@@ -154,8 +141,8 @@ export default function ImmortalCraftCaseStudy() {
                 their live website, making the path to the right chair obvious.
               </p>
               <p className="case-hero-addendum">
-                A considered frontend. A custom CMS behind it. One project,
-                built for the people on both sides of the screen.
+                Guests book through SQUIRE. The owners manage the site
+                themselves through a custom CMS.
               </p>
               <a
                 href={liveUrl}
@@ -167,6 +154,19 @@ export default function ImmortalCraftCaseStudy() {
               </a>
             </Reveal>
           </div>
+          <figure className="craft-film">
+            <video
+              controls
+              muted
+              playsInline
+              loop
+              preload="none"
+              poster="/Images/case-studies/immortal-redesign-hero.webp"
+              aria-label="Immortal Craft redesign on desktop and three phones"
+              src="/Video/immortal-feature-loop.mp4"
+            />
+            <figcaption>After / Desktop and mobile · 24 seconds</figcaption>
+          </figure>
           <Reveal>
             <dl className="case-meta">
               <div>
@@ -183,7 +183,6 @@ export default function ImmortalCraftCaseStudy() {
               </div>
             </dl>
           </Reveal>
-          <LoungeImage />
         </section>
 
         <div className="case-body">
@@ -218,15 +217,31 @@ export default function ImmortalCraftCaseStudy() {
                     src="/Images/case-studies/immortal-before-hero.webp"
                     alt="Original Immortal Craft homepage before the redesign"
                     width={1280}
-                    height={654}
+                    height={664}
                     loading="lazy"
                   />
                   <figcaption>
                     <span>Before / original homepage</span>
-                    <span>The starting point for the redesign.</span>
+                    <span>One booking link for the whole shop.</span>
                   </figcaption>
                 </figure>
               </Reveal>
+              <figure className="case-before-stage">
+                <img
+                  src="/Images/case-studies/immortal-before-contact.webp"
+                  alt="Original contact page with address and map"
+                  width={1280}
+                  height={664}
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Before / Contact</span>
+                  <span>
+                    The map helped people find the lounge. Choosing a barber
+                    took another step.
+                  </span>
+                </figcaption>
+              </figure>
               <div className="case-diagnosis-list">
                 {[
                   [
@@ -268,34 +283,23 @@ export default function ImmortalCraftCaseStudy() {
                   move toward booking without hunting through the site.
                 </p>
               </Reveal>
+              <LoungeImage />
+              <div className="craft-palette">
+                <h3>Colors from the lounge</h3>
+                <p>
+                  I started with the black leather chairs. Charcoal lets the
+                  portraits hold your attention, while warm ivory gives your
+                  eyes a break when you reach the barber list. I reserved a cool
+                  blue for actions like choosing a barber so the next step
+                  stands out against the dark room.
+                </p>
+                <ul>
+                  {["Charcoal", "Warm ivory", "Steel blue"].map((label) => (
+                    <li key={label}>{label}</li>
+                  ))}
+                </ul>
+              </div>
               <Reveal className="case-live-proof">
-                <div className="case-live-proof-heading">
-                  <span className="case-small-label">The live redesign</span>
-                  <p>
-                    Not a moodboard or a flattened mockup. These are captures
-                    from the finished production website, showing the system in
-                    use across desktop and mobile.
-                  </p>
-                </div>
-                <figure className="case-site-frame case-site-frame-hero">
-                  <div className="case-site-frame-bar" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                    <b>immortalcraftbarbers.com</b>
-                  </div>
-                  <img
-                    src="/Images/case-studies/immortal-redesign-hero.webp"
-                    alt="The finished Immortal Craft desktop homepage with the lounge, navigation, booking action and editorial hero typography"
-                    width={1600}
-                    height={870}
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <span>Opening experience / desktop</span>
-                    <span>The lounge becomes the first impression.</span>
-                  </figcaption>
-                </figure>
                 <div className="case-live-proof-grid">
                   <figure className="case-site-phone">
                     <div className="case-site-phone-top" aria-hidden="true">
@@ -308,7 +312,9 @@ export default function ImmortalCraftCaseStudy() {
                       height={932}
                       loading="lazy"
                     />
-                    <figcaption>Mobile opening / same voice, tighter frame</figcaption>
+                    <figcaption>
+                      Mobile opening / same voice, tighter frame
+                    </figcaption>
                   </figure>
                   <div className="case-live-proof-panels">
                     <figure className="case-site-frame">

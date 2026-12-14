@@ -1,7 +1,6 @@
 import { useState } from "react";
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
-import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
+import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
 import "./immortal-case-study.css";
 import "./union-case-study.css";
@@ -16,22 +15,14 @@ export default function UnionCaseStudy() {
       <a className="skip-link" href="#case-study-main">
         Skip to case study
       </a>
-      <header id="top" className="case-header">
-        <a
-          href="/#work"
-          className="wordmark"
-          aria-label="Femi: back to selected work"
-        >
-          <Logo />
+      <div id="top">
+        <PortfolioHeader />
+      </div>
+      <nav aria-label="Project carousel">
+        <a className="case-return" href="/#project-union">
+          Back to selected work
         </a>
-        <span className="case-header-title">Union Barbershop / Case study</span>
-        <div className="case-header-actions">
-          <ThemeToggle />
-          <a href="/#work" className="case-back-link">
-            Back to work
-          </a>
-        </div>
-      </header>
+      </nav>
       <main id="case-study-main" className="case-study union-case-study">
         <section className="case-hero" aria-labelledby="union-title">
           <div className="case-kicker">
@@ -174,7 +165,9 @@ export default function UnionCaseStudy() {
                     />
                     <figcaption>
                       <strong>After</strong>
-                      <span>Redesigned homepage / refreshed December 14, 2026</span>
+                      <span>
+                        Redesigned homepage / refreshed December 14, 2026
+                      </span>
                     </figcaption>
                   </figure>
                 </ScrollReveal>
