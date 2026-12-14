@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -36,14 +36,34 @@ jobs:
         run: |
           npm run lint
           npm run build
-      - name: Commit only verified generated files
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Export verified media
         run: |
           set -euo pipefail
-          git config user.name "Daramola Femi"
-          git config user.email "68006992+DaramolaFemi@users.noreply.github.com"
-          git add package-lock.json public/Video/snippz-feature-loop.mp4 public/Images/case-studies/snippz/feature-poster.webp public/Images/case-studies/union-after-hero.webp public/Images/case-studies/union-review-motion.webp
-          git diff --cached --stat
-          git commit -m "Refresh portfolio project media and audit lockfile"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/fix/portfolio-mobile-finish
+          python3 - <<'PY'
+          import base64, pathlib, hashlib
+          files = {
+              "LOCK": "package-lock.json",
+              "VIDEO": "public/Video/snippz-feature-loop.mp4",
+              "SNIPPZ": "public/Images/case-studies/snippz/feature-poster.webp",
+              "UNION": "public/Images/case-studies/union-after-hero.webp",
+              "REVIEWS": "public/Images/case-studies/union-review-motion.webp",
+          }
+          for key, name in files.items():
+              data = pathlib.Path(name).read_bytes()
+              digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+              print(f"MEDIA_META_{key} {len(data)} {digest}", flush=True)
+              encoded = base64.b64encode(data).decode()
+              for i in range(0, len(encoded), 3000):
+                  print(f"MEDIA_DATA_{key} {i:08d} {encoded[i:i+3000]}", flush=True)
+          PY
+      - name: Preserve generated files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-media
+          retention-days: 1
+          path: |
+            package-lock.json
+            public/Video/snippz-feature-loop.mp4
+            public/Images/case-studies/snippz/feature-poster.webp
+            public/Images/case-studies/union-after-hero.webp
+            public/Images/case-studies/union-review-motion.webp
