@@ -14,11 +14,11 @@ const treatments = [
   },
   {
     name: "Neo-brutalist",
-    note: "I think of a handbill taped to a shop window. The heavy type catches you from across the street. The crooked sticker feels like someone inside put it there.",
+    note: "I borrowed the ticket you tear off when you join the queue. The big number, the perforation and the ink you can almost feel tell you exactly how this shop works.",
   },
   {
     name: "Glassmorphism",
-    note: "I keep the editorial lettering and let the room fill the frame. A thin pane softens the detail behind the words, so you can read the invitation and still see where you’ll sit.",
+    note: "I’d set the invitation low, like lettering on a glass door. The floor softens behind the type, but you can see all the way down the aisle to the last chair.",
   },
 ];
 
@@ -45,7 +45,7 @@ function ShopWindow({ style }: { style: string }) {
           </svg>
         )}
         <div className="window-copy">
-          {style === "Glassmorphism" && <small>The lounge</small>}
+          {style === "Glassmorphism" && <small>Barber lounge</small>}
           Walk-ins <em>welcome.</em>
           {style === "Minimalist" && (
             <small>
@@ -53,7 +53,16 @@ function ShopWindow({ style }: { style: string }) {
             </small>
           )}
         </div>
-        {style === "Neo-brutalist" && <b>Drop in!</b>}
+        {style === "Neo-brutalist" && (
+          <>
+            <small>
+              Take a number <span>First come, first served</span>
+            </small>
+            <b>
+              <small>Ticket</small>07
+            </b>
+          </>
+        )}
         {style === "Editorial" && <small>From the shop floor</small>}
       </div>
     </div>

@@ -1074,12 +1074,16 @@
   align-content: center;
   background: #f6efdf;
   color: #302219;
-  font: 400 10cqw/0.88 "Instrument Serif", serif;
+  font:
+    400 10cqw/0.88 "Instrument Serif",
+    serif;
   letter-spacing: -0.035em;
 }
 .window-art small {
   display: block;
-  font: 500 clamp(9px, 1.1cqw, 13px)/1.25 "IBM Plex Mono", monospace;
+  font:
+    500 clamp(9px, 1.1cqw, 13px)/1.25 "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -1089,12 +1093,12 @@
 [data-style="Editorial"] .window-art {
   padding: 0 53% 0 5%;
 }
-[data-style="Editorial"] .window-art::before,
-[data-style="Neo-brutalist"] .window-art::before {
+[data-style="Editorial"] .window-art::before {
   content: "";
   position: absolute;
   inset: 0 0 0 52%;
-  background: url("/Images/case-studies/immortal-after-detail.webp") 41% center/cover;
+  background: url("/Images/case-studies/immortal-after-detail.webp") 41%
+    center/cover;
   z-index: -1;
 }
 [data-style="Editorial"] small {
@@ -1120,7 +1124,9 @@
   background: #f7f8f6;
   color: #172921;
   justify-items: center;
-  font: 500 5.6cqw/1.2 "DM Sans", sans-serif;
+  font:
+    500 5.6cqw/1.2 "DM Sans",
+    sans-serif;
   letter-spacing: -0.055em;
 }
 [data-style="Minimalist"] svg {
@@ -1141,72 +1147,118 @@
   border-left: 1px solid #98a49e;
   padding-left: 1em;
 }
-[data-style="Neo-brutalist"] .window-art {
-  background: #164034;
-  color: #fff9e8;
-  font: 900 10cqw/0.88 Arial, sans-serif;
-  padding-left: 3%;
-  text-transform: uppercase;
-  letter-spacing: -0.075em;
-  -webkit-text-stroke: 0.25cqw;
+[data-style="Neo-brutalist"] {
+  background: #154332;
 }
-[data-style="Neo-brutalist"] .window-art::before {
-  inset: 12% 5% 12% 64%;
-  filter: grayscale(1) contrast(1.35);
-  border: 0.5cqw solid #111;
-  box-shadow: 0.8cqw 0.8cqw #111;
-  transform: rotate(5deg);
+[data-style="Neo-brutalist"] .window-art {
+  background: #154332;
+  color: #131411;
+  place-items: center;
+  text-transform: uppercase;
+  font:
+    900 9.4cqw/0.86 Arial,
+    sans-serif;
+  letter-spacing: -0.08em;
+}
+[data-style="Neo-brutalist"] .window-copy {
+  position: relative;
+  width: 88%;
+  padding: 6cqw 0 4cqw 3cqw;
+  background: #e3ff55;
+  border: 0.42cqw solid;
+  box-shadow: 1cqw 1cqw #101510;
+  -webkit-text-stroke: 0.32cqw;
 }
 [data-style="Neo-brutalist"] em {
-  font-style: normal;
-  color: #dcff47;
+  font: inherit;
+}
+[data-style="Neo-brutalist"] .window-art > small {
+  position: absolute;
+  width: 58%;
+  left: 9.5%;
+  top: calc(50% - 11.6cqw);
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.18cqw solid;
+  padding-bottom: 0.6cqw;
+  font-weight: 600;
 }
 [data-style="Neo-brutalist"] b {
   position: absolute;
-  right: 22%;
-  bottom: 11%;
-  padding: 0.65em 0.9em;
-  transform: rotate(-12deg);
-  font-size: 3cqw;
-  letter-spacing: -0.04em;
+  right: 6.42%;
+  top: calc(50% - 13.08cqw);
+  height: 26.16cqw;
+  width: 22%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-left: 0.36cqw dashed;
+  background: #ff9879;
+  font-size: 13cqw;
+  -webkit-text-stroke: 0.25cqw;
+}
+[data-style="Neo-brutalist"] b small {
+  letter-spacing: 0.4em;
   -webkit-text-stroke: 0;
-  background: #ffaacb;
-  color: #101610;
-  border: max(2px, 0.3cqw) solid;
-  box-shadow: 0.45cqw 0.45cqw;
-  border-radius: 50%;
+  margin-bottom: 1cqw;
+}
+[data-style="Neo-brutalist"] b::after {
+  content: "";
+  height: 4cqw;
+  margin-top: 1.5cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 0.4cqw,
+    transparent 0.4cqw 0.6cqw,
+    currentColor 0.6cqw 0.8cqw,
+    transparent 0.8cqw 1.2cqw,
+    currentColor 1.2cqw 2cqw,
+    transparent 2cqw 2.3cqw
+  );
 }
 [data-style="Glassmorphism"] .window-art {
-  background: #292523 url("/Images/case-studies/immortal-after-hero.webp") center 48%/cover;
+  background: #292523 url("/Images/case-studies/immortal-after-hero.webp")
+    center 60% / cover;
   color: #fff9ee;
-  padding-left: 6%;
+  align-content: end;
+  justify-items: center;
+  padding-bottom: 1.4cqw;
 }
 [data-style="Glassmorphism"] .window-copy {
-  width: fit-content;
-  padding: 3cqw 6cqw 3cqw 3.5cqw;
-  border-radius: 2cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  padding: 0.24em 0.7em 0.3em;
+  border-radius: 2em;
   border: 1px solid #fff9;
-  background: linear-gradient(145deg, #382f2899, #110f0da8);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 #fff4, 0 1cqw 3cqw #0003;
+  background: linear-gradient(155deg, #493f3699, #171414bd);
+  backdrop-filter: blur(9px);
+  box-shadow:
+    inset 0 1px 1px #fff5,
+    0 0.5cqw 2cqw #0004;
+  font-size: 4.2cqw;
 }
 [data-style="Glassmorphism"] small {
-  margin-bottom: 1.6cqw;
+  margin-right: 1.4cqw;
+  padding-right: 1.6cqw;
+  border-right: 1px solid #fffa;
 }
-@container (max-width: 510px) {
+@container (max-width: 600px) {
+  [data-style="Neo-brutalist"] .window-art > small span {
+    display: none;
+  }
+  [data-style="Neo-brutalist"] .window-art > small {
+    border: 0;
+    top: calc(50% - 12cqw);
+  }
+  [data-style="Neo-brutalist"] .window-art {
+    transform: rotate(-4deg) scale(1.03);
+  }
   [data-style="Glassmorphism"] .window-art {
-    font-size: 11.5cqw;
+    padding-bottom: 3cqw;
   }
   [data-style="Glassmorphism"] .window-copy {
-    padding: 5cqw;
-  }
-  [data-style="Neo-brutalist"] .window-art::before {
-    top: 20%;
-    bottom: 20%;
-  }
-  [data-style="Neo-brutalist"] b {
-    bottom: 17%;
-    font-size: 4cqw;
+    font-size: 6.5cqw;
   }
 }
 .type-study figcaption {
@@ -1339,14 +1391,12 @@
 .voices .essay-link {
   font-size: clamp(22px, 2vw, 30px);
   text-decoration: none;
-  border-color: var(--tone);
+  border: 0;
+  position: relative;
+  outline-offset: 6px;
 }
 .voices .essay-link em {
   color: var(--tone);
-}
-.letter .essay-link {
-  position: relative;
-  border: 0;
 }
 .ink-signature {
   position: absolute;
@@ -1368,17 +1418,17 @@
 :root[data-theme="dark"] .ink-signature path + path {
   fill: #ff5998;
 }
-.letter .essay-link:is(:hover, :focus-visible, :active) path {
+.voices .essay-link:is(:hover, :focus-visible, :active) path {
   transform: scaleX(1);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ink-signature path {
     transition: transform 220ms ease-out;
   }
-  .letter .essay-link:is(:hover, :focus-visible) path {
+  .voices .essay-link:is(:hover, :focus-visible) path {
     transition-duration: 420ms;
   }
-  .letter .essay-link:is(:hover, :focus-visible) path + path {
+  .voices .essay-link:is(:hover, :focus-visible) path + path {
     transition-delay: 210ms;
   }
 }
