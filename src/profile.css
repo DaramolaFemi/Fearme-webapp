@@ -50,6 +50,8 @@
   color: var(--muted);
 }
 .portrait {
+  width: 74%;
+  justify-self: center;
   margin: 0;
   perspective: 1200px;
 }
@@ -234,8 +236,7 @@
     font-size: 16px;
   }
   .portrait {
-    width: min(100%, 430px);
-    justify-self: center;
+    width: min(90%, 387px);
   }
   .portrait figcaption {
     font-size: 9px;
