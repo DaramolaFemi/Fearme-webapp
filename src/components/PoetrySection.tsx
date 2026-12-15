@@ -18,7 +18,7 @@ export default function PoetrySection() {
       </div>
 
       <div className="poetry-intro">
-        <ScrollReveal>
+        <div>
           <h2>
             {translate("Where logic ends")}
             <br />
@@ -26,7 +26,7 @@ export default function PoetrySection() {
             <br />
             <em>{translate("I write.")}</em>
           </h2>
-        </ScrollReveal>
+        </div>
         <ScrollReveal className="poetry-copy" delay={0.1}>
           <p>
             {translate("Eight poems, written between 2019 and 2026. A boy who writes, a husband in mourning, and lovers who ask more of death than silence.")}

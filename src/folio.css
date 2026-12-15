@@ -265,11 +265,6 @@
     transform-origin: right top;
     animation: turn-page 1s ease-in reverse backwards;
   }
-  .leaf.poetry > :is(.poetry-intro, .section-kicker) {
-    translate: calc(-1 * var(--lift)) 0;
-    clip-path: inset(-1em calc(var(--bend, 0) * 74%) -1em -1em);
-    opacity: calc(1 - var(--bend, 0) * 0.7);
-  }
 }
 
 :root[data-theme="dark"] .folio-controls button:is(:hover, [aria-current]),
@@ -631,30 +626,47 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .leaf {
-    --lift: calc(var(--bend, 0) * clamp(22px, 4.5vw, 62px));
-    position: relative;
+  .ink-rise {
+    --drift: clamp(24px, 4vw, 58px);
+    --tilt: -1.6deg;
+    transform-origin: left bottom;
   }
-  .leaf:is(.work, .about)::before {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    bottom: calc(100% - 1px);
-    left: 0;
-    right: 0;
-    height: calc(1px + var(--lift));
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    background: inherit;
-    box-shadow: 0 -10px 26px rgb(39 22 28 / calc(0.095 * var(--bend, 0)));
-    opacity: min(1, calc(var(--bend, 0) * 8));
+  .ink-detail {
+    --drift: 16px;
+    --tilt: 0deg;
+    --start-size: 0.955;
   }
-  .leaf.work {
-    background: var(--paper);
+  @keyframes ink-settle {
+    from {
+      opacity: 0.28;
+      translate: 0 var(--drift);
+      rotate: var(--tilt);
+      scale: var(--start-size, 1);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1;
+    }
   }
-  .leaf > :is(.section-kicker, .case-section-heading, .snippz-section-marker),
-  .leaf.snippz-case-statement > * {
-    translate: 0 calc(var(--lift) * 0.6);
-    opacity: calc(1 - 0.48 * var(--bend, 0));
+  @supports (animation-timeline: view()) {
+    :is(.ink-rise, .ink-detail) {
+      animation: ink-settle auto cubic-bezier(.2,.58,.3,1) both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 27%;
+    }
+    .ink-detail { animation-range-end: cover 34%; }
+  }
+  @supports not (animation-timeline: view()) {
+    :is(.ink-rise, .ink-detail) {
+      transition: translate .85s ease-out, rotate .85s ease-out, opacity .8s ease-out;
+    }
+    .ink-waiting {
+      translate: 0 var(--drift);
+      rotate: var(--tilt);
+      opacity: .28;
+    }
   }
 }
 
@@ -677,7 +689,7 @@
   background: #101c32;
 }
 
-/* Keep the rule outside both the scroll reveal and curved section edge. */
+/* Keep the rule outside the scroll reveal. */
 #work .work-divider {
   position: relative;
   z-index: 1;
@@ -686,5 +698,5 @@
 }
 @media (max-width: 600px) {
   #work.section-pad { padding-top: 8px; }
-  #work.leaf::before { display: none; }
 }
+.header .wordmark .logo path:last-child { transform-box: fill-box; transform-origin: center; }

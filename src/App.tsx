@@ -408,7 +408,7 @@ export default function App() {
         </section>
         <section id="work" className="work section-pad">
           <div className="work-divider" aria-hidden="true" />
-          <ScrollReveal className="section-heading">
+          <div className="section-heading">
             <h2>
               {translate("A few things")}
               <br />
@@ -419,7 +419,7 @@ export default function App() {
               <br />
               {translate("The same care in the details.")}
             </p>
-          </ScrollReveal>
+          </div>
           <div className="filters" role="group" aria-label={translate("Filter projects")}>
             {filters.map((item) => (
               <button

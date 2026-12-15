@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import ScrollReveal from "./ScrollReveal";
 import { documentation } from "../data/documentation";
 import { useLanguage } from "../i18n";
 
@@ -76,7 +75,7 @@ export default function DocumentationSection() {
         <span>{translate("Systems, made understandable")}</span>
       </div>
 
-      <ScrollReveal className="section-heading documentation-heading">
+      <div className="section-heading documentation-heading">
         <h2>
           <span className="documentation-heading-line documentation-heading-line-primary">
             {translate("I write the map")}
@@ -98,7 +97,7 @@ export default function DocumentationSection() {
             )}
           </span>
         </p>
-      </ScrollReveal>
+      </div>
 
       <ol className="manual" aria-label={translate("Documentation")}>
         {documentation.map((entry, index) => (
