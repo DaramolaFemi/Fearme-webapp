@@ -999,7 +999,7 @@ test("the profile menu opens Philosophy and the type study works on mobile", asy
   await page.locator(".menu-toggle").click();
   await page.locator('#navigation a[href="/philosophy"]').click();
   await expect(page.locator(".philosophy h1")).toBeVisible();
-  for (const name of ["Minimalist", "Neo-brutalist", "Editorial"]) {
+  for (const name of ["Minimalist", "Neo-brutalist", "Glassmorphism", "Editorial"]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator(".specimen")).toHaveAttribute("data-style", name);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

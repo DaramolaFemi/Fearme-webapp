@@ -88,6 +88,15 @@ export default function ReviewsPage() {
                 {project && (
                   <a className="essay-link" href={project}>
                     Inside <em>{business}</em>
+                    <svg
+                      className="ink-signature"
+                      viewBox="0 0 240 20"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M1 12Q90 -3 238 4Q239 5 237 6Q103 2 4 15Z" />
+                      <path d="M205 10Q127 8 47 18Q44 19 47 16Q120 5 205 10Z" />
+                    </svg>
                   </a>
                 )}
               </div>

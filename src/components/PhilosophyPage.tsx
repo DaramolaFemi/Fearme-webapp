@@ -6,17 +6,59 @@ import PortfolioFooter from "./PortfolioFooter";
 const treatments = [
   {
     name: "Editorial",
-    note: "I’d use this for a shop with a story worth slowing down for. The line break gives the second word a little more warmth, like someone holding the door open.",
+    note: "I’d give the barber a page of his own. Across the fold, the invitation reads like a headline in the neighbourhood paper.",
   },
   {
     name: "Minimalist",
-    note: "Imagine standing outside the shop, checking your phone in the sun. I’d put this beside today’s hours. A clear answer and a little space are enough.",
+    note: "If you’re outside on your lunch break, you want two answers. Can I walk in? How late can I leave it? I give those answers the whole window.",
   },
   {
     name: "Neo-brutalist",
-    note: "For a shop with hand-painted signs and a loud personality, I’d borrow the weight of the lettering on the window. You should recognise the place before you see the address.",
+    note: "I think of a handbill taped to a shop window. The heavy type catches you from across the street. The crooked sticker feels like someone inside put it there.",
+  },
+  {
+    name: "Glassmorphism",
+    note: "I keep the editorial lettering and let the room fill the frame. A thin pane softens the detail behind the words, so you can read the invitation and still see where you’ll sit.",
   },
 ];
+
+function ShopWindow({ style }: { style: string }) {
+  return (
+    <div className="specimen" data-style={style}>
+      <div key={style} className="window-art">
+        {style === "Editorial" && (
+          <small>
+            The Chair <span>Vol. 01</span>
+          </small>
+        )}
+        {style === "Minimalist" && (
+          <svg
+            viewBox="0 0 84 80"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <rect x="32" y="4" width="20" height="8" rx="3" />
+            <path d="M42 12v6M23 42V24q0-6 6-6h26q6 0 6 6v18M12 34v13q0 6 6 6h48q6 0 6-6V34M6 33h12m48 0h12M38 53v16m8-16v16M21 75q0-6 21-6t21 6Z" />
+            <rect x="18" y="42" width="48" height="11" rx="5" />
+          </svg>
+        )}
+        <div className="window-copy">
+          {style === "Glassmorphism" && <small>The lounge</small>}
+          Walk-ins <em>welcome.</em>
+          {style === "Minimalist" && (
+            <small>
+              Today <span>9 am – 6 pm</span>
+            </small>
+          )}
+        </div>
+        {style === "Neo-brutalist" && <b>Drop in!</b>}
+        {style === "Editorial" && <small>From the shop floor</small>}
+      </div>
+    </div>
+  );
+}
 
 export default function PhilosophyPage() {
   const [active, setActive] = useState(0);
@@ -76,15 +118,22 @@ export default function PhilosophyPage() {
               I reach for editorial design when a story needs a change of pace.
               I lean on minimalism when someone has a decision to make. And I
               love the bluntness of neo-brutalism when a brand has the nerve to
-              speak that way. Sometimes all three belong on the same site.
+              speak that way.
+            </p>
+            <p>
+              At Immortal Craft, I wanted you to see the depth of the lounge
+              before you read a word. I used editorial type, kept the choices
+              few and borrowed a little from glassmorphism. Where the lettering
+              meets a busy photograph, a frosted surface gives it a quiet place
+              to sit. You still get a sense of the room behind it.
             </p>
             <p>
               My test is simple. If I can swap in another company’s name and
               everything still feels right, I haven’t paid enough attention.
             </p>
             <p>
-              Take the same two words. Change the type, the space and the
-              emphasis. Who do you hear saying them?
+              Here’s one invitation in four shop windows. Which door would you
+              open?
             </p>
           </div>
         </section>
@@ -92,7 +141,7 @@ export default function PhilosophyPage() {
           <div
             className="type-options"
             role="group"
-            aria-label="Choose a typographic treatment"
+            aria-label="Choose a shop window design"
           >
             {treatments.map(({ name }, i) => (
               <button
@@ -104,11 +153,7 @@ export default function PhilosophyPage() {
               </button>
             ))}
           </div>
-          <div className="specimen" data-style={treatments[active].name}>
-            <div key={active}>
-              Walk-ins <em>welcome.</em>
-            </div>
-          </div>
+          <ShopWindow style={treatments[active].name} />
           <figcaption aria-live="polite">{treatments[active].note}</figcaption>
         </figure>
         <section>

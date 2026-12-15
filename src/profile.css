@@ -1054,44 +1054,160 @@
   color: var(--signal);
   border-color: currentColor;
 }
+@media (max-width: 510px) {
+  .type-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+}
 .specimen {
-  background: var(--ink);
-  color: var(--paper);
+  container-type: inline-size;
   height: clamp(205px, 34vw, 430px);
+  overflow: hidden;
+}
+.window-art {
+  position: relative;
+  height: 100%;
+  isolation: isolate;
   display: grid;
-  place-items: center;
-  text-align: center;
-  font:
-    400 clamp(54px, 10vw, 146px)/0.82 "Instrument Serif",
-    serif;
+  align-content: center;
+  background: #f6efdf;
+  color: #302219;
+  font: 400 10cqw/0.88 "Instrument Serif", serif;
   letter-spacing: -0.035em;
 }
-.specimen em {
+.window-art small {
+  display: block;
+  font: 500 clamp(9px, 1.1cqw, 13px)/1.25 "IBM Plex Mono", monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.window-art em {
   display: block;
 }
-.specimen[data-style="Minimalist"] {
-  font:
-    400 clamp(22px, 5vw, 70px)/1.2 "DM Sans",
-    sans-serif;
+[data-style="Editorial"] .window-art {
+  padding: 0 53% 0 5%;
 }
-.specimen[data-style="Minimalist"] em {
+[data-style="Editorial"] .window-art::before,
+[data-style="Neo-brutalist"] .window-art::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 52%;
+  background: url("/Images/case-studies/immortal-after-detail.webp") 41% center/cover;
+  z-index: -1;
+}
+[data-style="Editorial"] small {
+  position: absolute;
+  left: 5%;
+  right: 53%;
+  bottom: 8%;
+  color: #82412c;
+}
+[data-style="Editorial"] small:first-child {
+  top: 8%;
+  bottom: auto;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  padding-bottom: 0.65em;
+}
+[data-style="Editorial"] em {
+  color: #904229;
+  padding-left: 0.55em;
+}
+[data-style="Minimalist"] .window-art {
+  background: #f7f8f6;
+  color: #172921;
+  justify-items: center;
+  font: 500 5.6cqw/1.2 "DM Sans", sans-serif;
+  letter-spacing: -0.055em;
+}
+[data-style="Minimalist"] svg {
+  width: max(10cqw, 48px);
+  margin-bottom: 2cqw;
+}
+[data-style="Minimalist"] em {
   display: inline;
   font-style: normal;
 }
-.specimen[data-style="Neo-brutalist"] {
-  background: var(--signal);
-  color: white;
-  font:
-    900 clamp(43px, 9.5vw, 132px)/0.89 Arial,
-    sans-serif;
-  letter-spacing: -0.07em;
+[data-style="Minimalist"] small {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 1.5em;
+}
+[data-style="Minimalist"] small span {
+  border-left: 1px solid #98a49e;
+  padding-left: 1em;
+}
+[data-style="Neo-brutalist"] .window-art {
+  background: #164034;
+  color: #fff9e8;
+  font: 900 10cqw/0.88 Arial, sans-serif;
+  padding-left: 3%;
   text-transform: uppercase;
+  letter-spacing: -0.075em;
+  -webkit-text-stroke: 0.25cqw;
 }
-:root[data-theme="dark"] .specimen[data-style="Neo-brutalist"] {
-  color: var(--paper);
+[data-style="Neo-brutalist"] .window-art::before {
+  inset: 12% 5% 12% 64%;
+  filter: grayscale(1) contrast(1.35);
+  border: 0.5cqw solid #111;
+  box-shadow: 0.8cqw 0.8cqw #111;
+  transform: rotate(5deg);
 }
-.specimen[data-style="Neo-brutalist"] em {
+[data-style="Neo-brutalist"] em {
   font-style: normal;
+  color: #dcff47;
+}
+[data-style="Neo-brutalist"] b {
+  position: absolute;
+  right: 22%;
+  bottom: 11%;
+  padding: 0.65em 0.9em;
+  transform: rotate(-12deg);
+  font-size: 3cqw;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 0;
+  background: #ffaacb;
+  color: #101610;
+  border: max(2px, 0.3cqw) solid;
+  box-shadow: 0.45cqw 0.45cqw;
+  border-radius: 50%;
+}
+[data-style="Glassmorphism"] .window-art {
+  background: #292523 url("/Images/case-studies/immortal-after-hero.webp") center 48%/cover;
+  color: #fff9ee;
+  padding-left: 6%;
+}
+[data-style="Glassmorphism"] .window-copy {
+  width: fit-content;
+  padding: 3cqw 6cqw 3cqw 3.5cqw;
+  border-radius: 2cqw;
+  border: 1px solid #fff9;
+  background: linear-gradient(145deg, #382f2899, #110f0da8);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 #fff4, 0 1cqw 3cqw #0003;
+}
+[data-style="Glassmorphism"] small {
+  margin-bottom: 1.6cqw;
+}
+@container (max-width: 510px) {
+  [data-style="Glassmorphism"] .window-art {
+    font-size: 11.5cqw;
+  }
+  [data-style="Glassmorphism"] .window-copy {
+    padding: 5cqw;
+  }
+  [data-style="Neo-brutalist"] .window-art::before {
+    top: 20%;
+    bottom: 20%;
+  }
+  [data-style="Neo-brutalist"] b {
+    bottom: 17%;
+    font-size: 4cqw;
+  }
 }
 .type-study figcaption {
   max-width: 58ch;
@@ -1227,6 +1343,44 @@
 }
 .voices .essay-link em {
   color: var(--tone);
+}
+.letter .essay-link {
+  position: relative;
+  border: 0;
+}
+.ink-signature {
+  position: absolute;
+  width: 105%;
+  height: 0.68em;
+  top: calc(100% - 0.32em);
+  left: -2%;
+  pointer-events: none;
+}
+.ink-signature path {
+  fill: var(--tone);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.ink-signature path + path {
+  fill: #126f69;
+  transform-origin: right;
+}
+:root[data-theme="dark"] .ink-signature path + path {
+  fill: #ff5998;
+}
+.letter .essay-link:is(:hover, :focus-visible, :active) path {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-signature path {
+    transition: transform 220ms ease-out;
+  }
+  .letter .essay-link:is(:hover, :focus-visible) path {
+    transition-duration: 420ms;
+  }
+  .letter .essay-link:is(:hover, :focus-visible) path + path {
+    transition-delay: 210ms;
+  }
 }
 .letter {
   display: grid;
