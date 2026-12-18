@@ -55,11 +55,11 @@ export const poems: Poem[] = [
   },
   {
     id: "03",
-    title: "Bones and Flowers",
+    title: "MY EMPTY HOUSE",
     slug: "bones-and-flowers",
     year: 2026,
     seoDescription:
-      "Bones and Flowers, a poem by Daramola Femi about love surviving burial, memory held in the body, and tenderness blooming from death and decay.",
+      "MY EMPTY HOUSE, a poem by Daramola Femi. What does death want from an empty house?",
     atmosphere: {
       artwork: "bone-botanical",
       elements: ["botanical", "petals"],
