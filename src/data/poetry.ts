@@ -55,11 +55,11 @@ export const poems: Poem[] = [
   },
   {
     id: "03",
-    title: "MY EMPTY HOUSE",
+    title: "My Empty House",
     slug: "bones-and-flowers",
     year: 2026,
     seoDescription:
-      "MY EMPTY HOUSE, a poem by Daramola Femi. What does death want from an empty house?",
+      "My Empty House, a poem by Daramola Femi. What does death want from an empty house?",
     atmosphere: {
       artwork: "bone-botanical",
       elements: ["botanical", "petals"],
