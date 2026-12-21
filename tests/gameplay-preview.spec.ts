@@ -41,7 +41,7 @@ test("Union preview also stays dormant until its card enters the viewport", asyn
   await page.locator('.folio-index [aria-label="Union Barbershop"]').click();
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
-  await expect(video).toHaveAttribute("src", "/Video/union-feature-loop.mp4");
+  await expect(video).toHaveAttribute("src", "/Video/union-feature-loop.mp4?v=2");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(video).not.toHaveClass(/is-playing/);
 });

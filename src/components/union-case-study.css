@@ -15,9 +15,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1280 / 672;
   object-fit: contain;
-  background: #1d3c30;
+  background: #102d24;
 }
 .union-reel figcaption {
   display: flex;
@@ -78,4 +78,8 @@
     flex-direction: column;
     gap: 6px;
   }
+}
+
+.union-comparison > :last-child img {
+  aspect-ratio: auto;
 }

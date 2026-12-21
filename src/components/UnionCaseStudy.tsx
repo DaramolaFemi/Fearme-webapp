@@ -84,14 +84,14 @@ export default function UnionCaseStudy() {
                 loop
                 playsInline
                 preload="none"
-                poster="/Images/case-studies/union-after-hero.webp"
+                poster="/Images/case-studies/union-responsive.webp"
                 aria-label="Union Barbershop redesign highlights"
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
               >
-                <source src="/Video/union-feature-loop.mp4" type="video/mp4" />
+                <source src="/Video/union-feature-loop.mp4?v=2" type="video/mp4" />
                 Your browser does not support video.{" "}
-                <a href="/Video/union-feature-loop.mp4">
+                <a href="/Video/union-feature-loop.mp4?v=2">
                   Download the redesign preview
                 </a>
                 .
@@ -103,7 +103,7 @@ export default function UnionCaseStudy() {
                     : "Play / redesign highlights"}
                 </span>
                 <span>
-                  Hero, services, review stickers & booking / silent loop
+                  Desktop and mobile / booking thread, barbers, gallery and reviews
                 </span>
               </figcaption>
             </figure>
@@ -157,16 +157,16 @@ export default function UnionCaseStudy() {
                 <ScrollReveal delay={0.1}>
                   <figure>
                     <img
-                      src="/Images/case-studies/union-after-hero.webp"
-                      alt="Union redesign with oversized cream UNION lettering, forest green background, pink booking ticket and barber photographs"
+                      src="/Images/case-studies/union-hero-thread.webp"
+                      alt="A gold thread connects the second shop photograph to the Book Your Chair ticket beneath the Union wordmark."
                       width={1440}
-                      height={900}
+                      height={1398}
                       loading="lazy"
                     />
                     <figcaption>
                       <strong>After</strong>
                       <span>
-                        Redesigned homepage / refreshed December 14, 2026
+                        Redesigned homepage / the booking thread
                       </span>
                     </figcaption>
                   </figure>
@@ -237,11 +237,9 @@ export default function UnionCaseStudy() {
                   Let the details<em>have a little life.</em>
                 </h2>
                 <p>
-                  The review cards fall into place like stickers. Section
-                  reveals, photographic layers, and the booking ticket make
-                  movement part of the visual language. The highlight reel above
-                  preserves those moments rather than flattening them into
-                  screenshots.
+                  As you scroll, a thread draws your eye from the second shop
+                  photograph to the Book Your Chair ticket. Further down, barber
+                  portraits slide into focus and reviews land like stickers.
                 </p>
               </ScrollReveal>
               <ScrollReveal>
