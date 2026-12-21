@@ -11,6 +11,7 @@ import {
   featuredProjects,
   filters,
   additionalProjects,
+  archivedProjects,
   type Project,
 } from "./data/projects";
 import Contact from "./components/Contact";
@@ -442,6 +443,16 @@ export default function App() {
           <ProjectCarousel projects={selection} key={filter}>
             {renderProject}
           </ProjectCarousel>
+          <details className="work-archive">
+            <summary>{translate("Project archive")}</summary>
+            {archivedProjects.map((project) => (
+              <a key={project.id} href={project.href} target="_blank" rel="noopener noreferrer">
+                <strong>{project.name}</strong>
+                <span>{translate(project.type)}</span>
+                <span>{translate("Visit website")}</span>
+              </a>
+            ))}
+          </details>
         </section>
         <DocumentationSection />
         <section id="about" className="about section-pad">

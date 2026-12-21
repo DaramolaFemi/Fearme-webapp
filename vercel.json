@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/work/inx-tattoo-studio", "destination": "/work/inx-tattoo-studio/index.html" },
     { "source": "/reviews", "destination": "/reviews/index.html" },
     { "source": "/philosophy", "destination": "/philosophy/index.html" },
     { "source": "/about", "destination": "/about/index.html" },

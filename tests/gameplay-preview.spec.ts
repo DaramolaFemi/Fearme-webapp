@@ -9,7 +9,7 @@ test("Flux preview autoplays only when its featured card is in view", async ({
   await page.goto("/");
   const visual = page.locator(fluxVisual);
   const video = visual.locator("video");
-  await expect(page.locator(".project-grid video")).toHaveCount(5);
+  await expect(page.locator(".project-grid video")).toHaveCount(6);
   await expect(video).not.toHaveAttribute("src");
   await visual.scrollIntoViewIfNeeded();
   await expect(video).toHaveClass(/is-playing/);
@@ -130,3 +130,18 @@ for (const preference of ["reduced motion", "save data"]) {
     expect(requests).toEqual([]);
   });
 }
+
+test("INX loads only when selected and links to the redesign case study", async ({ page }) => {
+  await page.goto("/#work");
+  const video = page.locator("#project-inx video");
+  await expect(video).not.toHaveAttribute("src");
+  await page.locator('.folio-index [aria-label="INX Tattoo Studio"]').click();
+  await expect(video).toHaveClass(/is-playing/);
+  await expect(video).toHaveCSS("object-fit", "contain");
+  await page.locator("#project-inx .project-visit").click();
+  await expect(page.getByRole("heading", { name: "INX Tattoo Studio" })).toBeVisible();
+  await page.getByText("Back to selected work").click();
+  await expect(page.locator("#project-inx")).toHaveAttribute("data-offset", "0");
+  await page.locator(".work-archive summary").click();
+  await expect(page.locator(".work-archive a")).toHaveAttribute("href", "https://gleets.vercel.app/");
+});

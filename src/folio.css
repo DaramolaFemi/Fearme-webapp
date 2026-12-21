@@ -340,7 +340,7 @@
 .folio .project-visual :is(img, video) {
   pointer-events: none;
 }
-.work .folio .project:is(.flux-form, .snippz) .project-visual :is(img, video) {
+.work .folio .project:is(.flux-form, .snippz, .inx) .project-visual :is(img, video) {
   object-fit: contain;
   object-position: center;
 }
@@ -700,3 +700,34 @@
   #work.section-pad { padding-top: 8px; }
 }
 .header .wordmark .logo path:last-child { transform-box: fill-box; transform-origin: center; }
+
+.work .folio .project.inx .project-visual {
+  background: #171614;
+}
+.work-archive {
+  margin: clamp(30px, 4vw, 60px) auto 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 14px "DM Sans", sans-serif;
+}
+.work-archive summary,
+.work-archive a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  cursor: pointer;
+}
+.work-archive summary::-webkit-details-marker { display: none; }
+.work-archive summary::after {
+  content: "+";
+  font-size: 22px;
+}
+.work-archive[open] summary::after { content: "−"; }
+.work-archive a {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.work-archive strong { font-size: 20px; }
+.work-archive a span:last-child { text-decoration: underline; text-underline-offset: 4px; }

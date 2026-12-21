@@ -53,6 +53,11 @@ const routes = [
       "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking.",
   },
   {
+    path: "/work/inx-tattoo-studio",
+    title: "INX Tattoo Studio Case Study — Daramola Femi",
+    description: "Explore Daramola Femi’s INX Tattoo Studio redesign for Lincoln, with a scroll-driven tattoo machine, artist profiles and a mobile tattoo gallery.",
+  },
+  {
     path: "/work/snippz",
     title: "Snippz Barber & Beauty Case Study — Daramola Femi",
     description:
@@ -271,16 +276,18 @@ for (const page of routes) {
     });
   } else if (
     page.path === "/work/immortal-craft" ||
+    page.path === "/work/inx-tattoo-studio" ||
     page.path === "/work/union-barbershop" ||
     page.path === "/work/snippz"
   ) {
+    const isInx = page.path === "/work/inx-tattoo-studio";
     const isUnion = page.path === "/work/union-barbershop";
     const isSnippz = page.path === "/work/snippz";
     graph["@graph"].push({
       "@type": "Article",
       "@id": `${url}#case-study`,
       url,
-      headline: isUnion
+      headline: isInx ? "INX Tattoo Studio redesign case study" : isUnion
         ? "Union Barbershop redesign case study"
         : isSnippz
           ? "Snippz Barber & Beauty redesign case study"
@@ -289,12 +296,12 @@ for (const page of routes) {
       author,
       about: {
         "@type": "WebSite",
-        name: isUnion
+        name: isInx ? "INX Tattoo Studio" : isUnion
           ? "Union Barbershop"
           : isSnippz
             ? "Snippz Barber & Beauty"
             : "Immortal Craft Barber Lounge",
-        url: isUnion
+        url: isInx ? "https://inx-tattoo-studio.vercel.app/" : isUnion
           ? "https://unionbarbershopstl.com/"
           : isSnippz
             ? "https://snippz.net/"
@@ -323,6 +330,8 @@ for (const page of routes) {
   const stylePrefixes =
     page.path === "/"
       ? ["App-"]
+      : page.path === "/work/inx-tattoo-studio"
+        ? ["immortal-case-study-", "InxCaseStudy-"]
       : page.path === "/work/union-barbershop"
         ? ["immortal-case-study-", "UnionCaseStudy-"]
         : page.path === "/work/snippz"

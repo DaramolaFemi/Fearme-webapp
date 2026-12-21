@@ -1,0 +1,121 @@
+.inx-study {
+  --edge: max(5vw, (100vw - 1480px) / 2);
+  --space: clamp(36px, 5vw, 80px);
+  background: #f4f1e8;
+  color: #141310;
+  font-family: "DM Sans", sans-serif;
+}
+.inx-study :is(header, section, figcaption) {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: var(--space);
+  padding: var(--space) var(--edge);
+}
+.inx-study :is(h1, h2, p, figure) {
+  margin: 0;
+}
+.inx-study :is(h1, h2) {
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+}
+.inx-study h1 {
+  font-size: clamp(38px, 5.6vw, 88px);
+}
+.inx-study h2 {
+  font-size: clamp(28px, 3vw, 50px);
+  text-wrap: balance;
+}
+.inx-study p {
+  max-width: 51ch;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.55;
+}
+.inx-study .inx-label {
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.inx-study :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.inx-opening picture {
+  display: block;
+  margin: 0 var(--edge);
+}
+.inx-study figcaption {
+  align-items: start;
+}
+.inx-study .inx-motion,
+.inx-study .inx-gallery {
+  grid-template-columns: 1fr 1.65fr;
+}
+.inx-study .inx-motion {
+  background: #171614;
+  color: #f4f1e8;
+}
+.inx-motion video {
+  border: 1px solid #46433d;
+}
+.inx-study .inx-gallery {
+  background: #ffd500;
+}
+.inx-study section p {
+  margin: 18px 0;
+}
+.inx-study section a {
+  display: inline-block;
+  font-weight: 600;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.inx-study .inx-motion a {
+  color: #ffd500;
+}
+.inx-artists img {
+  outline: 1px solid #18161233;
+}
+@media (max-width: 800px) {
+  .inx-study :is(header, section, figcaption),
+  .inx-study .inx-motion,
+  .inx-study .inx-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .inx-artists div {
+    grid-row: 1;
+  }
+  .inx-opening picture {
+    max-width: 390px;
+    margin: auto;
+  }
+  .inx-study p {
+    max-width: none;
+  }
+}
+@media (min-width: 661px) and (max-width: 800px) {
+  .inx-opening picture {
+    max-width: none;
+    margin: 0 var(--edge);
+  }
+}
+.inx-study section picture {
+  display: block;
+  min-width: 0;
+}
+@media (max-width: 660px) {
+  .inx-study section picture {
+    width: min(100%, 390px);
+    margin: auto;
+  }
+  .inx-opening picture {
+    width: min(90%, 390px);
+  }
+}

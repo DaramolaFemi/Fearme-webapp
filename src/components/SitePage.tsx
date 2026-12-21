@@ -13,6 +13,7 @@ const PoemPage = lazy(() => import("./PoemPage"));
 const ImmortalCraftCaseStudy = lazy(() => import("./ImmortalCraftCaseStudy"));
 
 const UnionCaseStudy = lazy(() => import("./UnionCaseStudy"));
+const InxCaseStudy = lazy(() => import("./InxCaseStudy"));
 const SnippzCaseStudy = lazy(() => import("./SnippzCaseStudy"));
 
 const SITE_ORIGIN = "https://fearme.xyz";
@@ -32,6 +33,7 @@ export default function SitePage() {
   const isPoetry = pathname === "/poetry" || pathname.startsWith("/poetry/");
   const isImmortalCaseStudy = pathname === "/work/immortal-craft";
   const isUnionCaseStudy = pathname === "/work/union-barbershop";
+  const isInx = pathname === "/work/inx-tattoo-studio";
   const isSnippzCaseStudy = pathname === "/work/snippz";
   const poem = poems.find((entry) => pathname === `/poetry/${entry.slug}`);
 
@@ -45,6 +47,7 @@ export default function SitePage() {
       isAbout ||
       isPublications ||
       isImmortalCaseStudy ||
+      isInx ||
       isUnionCaseStudy ||
       isSnippzCaseStudy ||
       Boolean(poem);
@@ -74,6 +77,7 @@ export default function SitePage() {
             ? "Publications | Daramola Femi"
             : poem
               ? `${poem.title} — Daramola Femi`
+              : isInx ? "INX Tattoo Studio Case Study — Daramola Femi"
               : isUnionCaseStudy
                 ? "Union Barbershop Case Study — Daramola Femi"
                 : isSnippzCaseStudy
@@ -91,6 +95,7 @@ export default function SitePage() {
             ? "Poetry publication credits for Daramola Femi, also published as Femi Daramola and Daramola O. Femi, in The Dark Sire, Writers Space Africa, and Delicacies."
             : poem
               ? poem.seoDescription
+              : isInx ? "Explore Daramola Femi’s INX Tattoo Studio redesign for Lincoln, with a scroll-driven tattoo machine, artist profiles and a mobile tattoo gallery."
               : isUnionCaseStudy
                 ? "Union Barbershop: an editorial Next.js redesign by Daramola Femi, with expressive typography, photographic layouts, scroll animation, review stickers, and SQUIRE booking."
                 : isSnippzCaseStudy
@@ -103,6 +108,7 @@ export default function SitePage() {
       isReviews ||
       isPhilosophy ||
       isAbout ||
+      isInx ||
       isUnionCaseStudy ||
       isSnippzCaseStudy
     ) {
@@ -121,6 +127,7 @@ export default function SitePage() {
     isPhilosophy,
     isAbout,
     isPublications,
+    isInx,
     isUnionCaseStudy,
     isSnippzCaseStudy,
   ]);
@@ -143,6 +150,8 @@ export default function SitePage() {
           <AboutPage />
         ) : isPublications ? (
           <PublicationsPage />
+        ) : isInx ? (
+          <InxCaseStudy />
         ) : isSnippzCaseStudy ? (
           <SnippzCaseStudy />
         ) : isUnionCaseStudy ? (

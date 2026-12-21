@@ -63,7 +63,7 @@ test("project filters and mobile keyboard menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Websites" }).click();
-  await expect(page.locator(".project-grid > article")).toHaveCount(5);
+  await expect(page.locator(".project-grid > article")).toHaveCount(6);
   await expect(
     page.getByRole("heading", { name: /Flux & Form/ }),
   ).toBeVisible();
@@ -525,11 +525,12 @@ test("selected work keeps the featured order and appends the remaining work", as
   await expect(featured).toHaveCount(10);
   await expect(featured.locator(".project-name-desktop")).toHaveText([
     "Flux & Form",
-    "Union Barbershop",
+    "INX Tattoo Studio",
+    "Immortal Craft",
     "Tentio",
     "Snippz",
-    "Immortal Craft",
-    "Gleez", "Bouldwood", "Cedius", "Zer0 Lane", "Harmattan 9ja Skies",
+    "Union Barbershop",
+    "Bouldwood", "Cedius", "Zer0 Lane", "Harmattan 9ja Skies",
   ]);
   const plates = await featured.locator(".project-visual").evaluateAll(
     (cards) =>
@@ -538,21 +539,21 @@ test("selected work keeps the featured order and appends the remaining work", as
         return { x: rect.x, y: rect.y, width: rect.width };
       }),
   );
-  const [lead, union] = plates;
+  const [lead, inx] = plates;
   const last = plates[plates.length - 1];
   for (const card of plates.slice(1)) {
     expect(card.width).toBeLessThan(lead.width);
   }
   expect(last.x).toBeLessThan(lead.x);
-  expect(union.x).toBeGreaterThan(lead.x);
+  expect(inx.x).toBeGreaterThan(lead.x);
   expect(last.x + last.width).toBeLessThan(lead.x);
-  expect(lead.x + lead.width).toBeLessThan(union.x);
+  expect(lead.x + lead.width).toBeLessThan(inx.x);
   await expect(featured.locator(".project-visual:visible")).toHaveCount(3);
   const index = page.locator(".folio-index button[aria-current]").first();
   await page.locator(".folio-controls").getByRole("button", {name:"Next", exact:true}).click();
-  await expect(index).toHaveAttribute("aria-label", "Union Barbershop");
+  await expect(index).toHaveAttribute("aria-label", "INX Tattoo Studio");
   await page.locator(".project-grid").press("ArrowRight");
-  await expect(index).toHaveAttribute("aria-label", "Tentio");
+  await expect(index).toHaveAttribute("aria-label", "Immortal Craft");
   await expect(page.locator(".project-lab, .hero-rule")).toHaveCount(0);
   await expect(page.locator("#project-weather")).toContainText(
     "Harmattan 9ja Skies",
@@ -1037,7 +1038,7 @@ test("horizontal trackpad swipes turn one card per gesture and preserve vertical
  const wheel=(x:number,y:number)=>track.evaluate((el,[deltaX,deltaY])=>el.dispatchEvent(new WheelEvent("wheel",{deltaX,deltaY,bubbles:true,cancelable:true})),[x,y]);
  expect(await wheel(4,80)).toBe(true);
  await track.evaluate(el=>[58,64,35,17,4].forEach(deltaX=>el.dispatchEvent(new WheelEvent("wheel",{deltaX,cancelable:true}))));
- await expect(selected).toHaveAttribute("aria-label","Union Barbershop");
+ await expect(selected).toHaveAttribute("aria-label","INX Tattoo Studio");
  await page.waitForTimeout(220);
  expect(await wheel(-68,3)).toBe(false);
  await expect(selected).toHaveAttribute("aria-label","Flux & Form");
