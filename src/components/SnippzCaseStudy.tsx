@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ScrollReveal, { ReadingProgress } from "./ScrollReveal";
 import PortfolioHeader from "./PortfolioHeader";
 import PortfolioFooter from "./PortfolioFooter";
@@ -6,7 +7,26 @@ import "./snippz-case-study.css";
 
 const previewUrl = "https://snippz-barbershop.vercel.app/";
 
+const screens = [
+  {
+    label: "Home",
+    image: "top",
+    alt: "Snippz homepage with both shops, cuts and colour work",
+  },
+  {
+    label: "Shops",
+    image: "locations",
+    alt: "Location selector for Chino and Jurupa Valley",
+  },
+  { label: "Prices", image: "services", alt: "Chino service menu with prices" },
+  {
+    label: "Work",
+    image: "work",
+    alt: "The Cut, The Craft, The Culture photo archive",
+  },
+];
 export default function SnippzCaseStudy() {
+  const [screen, setScreen] = useState(screens[0]);
   return (
     <>
       <ReadingProgress />
@@ -121,7 +141,7 @@ export default function SnippzCaseStudy() {
                 The original Squarespace site carried real history, useful
                 booking links and strong shop photography. But its inherited
                 structure treated those pieces as separate blocks instead of one
-                experience across three locations.
+                experience across both shops.
               </p>
             </ScrollReveal>
           </div>
@@ -220,25 +240,25 @@ export default function SnippzCaseStudy() {
             <ScrollReveal>
               <figure className="snippz-screen snippz-screen-dark">
                 <img
-                  src="/Images/case-studies/snippz/services.webp"
-                  alt="Snippz locations and service pricing sections"
-                  width={1024}
-                  height={2100}
+                  src="/Images/case-studies/snippz/current-locations.webp"
+                  alt="Choose your place with Chino and Jurupa Valley tabs"
+                  width={1680}
+                  height={980}
                   loading="lazy"
                 />
-                <figcaption>Clear routes / prices by location</figcaption>
+                <figcaption>Choose a shop / Chino or Jurupa Valley</figcaption>
               </figure>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <figure className="snippz-screen snippz-screen-paper">
                 <img
-                  src="/Images/case-studies/snippz/archive.webp"
-                  alt="Snippz photographic archive with The Cut, The Craft and The Culture"
-                  width={1024}
-                  height={2400}
+                  src="/Images/case-studies/snippz/current-services.webp"
+                  alt="Chino haircut menu and prices with a switch to Jurupa Valley"
+                  width={1680}
+                  height={980}
                   loading="lazy"
                 />
-                <figcaption>Real work / arranged like an archive</figcaption>
+                <figcaption>Compare services / prices by shop</figcaption>
               </figure>
             </ScrollReveal>
           </div>
@@ -299,8 +319,8 @@ export default function SnippzCaseStudy() {
                   aria-hidden="true"
                 >
                   <div className="snippz-route-locations">
-                    <span>CHI</span>
-                    <span>JRV</span>
+                    <span>Chino</span>
+                    <span>Jurupa Valley</span>
                   </div>
                   <div className="snippz-route-line">
                     <i />
@@ -358,45 +378,43 @@ export default function SnippzCaseStudy() {
           aria-labelledby="snippz-full-title"
         >
           <ScrollReveal className="snippz-full-copy">
-            <span>04 / The full page</span>
-            <h2 id="snippz-full-title">
-              The complete homepage, not a flattened hero.
-            </h2>
+            <span>04 / The homepage</span>
+            <h2 id="snippz-full-title">Two shops. One front door.</h2>
             <p>
-              Captured from the finished responsive build on December 3, 2026.
+              Chino and Jurupa Valley share a homepage. Each has its own team,
+              prices and booking link.
             </p>
             <div className="snippz-full-notes">
               <p>
-                The opening frames the original three-location build with one
-                clear identity, while keeping the real people, chairs and
-                interiors intact.
-              </p>
-              <p>
-                From there, each location moves directly into its services,
-                photography and booking route without losing the brand voice.
+                I put the cuts beside the interiors so visitors can see the work
+                and recognise the room they’ll walk into.
               </p>
             </div>
           </ScrollReveal>
           <ScrollReveal className="snippz-full-browser">
-            <div className="snippz-browser-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span>snippz / homepage</span>
+            <div
+              className="snippz-browser-bar"
+              role="group"
+              aria-label="Explore the Snippz homepage"
+            >
+              {screens.map((item) => (
+                <button
+                  type="button"
+                  key={item.image}
+                  aria-pressed={item === screen}
+                  onClick={() => setScreen(item)}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
-            <picture>
-              <source
-                media="(min-width: 761px)"
-                srcSet="/Images/case-studies/snippz/hero.webp"
-              />
-              <img
-                src="/Images/case-studies/snippz/home-full.webp"
-                alt="Snippz Barber and Beauty desktop homepage showing the complete hero, customers, chairs and shop interiors"
-                width={1904}
-                height={988}
-                loading="lazy"
-              />
-            </picture>
+            <img
+              src={`/Images/case-studies/snippz/current-${screen.image}.webp`}
+              alt={screen.alt}
+              width={1680}
+              height={980}
+              loading="lazy"
+            />
           </ScrollReveal>
         </section>
 

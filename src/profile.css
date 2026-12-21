@@ -831,7 +831,9 @@
   --edge: var(--night-cyan);
 }
 .site-footer-shell .footer-curve {
-  height: clamp(48px, 6vw, 86px);
+  height: clamp(30px, 4vw, 56px);
+  margin-top: calc(-1 * clamp(30px, 4vw, 56px));
+  z-index: 1;
   background: transparent;
   color: var(--edge);
 }

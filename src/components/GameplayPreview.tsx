@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import "./gameplay-preview.css";
 
 type Connection = EventTarget & { saveData?: boolean };
 

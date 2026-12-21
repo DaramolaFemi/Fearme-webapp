@@ -90,9 +90,9 @@ export default function InxCaseStudy() {
           <picture>
             <source
               media="(max-width: 660px)"
-              srcSet="/Images/inx/artist-phone.webp"
+              srcSet="/Images/inx/artist-review.webp"
               width="585"
-              height="1266"
+              height="1310"
             />
             <img
               loading="lazy"

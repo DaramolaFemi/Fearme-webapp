@@ -625,50 +625,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ink-rise {
-    --drift: clamp(24px, 4vw, 58px);
-    --tilt: -1.6deg;
-    transform-origin: left bottom;
-  }
-  .ink-detail {
-    --drift: 16px;
-    --tilt: 0deg;
-    --start-size: 0.955;
-  }
-  @keyframes ink-settle {
-    from {
-      opacity: 0.28;
-      translate: 0 var(--drift);
-      rotate: var(--tilt);
-      scale: var(--start-size, 1);
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-      rotate: 0deg;
-      scale: 1;
-    }
-  }
-  @supports (animation-timeline: view()) {
-    :is(.ink-rise, .ink-detail) {
-      animation: ink-settle auto cubic-bezier(.2,.58,.3,1) both;
-      animation-timeline: view(block);
-      animation-range: cover 0% cover 27%;
-    }
-    .ink-detail { animation-range-end: cover 34%; }
-  }
-  @supports not (animation-timeline: view()) {
-    :is(.ink-rise, .ink-detail) {
-      transition: translate .85s ease-out, rotate .85s ease-out, opacity .8s ease-out;
-    }
-    .ink-waiting {
-      translate: 0 var(--drift);
-      rotate: var(--tilt);
-      opacity: .28;
-    }
-  }
-}
 
 @media (max-width: 600px) {
   .folio-index button {

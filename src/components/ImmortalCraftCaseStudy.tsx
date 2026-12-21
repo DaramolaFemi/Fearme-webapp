@@ -1,3 +1,4 @@
+import GameplayPreview from "./GameplayPreview";
 import { useEffect, useRef, type ReactNode } from "react";
 import {
   motion,
@@ -302,19 +303,21 @@ export default function ImmortalCraftCaseStudy() {
               <Reveal className="case-live-proof">
                 <div className="case-live-proof-grid">
                   <figure className="case-site-phone">
-                    <div className="case-site-phone-top" aria-hidden="true">
-                      <span />
+                    <div className="craft-display">
+                      <div className="craft-island" aria-hidden="true" />
+                      <img
+                        src="/Images/case-studies/craft-screen.webp"
+                        alt="Immortal Craft on mobile, from the lounge homepage to E.J.’s barber profile and back"
+                        width={585}
+                        height={1266}
+                        loading="lazy"
+                      />
+                      <GameplayPreview
+                        src="/Video/craft-phone.mp4"
+                        poster="/Images/case-studies/craft-screen.webp"
+                        autoplayInView
+                      />
                     </div>
-                    <img
-                      src="/Images/case-studies/immortal-redesign-mobile.webp"
-                      alt="The finished Immortal Craft homepage on mobile"
-                      width={430}
-                      height={932}
-                      loading="lazy"
-                    />
-                    <figcaption>
-                      Mobile opening / same voice, tighter frame
-                    </figcaption>
                   </figure>
                   <div className="case-live-proof-panels">
                     <figure className="case-site-frame">

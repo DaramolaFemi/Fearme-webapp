@@ -502,45 +502,26 @@
   border: 1px solid #2c2224;
   box-shadow: 0 30px 70px rgba(40, 0, 8, 0.28);
 }
-.snippz-full-browser::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 140px;
-  background: linear-gradient(to bottom, transparent, rgba(17, 17, 19, 0.72));
-  pointer-events: none;
-}
 .snippz-browser-bar {
   display: flex;
-  gap: 7px;
-  align-items: center;
-  height: 36px;
-  padding: 0 12px;
   background: #161517;
-  color: #aaa;
 }
-.snippz-browser-bar i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c92f46;
+.snippz-browser-bar button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 3px;
+  font: 500 0.72rem "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  color: #eeeae1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
-.snippz-browser-bar i:nth-child(2) {
+.snippz-browser-bar button[aria-pressed="true"] {
+  color: #161517;
   background: #d4a85e;
 }
-.snippz-browser-bar i:nth-child(3) {
-  background: #eeeae1;
-}
-.snippz-browser-bar span {
-  margin-left: auto;
-  font:
-    500 0.58rem/1 "IBM Plex Mono",
-    monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.snippz-browser-bar button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 .snippz-full-browser img {
   display: block;
   width: 100%;
@@ -659,9 +640,7 @@
     max-height: none;
     overflow: visible;
   }
-  .snippz-full-browser::after {
-    display: none;
-  }
+
   .snippz-full-browser picture,
   .snippz-full-browser img {
     display: block;
@@ -798,3 +777,12 @@
     transform: none;
   }
 }
+
+.snippz-before-details img,
+.snippz-screen img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.snippz-before-details > div, .snippz-screen-pair > div { min-width: 0; }

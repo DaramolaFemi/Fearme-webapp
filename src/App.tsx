@@ -5,6 +5,7 @@ import ScrollReveal, { ReadingProgress } from "./components/ScrollReveal";
 import { useFrontCover } from "./hooks/useFrontCover";
 import { useDesktopMotion } from "./hooks/useDesktopMotion";
 import GameplayPreview from "./components/GameplayPreview";
+import "./components/gameplay-preview.css";
 import Logo from "./components/Logo";
 import PortfolioFooter from "./components/PortfolioFooter";
 import {
