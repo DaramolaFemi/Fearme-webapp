@@ -36,9 +36,12 @@ export function useFrontCover() {
         new Promise((resolve) => setTimeout(resolve, 900)),
       ]);
       if (disposed) return;
+      cover.dataset.complete = "true";
       cover.style.setProperty("--loaded", "1");
       await Promise.allSettled(
-        cover.getAnimations({ subtree: true }).map((a) => a.finished),
+        cover.getAnimations({ subtree: true })
+          .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+          .map((a) => a.finished),
       );
       if (!disposed)
         frame = requestAnimationFrame(() => delete root.dataset.cover);

@@ -154,25 +154,41 @@
     color: var(--accent);
     font-style: normal;
   }
+  .cover-pulse {
+    display: block;
+    width: 100%;
+    margin: 10px auto 12px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.9;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .cover-track {
+    opacity: 0.19;
+  }
+  .cover-progress {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: calc(100 - 100 * var(--loaded, 0.02));
+    transition: stroke-dashoffset 640ms linear;
+  }
+  .front-cover[data-complete] .cover-progress {
+    transition-duration: 180ms;
+  }
+  .cover-beat {
+    stroke-width: 3;
+    stroke-dasharray: 8 110;
+    animation: cover-heartbeat 1.35s linear infinite;
+  }
+  @keyframes cover-heartbeat {
+    from { stroke-dashoffset: 8; }
+    to { stroke-dashoffset: -110; }
+  }
   .front-cover span {
     display: block;
-    position: relative;
-    margin-top: 22px;
-    padding-top: 16px;
-    background: linear-gradient(var(--line), var(--line)) top / 100% 2px no-repeat;
     font: 11px "IBM Plex Mono", monospace;
     text-transform: uppercase;
     letter-spacing: 0.17em;
-  }
-  .front-cover span::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--accent);
-    transform-origin: left;
-    transform: scaleX(var(--loaded, 0.05));
-    transition: transform 180ms ease-out;
   }
   @view-transition {
     navigation: auto;
