@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  main:has(.turning-sheet) {
+    overflow-x: clip;
+  }
+  main .turning-sheet {
+    position: relative;
+    z-index: 2;
+    transform-origin: center top;
+    transform: var(--sheet-pose);
+    box-shadow: 0 -12px 38px rgb(0 0 0 / var(--sheet-depth));
+  }
+  main :is(#work, #poetry, .off-duty, .case-section, .letter, .philosophy > section).turning-sheet {
+    background-color: var(--paper);
+  }
+}
