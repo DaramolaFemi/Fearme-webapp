@@ -17,11 +17,18 @@ export default function SectionMotion() {
     const nodes = document.querySelectorAll<HTMLElement>(
       "main > section:not(:first-child, .case-hero, .snippz-case-hero, .bio-lead), .case-section, .voices .letter, .publications-list > article",
     );
+    const hero = document.querySelector<HTMLElement>("#top.hero");
+    const visibility = new IntersectionObserver(([entry]) => {
+      hero?.classList.toggle("hero-offscreen", !entry.isIntersecting);
+    }, { rootMargin: "120px 0px" });
+    if (hero) visibility.observe(hero);
+
     const nearby = new Set<HTMLElement>();
     const lifts = new Set<Animation>();
     let frame = 0;
 
     function reset(node: HTMLElement) {
+      if (!node.classList.contains("turning-sheet")) return;
       node.classList.remove("turning-sheet");
       node.style.removeProperty("--sheet-pose");
       node.style.removeProperty("--sheet-depth");
@@ -97,13 +104,15 @@ export default function SectionMotion() {
         if (node.id === "poetry") sheets.observe(node);
         else if (node.id !== "work" && node.getBoundingClientRect().top >= innerHeight) quiet.observe(node);
       });
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule);
+      if (hero) window.addEventListener("scroll", schedule, { passive: true });
+      if (hero) window.addEventListener("resize", schedule);
     }
     start();
     reduced.addEventListener("change", start);
     return () => {
       stop();
+      visibility.disconnect();
+      hero?.classList.remove("hero-offscreen");
       reduced.removeEventListener("change", start);
     };
   }, []);

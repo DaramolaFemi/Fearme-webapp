@@ -9,9 +9,9 @@ export function useFrontCover() {
     let disposed = false;
     let frame = requestAnimationFrame(async () => {
       const images = Array.from(
-        document.querySelectorAll<HTMLImageElement>("#root img"),
+        document.querySelectorAll<HTMLImageElement>('#top img, #work .project[data-offset="0"] .project-visual img'),
       );
-      // Initiate lazy posters before decoding, even below the fold.
+      // Only the opening artwork and selected project block the cover.
       for (const image of images) image.loading = "eager";
 
       // Flush layout so FontFaceSet includes the newly mounted homepage.

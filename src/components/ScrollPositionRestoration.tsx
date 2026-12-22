@@ -14,7 +14,7 @@ export default function ScrollPositionRestoration() {
     let cancelled = false;
     let restoring = shouldRestore;
     let restoreFrame = 0;
-    let saveFrame = 0;
+    let saveTimer = 0;
     const previousScrollRestoration = history.scrollRestoration;
     const restoreDeadline = performance.now() + 5000;
 
@@ -46,7 +46,7 @@ export default function ScrollPositionRestoration() {
       window.scrollTo({
         top: targetY,
         left: 0,
-        behavior: "auto",
+        behavior: "instant",
       });
 
       if (Math.abs(window.scrollY - savedY) <= 2 || maxY >= savedY) {
@@ -72,22 +72,23 @@ export default function ScrollPositionRestoration() {
       finishRestore();
     };
 
-    const queueSave = () => {
-      if (restoring || saveFrame) return;
-
-      saveFrame = window.requestAnimationFrame(() => {
-        saveFrame = 0;
-        writeSavedScrollPosition();
-      });
-    };
-
+    // Keep synchronous sessionStorage writes out of animation frames.
     const saveImmediately = () => {
-      writeSavedScrollPosition();
+      window.clearTimeout(saveTimer);
+      if (!restoring) writeSavedScrollPosition();
+    };
+    const queueSave = () => {
+      if (restoring) return;
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(saveImmediately, 180);
+    };
+    const saveWhenHidden = () => {
+      if (document.hidden) saveImmediately();
     };
 
     window.addEventListener("scroll", queueSave, { passive: true });
     window.addEventListener("pagehide", saveImmediately);
-    window.addEventListener("beforeunload", saveImmediately);
+    document.addEventListener("visibilitychange", saveWhenHidden);
     window.addEventListener("wheel", interruptRestore, { passive: true });
     window.addEventListener("touchstart", interruptRestore, { passive: true });
     window.addEventListener("pointerdown", interruptRestore, { passive: true });
@@ -106,11 +107,11 @@ export default function ScrollPositionRestoration() {
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(restoreFrame);
-      window.cancelAnimationFrame(saveFrame);
+      window.clearTimeout(saveTimer);
       restoreNativeBehavior();
       window.removeEventListener("scroll", queueSave);
       window.removeEventListener("pagehide", saveImmediately);
-      window.removeEventListener("beforeunload", saveImmediately);
+      document.removeEventListener("visibilitychange", saveWhenHidden);
       window.removeEventListener("wheel", interruptRestore);
       window.removeEventListener("touchstart", interruptRestore);
       window.removeEventListener("pointerdown", interruptRestore);

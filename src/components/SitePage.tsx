@@ -1,5 +1,5 @@
 import SectionMotion from "./SectionMotion";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, useEffect } from "react";
 import PageBoundary from "./PageBoundary";
 import ScrollPositionRestoration from "./ScrollPositionRestoration";
 import { poems } from "../data/poetry";
@@ -135,13 +135,8 @@ export default function SitePage() {
   return (
     <PageBoundary>
       <ScrollPositionRestoration />
-      <Suspense
-        fallback={
-          <main className="poem-page" role="status">
-            Loading…
-          </main>
-        }
-      >
+      {/* Keep the prerendered page in place until the lazy route can commit. */}
+      <>
         {isReviews ? (
           <ReviewsPage />
         ) : isPhilosophy ? (
@@ -164,7 +159,7 @@ export default function SitePage() {
           <App />
         )}
         <SectionMotion />
-      </Suspense>
+      </>
     </PageBoundary>
   );
 }

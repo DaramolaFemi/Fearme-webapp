@@ -144,9 +144,10 @@ export default function App() {
     // does not snap to the top or to the start of the hashed section.
     if (!preserveReloadPosition) {
       landOnSection();
+      const initialY = window.scrollY;
       // Font metrics can change section positions after the first render.
       void document.fonts.ready.then(() => {
-        if (!cancelled) landOnSection();
+        if (!cancelled && window.scrollY === initialY) landOnSection();
       });
     }
 

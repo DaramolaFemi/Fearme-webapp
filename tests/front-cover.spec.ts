@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const [width, resource] of [
-  [390, "**/zer0-lane-feature-poster.webp"],
+  [390, "**/flux-form-feature-poster.webp"],
   [1440, "**/*.woff2"],
 ] as const) {
   test(`cover waits for slow homepage assets at ${width}px`, async ({
@@ -31,7 +31,7 @@ for (const [width, resource] of [
       await page.evaluate(
         () =>
           document.fonts.status === "loaded" &&
-          Array.from(document.images).every(
+          Array.from(document.querySelectorAll<HTMLImageElement>('#top img, #work .project[data-offset="0"] .project-visual img')).every(
             (i) => i.complete && i.naturalWidth > 0,
           ),
       ),
@@ -42,7 +42,7 @@ for (const [width, resource] of [
 }
 
 test("a failed poster does not block entry", async ({ page }) => {
-  await page.route("**/zer0-lane-feature-poster.webp", (route) =>
+  await page.route("**/flux-form-feature-poster.webp", (route) =>
     route.abort(),
   );
   await page.goto("/", { waitUntil: "domcontentloaded" });

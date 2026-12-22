@@ -7,7 +7,23 @@
     z-index: 2;
     transform-origin: center top;
     transform: var(--sheet-pose);
-    box-shadow: 0 -12px 38px rgb(0 0 0 / var(--sheet-depth));
+    will-change: transform;
     background-color: var(--paper);
   }
+}
+
+/* Fade a fixed shadow instead of repainting the blur on every scroll step. */
+#poetry.turning-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  box-shadow: 0 -12px 38px 6px black;
+  opacity: var(--sheet-depth);
+  pointer-events: none;
+}
+.hero.hero-offscreen *,
+.hero.hero-offscreen *::before,
+.hero.hero-offscreen *::after {
+  animation-play-state: paused !important;
 }

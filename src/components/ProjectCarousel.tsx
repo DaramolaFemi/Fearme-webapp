@@ -182,6 +182,8 @@ export default function ProjectCarousel({ projects, children }: Props) {
                     <img
                       alt=""
                       draggable={false}
+                      loading="lazy"
+                      decoding="async"
                       srcSet={project.imageSrcSet}
                       sizes="76px"
                       src={project.image}
