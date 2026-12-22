@@ -1220,31 +1220,45 @@
   );
 }
 [data-style="Glassmorphism"] .window-art {
-  background: #292523 url("/Images/case-studies/immortal-after-hero.webp")
-    center 60% / cover;
-  color: #fff9ee;
-  align-content: end;
-  justify-items: center;
-  padding-bottom: 1.4cqw;
+  place-items: center;
+  color: #fffdf5;
+  background:
+    radial-gradient(ellipse at 80% 80%, #3a9398, transparent 55%),
+    radial-gradient(ellipse at 16% 5%, #225860, transparent 60%),
+    #061721;
+}
+[data-style="Glassmorphism"] .window-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 55%;
+  top: -55%;
+  height: 210%;
+  width: 26%;
+  transform: rotate(21deg);
+  background:
+    linear-gradient(90deg, #001024cf, #091c3620 13%, #ffffff70 23%, #fff1 35%, transparent 52%, #04142c99 90%, #cffbff88 98%, #0006),
+    repeating-linear-gradient(150deg, #ae143c 0 6cqw, #ffefd9 6cqw 10cqw, #08778a 10cqw 16cqw, #ffefd9 16cqw 20cqw);
+  border-inline: 1px solid #e0fffcaa;
+  box-shadow: -3cqw 0 5cqw #00161f88, 1cqw 0 2cqw #031b2d55;
 }
 [data-style="Glassmorphism"] .window-copy {
-  display: flex;
-  align-items: center;
-  gap: 0.22em;
-  padding: 0.24em 0.7em 0.3em;
-  border-radius: 2em;
-  border: 1px solid #fff9;
-  background: linear-gradient(155deg, #493f3699, #171414bd);
-  backdrop-filter: blur(9px);
-  box-shadow:
-    inset 0 1px 1px #fff5,
-    0 0.5cqw 2cqw #0004;
-  font-size: 4.2cqw;
+  position: relative;
+  width: 56%;
+  margin-right: 13%;
+  padding: 3.2cqw 4.5cqw 3.8cqw;
+  border-radius: 2.8cqw;
+  border: 1px solid #ffffff73;
+  background: linear-gradient(130deg, #ffffff29, #0016254d 65%, #ffffff14);
+  -webkit-backdrop-filter: blur(1.4cqw) saturate(135%);
+  backdrop-filter: blur(1.4cqw) saturate(135%);
+  box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 1px #fff3, 0 2cqw 4cqw #00152355;
+  font-size: 9cqw;
+  line-height: .92;
 }
 [data-style="Glassmorphism"] small {
-  margin-right: 1.4cqw;
-  padding-right: 1.6cqw;
-  border-right: 1px solid #fffa;
+  margin-bottom: 2cqw;
+  letter-spacing: .18em;
 }
 @container (max-width: 600px) {
   [data-style="Neo-brutalist"] .window-art > small span {
@@ -1257,11 +1271,18 @@
   [data-style="Neo-brutalist"] .window-art {
     transform: rotate(-4deg) scale(1.03);
   }
-  [data-style="Glassmorphism"] .window-art {
-    padding-bottom: 3cqw;
-  }
   [data-style="Glassmorphism"] .window-copy {
-    font-size: 6.5cqw;
+    width: 70%;
+    margin-right: 6%;
+    padding: 5cqw 6cqw;
+    font-size: 12cqw;
+    border-radius: 4cqw;
+  }
+  [data-style="Glassmorphism"] small {
+    margin-bottom: 3cqw;
+  }
+  [data-style="Glassmorphism"] .window-art::before {
+    width: 34%;
   }
 }
 .type-study figcaption {

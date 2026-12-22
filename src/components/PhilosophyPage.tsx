@@ -18,7 +18,7 @@ const treatments = [
   },
   {
     name: "Glassmorphism",
-    note: "I’d set the invitation low, like lettering on a glass door. The floor softens behind the type, but you can see all the way down the aisle to the last chair.",
+    note: "I let the barber pole run behind the glass. The stripes soften under the lettering and come back into focus at the edge.",
   },
 ];
 
