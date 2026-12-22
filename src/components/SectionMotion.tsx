@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import "./section-motion.css";
 
-const panels = "#work, #poetry, .inx-motion, .inx-gallery, .snippz-case-statement, .snippz-case-decisions, .off-duty, .philosophy section:nth-of-type(2), .case-section:nth-of-type(2), .letter:nth-of-type(2)";
 
 // Use layout coordinates so a panel's rotation never changes its own progress.
 function layoutTop(node: HTMLElement) {
@@ -95,8 +94,8 @@ export default function SectionMotion() {
       stop();
       if (reduced.matches) return;
       nodes.forEach(node => {
-        if (node.matches(panels)) sheets.observe(node);
-        else if (node.getBoundingClientRect().top >= innerHeight) quiet.observe(node);
+        if (node.id === "poetry") sheets.observe(node);
+        else if (node.id !== "work" && node.getBoundingClientRect().top >= innerHeight) quiet.observe(node);
       });
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
