@@ -192,8 +192,9 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
               >
                 {isMoonlit ? (
                   <>
-                    <span className="poem-title-line">The Boy</span>{" "}
-                    <span className="poem-title-line">Who Writes</span>
+                    <span className="poem-title-line">A Boy With</span>{" "}
+                    <span className="poem-title-line">A Thousand</span>{" "}
+                    <span className="poem-title-line">Smiles</span>
                   </>
                 ) : isGraveyard ? (
                   <>

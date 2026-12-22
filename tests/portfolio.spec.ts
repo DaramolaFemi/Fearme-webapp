@@ -621,20 +621,18 @@ for (const width of [320, 390, 1440]) {
     await page.goto("/poetry/the-boy-who-writes");
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "The Boy Who Writes",
+      "A Boy With A Thousand Smiles",
     );
-    await expect(page).toHaveTitle("The Boy Who Writes — Daramola Femi");
+    await expect(page).toHaveTitle("A Boy With A Thousand Smiles — Daramola Femi");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      "The Boy Who Writes, a poem by Daramola Femi about a young writer caught between poetry, code, survival, memory, and the life he might have lived.",
+      "A Boy With A Thousand Smiles, a poem by Daramola Femi about a missing boy and the smiles people remember.",
     );
     await expect(page.locator("main")).toContainText(
-      "I buried a boy beneath my keyboard",
+      "Even those who never met him.",
     );
     await expect(page.locator("main")).toContainText("Daramola Femi, 2026");
-    await expect(
-      page.getByRole("link", { name: "First published on GitHub, 2026." }),
-    ).toHaveAttribute("href", "https://github.com/DaramolaFemi/Poetry");
+    await expect(page.locator(".poem-body p")).toHaveCount(5);
     await expect(
       page.getByRole("link", { name: "Back to selected poetry" }),
     ).toHaveAttribute("href", "/#poetry");
@@ -642,7 +640,7 @@ for (const width of [320, 390, 1440]) {
       0,
     );
     expect(await page.locator(".poem-body p").first().textContent()).toBe(
-      "I buried a boy beneath my keyboard,\nbut every night he returns smelling of moonlight.",
+      "He wore his smiles like a coat\nEven when it was hot.\nHe had one for his mom,\nAnother for the mirror when it asked.",
     );
     const poemBodySize = await page
       .locator(".poem-body")
@@ -821,7 +819,7 @@ test("eight published poems link to reading pages", async ({ page }) => {
   await expect(page.locator("#poetry svg.direction-arrow")).toHaveCount(0);
   await expect(page.locator("#poetry .poetry-row")).toHaveCount(8);
   await expect(page.locator("#poetry h3")).toHaveText([
-    "The Boy Who Writes",
+    "A Boy With A Thousand Smiles",
     "Love Letters to Grief",
     "Bones and Flowers",
     "Dreams",

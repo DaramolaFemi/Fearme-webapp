@@ -66,10 +66,10 @@ const routes = [
   ...[
     {
       slug: "the-boy-who-writes",
-      title: "The Boy Who Writes",
+      title: "A Boy With A Thousand Smiles",
       year: 2026,
       description:
-        "The Boy Who Writes, a poem by Daramola Femi about a young writer caught between poetry, code, survival, memory, and the life he might have lived.",
+        "A Boy With A Thousand Smiles, a poem by Daramola Femi about a missing boy and the smiles people remember.",
     },
     {
       slug: "love-letters-to-grief",

@@ -32,15 +32,11 @@ export type Poem = {
 export const poems: Poem[] = [
   {
     id: "01",
-    title: "The Boy Who Writes",
+    title: "A Boy With A Thousand Smiles",
     slug: "the-boy-who-writes",
     year: 2026,
     seoDescription:
-      "The Boy Who Writes, a poem by Daramola Femi about a young writer caught between poetry, code, survival, memory, and the life he might have lived.",
-    publication: {
-      label: "First published on GitHub, 2026.",
-      href: "https://github.com/DaramolaFemi/Poetry",
-    },
+      "A Boy With A Thousand Smiles, a poem by Daramola Femi about a missing boy and the smiles people remember.",
     stanzas: poem0,
   },
   {
