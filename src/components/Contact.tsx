@@ -38,81 +38,8 @@ function ContactArtwork() {
   );
 }
 
-function HangingEnvelope() {
-  return (
-    <svg
-      className="contact-letter"
-      viewBox="0 0 120 110"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g className="contact-letter-pendulum">
-        <path
-          d="M60 10 C58 25 68 39 74 58"
-          fill="none"
-          stroke="var(--cord-shadow)"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M60 10 C58 25 68 39 74 58"
-          fill="none"
-          stroke="var(--cord-fiber)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M60 10 C58 25 68 39 74 58"
-          fill="none"
-          stroke="var(--cord-highlight)"
-          strokeWidth=".5"
-          strokeDasharray=".8 1.9"
-          strokeLinecap="round"
-        />
-        <g className="contact-letter-paper">
-          <image
-            className="contact-letter-photo"
-            href="/Images/contact-envelope.webp"
-            x="46"
-            y="55"
-            width="56"
-            height="39"
-            preserveAspectRatio="xMidYMin meet"
-          />
-          <path
-            d="M74 55 Q73.1 57 74.2 59"
-            fill="none"
-            stroke="var(--cord-fiber)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-        </g>
-      </g>
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M60 10 C51 9 52 3 56 4 C60 5 65 10 60 10 C62 4 69 4 67 8 L60 10"
-          stroke="var(--cord-shadow)"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M60 10 C51 9 52 3 56 4 C60 5 65 10 60 10 C62 4 69 4 67 8 L60 10"
-          stroke="var(--cord-fiber)"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M54 5 L55 7 M64 5 L65 7 M59 9 L61 10"
-          stroke="var(--cord-highlight)"
-          strokeWidth=".65"
-        />
-      </g>
-    </svg>
-  );
-}
-
 export default function Contact() {
   const { translate } = useLanguage();
-  const contactHeadline = translate("Have something");
-  const hasLetterAnchor = /g$/i.test(contactHeadline);
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error" | "invalid"
   >("idle");
@@ -173,28 +100,14 @@ export default function Contact() {
         <span>{translate("Good work starts here")}</span>
       </div>
       <div className="contact-grid">
-        <div className="contact-intro">
-          <h2
-            aria-label={`${contactHeadline} ${translate("on your")} ${translate("mind?")}`}
-          >
-            {hasLetterAnchor ? (
-              <>
-                {contactHeadline.slice(0, -1)}
-                <span className="contact-letter-anchor">
-                  {contactHeadline.slice(-1)}
-                  <HangingEnvelope />
-                </span>
-              </>
-            ) : (
-              contactHeadline
-            )}
+        <div>
+          <h2>
+            {translate("Have something")}
             <br />
             {translate("on your")} <em>{translate("mind?")}</em>
           </h2>
           <p>
-            {translate(
-              "A product taking shape. Documentation that needs a clearer voice. An idea you keep coming back to. I’d like to hear it.",
-            )}
+            {translate("A product taking shape. Documentation that needs a clearer voice. An idea you keep coming back to. I’d like to hear it.")}
           </p>
           <a className="email-link" href="mailto:daramola772@gmail.com">
             daramola772@gmail.com
@@ -279,9 +192,7 @@ export default function Contact() {
               <>
                 <strong>{translate("Message sent to Daramola Femi.")}</strong>
                 <p>
-                  {translate(
-                    "Thank you. I’ve received your note and will get back to you soon.",
-                  )}
+                  {translate("Thank you. I’ve received your note and will get back to you soon.")}
                 </p>
               </>
             )}
