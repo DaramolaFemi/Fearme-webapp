@@ -59,90 +59,92 @@ function HangingEnvelope() {
       </defs>
       <g className="contact-letter-pendulum">
         <path
-          d="M60 10 C54 26 68 42 62 61"
+          d="M60 10 C57 26 76 42 74 61"
           fill="none"
           stroke="#584435"
           strokeWidth="3.1"
           strokeLinecap="round"
         />
         <path
-          d="M60 10 C54 26 68 42 62 61"
+          d="M60 10 C57 26 76 42 74 61"
           fill="none"
           stroke="#b5a080"
           strokeWidth="2"
           strokeLinecap="round"
         />
         <path
-          d="M60 10 C54 26 68 42 62 61"
+          d="M60 10 C57 26 76 42 74 61"
           fill="none"
           stroke="#e4d0a8"
           strokeWidth=".75"
           strokeDasharray="1.25 2"
         />
-        <g className="contact-letter-paper">
-          <path
-            d="M59 61 q3 -5 6 0 q-3 4 -6 0Z"
-            stroke="#776147"
-            strokeWidth="1.4"
-            fill="none"
-          />
-          <rect
-            x="20"
-            y="63"
-            width="84"
-            height="54"
-            rx="2.2"
-            fill="url(#contact-paper)"
-            stroke="#9b876c"
-            strokeWidth=".65"
-          />
-          <path
-            d="M21 116 L62 87 L103 116"
-            fill="#e9dcc1"
-            stroke="#aa997e"
-            strokeWidth=".65"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M21 64 L59.5 95 Q62 97 64.5 95 L103 64Z"
-            fill="url(#contact-flap)"
-            stroke="#ad9a7c"
-            strokeWidth=".65"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M25 66 L62 93 L99 66"
-            fill="none"
-            stroke="#fffaf0"
-            strokeOpacity=".7"
-            strokeWidth=".65"
-          />
-          <path
-            d="M28 111 H47 M28 113.5 H40"
-            stroke="#97866c"
-            strokeOpacity=".5"
-            strokeWidth=".7"
-          />
-          <path
-            d="M62 89 q4 -1 5.5 2.7 q3 4 -1.5 6 q-3.2 3 -7 -1 q-3 -3 .3 -6Z"
-            fill="var(--accent)"
-            stroke="#792345"
-            strokeWidth=".65"
-          />
-          <path
-            d="M61 92.2 h3.5 m-2.8 0 v3.1 m.2 -1.7 h2.1"
-            stroke="#efb9c7"
-            strokeWidth=".65"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M61.5 63 C55 57 68 57 62 63"
-            fill="none"
-            stroke="#9b8060"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
+        <g transform="translate(12 0)">
+          <g className="contact-letter-paper">
+            <path
+              d="M59 61 q3 -5 6 0 q-3 4 -6 0Z"
+              stroke="#776147"
+              strokeWidth="1.4"
+              fill="none"
+            />
+            <rect
+              x="20"
+              y="63"
+              width="84"
+              height="54"
+              rx="2.2"
+              fill="url(#contact-paper)"
+              stroke="#9b876c"
+              strokeWidth=".65"
+            />
+            <path
+              d="M21 116 L62 87 L103 116"
+              fill="#e9dcc1"
+              stroke="#aa997e"
+              strokeWidth=".65"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M21 64 L59.5 95 Q62 97 64.5 95 L103 64Z"
+              fill="url(#contact-flap)"
+              stroke="#ad9a7c"
+              strokeWidth=".65"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M25 66 L62 93 L99 66"
+              fill="none"
+              stroke="#fffaf0"
+              strokeOpacity=".7"
+              strokeWidth=".65"
+            />
+            <path
+              d="M28 111 H47 M28 113.5 H40"
+              stroke="#97866c"
+              strokeOpacity=".5"
+              strokeWidth=".7"
+            />
+            <path
+              d="M62 89 q4 -1 5.5 2.7 q3 4 -1.5 6 q-3.2 3 -7 -1 q-3 -3 .3 -6Z"
+              fill="var(--accent)"
+              stroke="#792345"
+              strokeWidth=".65"
+            />
+            <path
+              d="M61 92.2 h3.5 m-2.8 0 v3.1 m.2 -1.7 h2.1"
+              stroke="#efb9c7"
+              strokeWidth=".65"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M61.5 63 C55 57 68 57 62 63"
+              fill="none"
+              stroke="#9b8060"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </g>
         </g>
       </g>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -231,7 +233,9 @@ export default function Contact() {
       </div>
       <div className="contact-grid">
         <div className="contact-intro">
-          <h2>
+          <h2
+            aria-label={`${contactHeadline} ${translate("on your")} ${translate("mind?")}`}
+          >
             {hasLetterAnchor ? (
               <>
                 {contactHeadline.slice(0, -1)}
