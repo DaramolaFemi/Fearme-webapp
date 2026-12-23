@@ -1,0 +1,127 @@
+/* Keep the illustrated layer independent of the contact form and its controls. */
+.contact {
+  isolation: isolate;
+}
+
+.contact-artwork {
+  position: absolute;
+  z-index: -1;
+  inset: auto auto -10% -8%;
+  width: min(82%, 1120px);
+  height: 94%;
+  color: var(--accent);
+  opacity: 0.19;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .contact-artwork {
+  color: var(--night-cyan);
+  opacity: 0.22;
+}
+
+.contact-intro {
+  min-width: 0;
+}
+
+.contact-letter-anchor {
+  display: inline-block;
+  position: relative;
+}
+
+.contact-letter {
+  position: absolute;
+  z-index: 1;
+  top: 0.76em;
+  left: 47%;
+  width: clamp(78px, 8.1vw, 120px);
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-letter-pendulum {
+  transform-box: view-box;
+  transform-origin: 50% 7.5758%;
+  animation: contact-letter-sway 7.2s ease-in-out infinite;
+}
+
+.contact-letter-paper {
+  transform-box: view-box;
+  transform-origin: 51.67% 46.21%;
+  filter: drop-shadow(1px 6px 4px rgb(33 24 16 / 24%));
+  animation: contact-paper-turn 7.2s ease-in-out infinite;
+}
+
+@keyframes contact-letter-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  24% {
+    transform: rotate(7deg);
+  }
+  54% {
+    transform: rotate(-8deg);
+  }
+  78% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes contact-paper-turn {
+  0%,
+  100% {
+    transform: rotate(2deg) scaleX(0.98);
+  }
+  24% {
+    transform: rotate(-3deg) scaleX(1);
+  }
+  54% {
+    transform: rotate(4deg) scaleX(0.94);
+  }
+  78% {
+    transform: rotate(-2deg) scaleX(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-artwork {
+    width: 110%;
+    height: 53%;
+    inset: 0 auto auto -10%;
+  }
+  .contact-letter {
+    width: clamp(76px, 12vw, 106px);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-artwork {
+    width: 135%;
+    height: 46%;
+    inset: 2% auto auto -22%;
+  }
+  .contact-letter {
+    width: clamp(62px, 17vw, 77px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-letter-pendulum,
+  .contact-letter-paper {
+    animation: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-intro h2 {
+    font-size: clamp(33px, 11.4vw, 40px);
+  }
+}
+
+.contact:focus-within .contact-letter-pendulum,
+.contact:focus-within .contact-letter-paper {
+  animation-play-state: paused;
+}
