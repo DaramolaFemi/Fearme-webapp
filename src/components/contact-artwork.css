@@ -1,6 +1,9 @@
 /* Keep the illustrated layer independent of the contact form and its controls. */
 .contact {
   isolation: isolate;
+  --cord-shadow: #484443;
+  --cord-fiber: #77716d;
+  --cord-highlight: #b6b0a9;
 }
 
 .contact-artwork {
@@ -12,6 +15,12 @@
   color: var(--accent);
   opacity: 0.19;
   pointer-events: none;
+}
+
+:root[data-theme="dark"] .contact {
+  --cord-shadow: #233c3d;
+  --cord-fiber: #829b98;
+  --cord-highlight: #d0dfda;
 }
 
 :root[data-theme="dark"] .contact-artwork {
@@ -43,15 +52,24 @@
 
 .contact-letter-pendulum {
   transform-box: view-box;
-  transform-origin: 50% 7.5758%;
+  transform-origin: 50% 9.0909%;
   animation: contact-letter-sway 7.2s ease-in-out infinite;
 }
 
 .contact-letter-paper {
   transform-box: view-box;
-  transform-origin: 51.67% 46.21%;
-  filter: drop-shadow(1px 6px 4px rgb(33 24 16 / 24%));
+  transform-origin: 61.67% 52.73%;
+  filter: drop-shadow(1px 4px 3px rgb(20 25 24 / 28%));
   animation: contact-paper-turn 7.2s ease-in-out infinite;
+}
+
+.contact-letter-photo {
+  filter: saturate(0.3);
+}
+
+:root[data-theme="dark"] .contact-letter-photo {
+  filter: saturate(0) brightness(0.82) sepia(0.18) hue-rotate(115deg)
+    saturate(1.2);
 }
 
 @keyframes contact-letter-sway {

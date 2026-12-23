@@ -42,126 +42,67 @@ function HangingEnvelope() {
   return (
     <svg
       className="contact-letter"
-      viewBox="0 0 120 132"
+      viewBox="0 0 120 110"
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id="contact-paper" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#fffcf3" />
-          <stop offset=".58" stopColor="#e8d9bd" />
-          <stop offset="1" stopColor="#c9b99a" />
-        </linearGradient>
-        <linearGradient id="contact-flap" x1="0" x2=".25" y1="0" y2="1">
-          <stop stopColor="#faf2df" />
-          <stop offset="1" stopColor="#d8c7a8" />
-        </linearGradient>
-      </defs>
       <g className="contact-letter-pendulum">
         <path
-          d="M60 10 C57 26 76 42 74 61"
+          d="M60 10 C58 25 68 39 74 58"
           fill="none"
-          stroke="#584435"
-          strokeWidth="3.1"
+          stroke="var(--cord-shadow)"
+          strokeWidth="2.2"
           strokeLinecap="round"
         />
         <path
-          d="M60 10 C57 26 76 42 74 61"
+          d="M60 10 C58 25 68 39 74 58"
           fill="none"
-          stroke="#b5a080"
-          strokeWidth="2"
+          stroke="var(--cord-fiber)"
+          strokeWidth="1.5"
           strokeLinecap="round"
         />
         <path
-          d="M60 10 C57 26 76 42 74 61"
+          d="M60 10 C58 25 68 39 74 58"
           fill="none"
-          stroke="#e4d0a8"
-          strokeWidth=".75"
-          strokeDasharray="1.25 2"
+          stroke="var(--cord-highlight)"
+          strokeWidth=".5"
+          strokeDasharray=".8 1.9"
+          strokeLinecap="round"
         />
-        <g transform="translate(12 0)">
-          <g className="contact-letter-paper">
-            <path
-              d="M59 61 q3 -5 6 0 q-3 4 -6 0Z"
-              stroke="#776147"
-              strokeWidth="1.4"
-              fill="none"
-            />
-            <rect
-              x="20"
-              y="63"
-              width="84"
-              height="54"
-              rx="2.2"
-              fill="url(#contact-paper)"
-              stroke="#9b876c"
-              strokeWidth=".65"
-            />
-            <path
-              d="M21 116 L62 87 L103 116"
-              fill="#e9dcc1"
-              stroke="#aa997e"
-              strokeWidth=".65"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M21 64 L59.5 95 Q62 97 64.5 95 L103 64Z"
-              fill="url(#contact-flap)"
-              stroke="#ad9a7c"
-              strokeWidth=".65"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M25 66 L62 93 L99 66"
-              fill="none"
-              stroke="#fffaf0"
-              strokeOpacity=".7"
-              strokeWidth=".65"
-            />
-            <path
-              d="M28 111 H47 M28 113.5 H40"
-              stroke="#97866c"
-              strokeOpacity=".5"
-              strokeWidth=".7"
-            />
-            <path
-              d="M62 89 q4 -1 5.5 2.7 q3 4 -1.5 6 q-3.2 3 -7 -1 q-3 -3 .3 -6Z"
-              fill="var(--accent)"
-              stroke="#792345"
-              strokeWidth=".65"
-            />
-            <path
-              d="M61 92.2 h3.5 m-2.8 0 v3.1 m.2 -1.7 h2.1"
-              stroke="#efb9c7"
-              strokeWidth=".65"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M61.5 63 C55 57 68 57 62 63"
-              fill="none"
-              stroke="#9b8060"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </g>
+        <g className="contact-letter-paper">
+          <image
+            className="contact-letter-photo"
+            href="/Images/contact-envelope.webp"
+            x="46"
+            y="55"
+            width="56"
+            height="39"
+            preserveAspectRatio="xMidYMin meet"
+          />
+          <path
+            d="M74 55 Q73.1 57 74.2 59"
+            fill="none"
+            stroke="var(--cord-fiber)"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          />
         </g>
       </g>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path
-          d="M60 10 C49 7 50 1 56 3 C64 5 63 12 60 10 C67 1 75 5 69 10 L60 10"
-          stroke="#5d4b37"
-          strokeWidth="2.8"
+          d="M60 10 C51 9 52 3 56 4 C60 5 65 10 60 10 C62 4 69 4 67 8 L60 10"
+          stroke="var(--cord-shadow)"
+          strokeWidth="2.5"
         />
         <path
-          d="M60 10 C49 7 50 1 56 3 C64 5 63 12 60 10 C67 1 75 5 69 10 L60 10"
-          stroke="#c1a77e"
-          strokeWidth="1.65"
+          d="M60 10 C51 9 52 3 56 4 C60 5 65 10 60 10 C62 4 69 4 67 8 L60 10"
+          stroke="var(--cord-fiber)"
+          strokeWidth="1.6"
         />
         <path
-          d="M55 4 L55.5 6 M67 5 L68 7 M60 9 L62 10"
-          stroke="#f2dfb6"
-          strokeWidth=".7"
+          d="M54 5 L55 7 M64 5 L65 7 M59 9 L61 10"
+          stroke="var(--cord-highlight)"
+          strokeWidth=".65"
         />
       </g>
     </svg>
