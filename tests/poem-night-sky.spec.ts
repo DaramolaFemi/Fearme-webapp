@@ -24,7 +24,7 @@ test("fifth poem appears on the homepage and all eight previous poems remain in 
 });
 
 for (const width of [320, 390, 1440]) {
-  test(`night sky is readable, responsive and controllable at ${width}px`, async ({ page }) => {
+  test(`night sky is readable, responsive and respects reduced motion at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/poetry/how-to-keep-a-woman");
@@ -35,15 +35,13 @@ for (const width of [320, 390, 1440]) {
     await expect(sky.locator(".poem-falling-moon")).toHaveCSS("animation-name", "woman-moon-fall");
     await expect(sky.locator(".poem-night-clouds")).toHaveCount(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const toggle = page.getByRole("button", { name: /^(Pause|Resume) motion$/ });
-    await toggle.click();
-    await expect(sky.locator(".poem-falling-moon")).toHaveCSS("animation-play-state", "paused");
-    await toggle.click();
-    await expect(sky.locator(".poem-falling-moon")).toHaveCSS("animation-play-state", "running");
+    await expect(page.getByRole("button", { name: /^(Pause|Resume) motion$/ })).toHaveCount(0);
+    await expect(sky.locator(".poem-shooting-star")).toHaveCount(3);
+    await expect(sky.locator(".poem-shooting-star").first()).toHaveCSS("animation-name", "woman-shooting-star");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(sky.locator(".poem-falling-moon")).toHaveCSS("animation-name", "none");
     await expect(sky.locator(".poem-falling-moon")).toBeVisible();
-    await expect(toggle).not.toBeVisible();
+    await expect(sky.locator(".poem-shooting-star").first()).not.toBeVisible();
     await page.locator(".poem-body p").last().scrollIntoViewIfNeeded();
     await expect(sky).toHaveCSS("position", "fixed");
   });

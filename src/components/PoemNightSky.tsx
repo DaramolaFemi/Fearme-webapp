@@ -13,9 +13,15 @@ const falling = [
   [96, 35, -28, 0.6],
 ];
 
-export default function PoemNightSky({ paused }: { paused: boolean }) {
+const shooting = [
+  { x: 7, y: 25, duration: 15, delay: -3 },
+  { x: 57, y: 10, duration: 18, delay: -10 },
+  { x: 69, y: 46, duration: 23, delay: -19 },
+];
+
+export default function PoemNightSky() {
   return (
-    <div className={`poem-night-sky poem-atmosphere${paused ? " is-paused" : ""}`} aria-hidden="true">
+    <div className="poem-night-sky poem-atmosphere" aria-hidden="true">
       <div className="poem-night-stars">
         {stars.map((star, i) => (
           <i key={i} className="poem-night-star" style={{
@@ -27,6 +33,13 @@ export default function PoemNightSky({ paused }: { paused: boolean }) {
           <i key={i} className="poem-falling-star" style={{
             "--star-x": `${x}%`, "--star-duration": `${duration}s`,
             "--star-delay": `${delay}s`, "--star-scale": size,
+          } as CSSProperties} />
+        ))}
+        {shooting.map((star, i) => (
+          <i key={i} className="poem-shooting-star" style={{
+            left: `${star.x}%`, top: `${star.y}%`,
+            "--meteor-duration": `${star.duration}s`,
+            "--meteor-delay": `${star.delay}s`,
           } as CSSProperties} />
         ))}
       </div>

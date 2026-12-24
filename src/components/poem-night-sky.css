@@ -86,28 +86,32 @@
   background: linear-gradient(90deg, #03171920, #031719ba 39%, #031719aa 65%, #03171928),
     linear-gradient(0deg, #03171990, transparent 42%);
 }
-.poem-night-sky.is-paused .poem-falling-star,
-.poem-night-sky.is-paused .poem-falling-moon,
-.poem-night-sky.is-paused .poem-night-clouds {
-  animation-play-state: paused;
+.poem-shooting-star {
+  position: absolute;
+  width: clamp(58px, 8vw, 120px);
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #aacdcb80 58%, #f0f6e2);
+  transform-origin: right center;
+  opacity: 0;
+  animation: woman-shooting-star var(--meteor-duration) var(--meteor-delay) linear infinite;
 }
-.poetry-context-bar .poem-motion-toggle {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 8px 0;
-  min-height: 44px;
-  border: 0;
-  background: none;
-  color: #dce7e3;
-  font: inherit;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  cursor: pointer;
+.poem-shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ebf3df;
+  box-shadow: 0 0 8px #9bd4d4;
 }
-.poetry-context-bar .poem-motion-toggle:focus-visible {
-  outline: 1px solid #6eddd4;
-  outline-offset: 4px;
+@keyframes woman-shooting-star {
+  0%, 100% { opacity: 0; transform: translate3d(-12vw, -8vh, 0) rotate(28deg); }
+  3% { opacity: .85; }
+  12% { opacity: .6; }
+  16%, 99% { opacity: 0; transform: translate3d(25vw, 25vh, 0) rotate(28deg); }
 }
 @media (max-width: 900px) {
   .poem-falling-moon { left: 64%; width: clamp(95px, 29vw, 160px); }
@@ -118,9 +122,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .poem-night-sky .poem-falling-star,
+  .poem-night-sky .poem-shooting-star,
   .poem-night-sky .poem-falling-moon,
   .poem-night-sky .poem-night-clouds { animation: none; }
   .poem-night-sky .poem-falling-moon { top: 12%; opacity: .82; transform: rotate(-7deg); }
-  .poem-night-sky .poem-falling-star { display: none; }
-  .poetry-context-bar .poem-motion-toggle { display: none; }
+  .poem-night-sky .poem-falling-star,
+  .poem-night-sky .poem-shooting-star { display: none; }
 }

@@ -11,7 +11,6 @@ import { useLanguage } from "../i18n";
 export default function PoemPage({ poem }: { poem?: Poem }) {
   const { translate } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const previousTitle = document.title;
@@ -144,16 +143,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
             {poem.title}
           </span>
         )}
-        {isNightfall ? (
-          <button
-            className="poem-motion-toggle"
-            type="button"
-            aria-label={motionPaused ? "Resume motion" : "Pause motion"}
-            onClick={() => setMotionPaused((paused) => !paused)}
-          >
-            {motionPaused ? "Resume motion" : "Pause motion"}
-          </button>
-        ) : poem && <PoemSound slug={poem.slug} />}
+        {poem && !isNightfall && <PoemSound slug={poem.slug} />}
       </div>
       <main
         id="main"
@@ -176,7 +166,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
         )}
 
         <PoemAtmosphere config={poem?.atmosphere} />
-        {isNightfall && <PoemNightSky paused={motionPaused} />}
+        {isNightfall && <PoemNightSky />}
 
         {poem ? (
           <article className="poem-reading-layout">
