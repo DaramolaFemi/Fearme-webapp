@@ -5,11 +5,13 @@ import { wedSceneDesktop, wedSceneMobile } from "../assets/poetry/wedScene";
 import { poems, type Poem } from "../data/poetry";
 import Logo from "./Logo";
 import PoemAtmosphere from "./PoemAtmosphere";
+import PoemNightSky from "./PoemNightSky";
 import { useLanguage } from "../i18n";
 
 export default function PoemPage({ poem }: { poem?: Poem }) {
   const { translate } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const previousTitle = document.title;
@@ -41,6 +43,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
   const index = poems.findIndex((entry) => entry.slug === poem?.slug);
   const previous = poems[index - 1];
   const next = poems[index + 1];
+  const isNightfall = poem?.slug === "how-to-keep-a-woman";
   const isMoonlit = poem?.slug === "the-boy-who-writes";
   const isDreams = poem?.slug === "dreams";
   const isGoodMourning = poem?.slug === "good-mourning";
@@ -141,11 +144,20 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
             {poem.title}
           </span>
         )}
-        {poem && <PoemSound slug={poem.slug} />}
+        {isNightfall ? (
+          <button
+            className="poem-motion-toggle"
+            type="button"
+            aria-label={motionPaused ? "Resume motion" : "Pause motion"}
+            onClick={() => setMotionPaused((paused) => !paused)}
+          >
+            {motionPaused ? "Resume motion" : "Pause motion"}
+          </button>
+        ) : poem && <PoemSound slug={poem.slug} />}
       </div>
       <main
         id="main"
-        className={`poem-page poem-page-editorial${hasEditorialScene ? " poem-page-moonlit" : ""}${isDreams ? " poem-page-dreams" : ""}${isGoodMourning ? " poem-page-good-mourning" : ""}${isGraveyard ? " poem-page-graveyard" : ""}${isMinutesSilence ? " poem-page-minutes-silence" : ""}${isWedMoonlit ? " poem-page-wed" : ""}${isLoveLetters ? " poem-page-love-letters" : ""}`}
+        className={`poem-page poem-page-editorial${isNightfall ? " poem-page-nightfall" : ""}${hasEditorialScene ? " poem-page-moonlit" : ""}${isDreams ? " poem-page-dreams" : ""}${isGoodMourning ? " poem-page-good-mourning" : ""}${isGraveyard ? " poem-page-graveyard" : ""}${isMinutesSilence ? " poem-page-minutes-silence" : ""}${isWedMoonlit ? " poem-page-wed" : ""}${isLoveLetters ? " poem-page-love-letters" : ""}`}
       >
         {hasEditorialScene && (
           <picture
@@ -164,6 +176,7 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
         )}
 
         <PoemAtmosphere config={poem?.atmosphere} />
+        {isNightfall && <PoemNightSky paused={motionPaused} />}
 
         {poem ? (
           <article className="poem-reading-layout">

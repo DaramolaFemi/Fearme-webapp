@@ -3,7 +3,7 @@ import ScrollReveal from "./ScrollReveal";
 import { poems } from "../data/poetry";
 import { useLanguage } from "../i18n";
 
-const PREVIEW_COUNT = 4;
+const PREVIEW_COUNT = 5;
 
 export default function PoetrySection() {
   const { translate } = useLanguage();
@@ -29,7 +29,7 @@ export default function PoetrySection() {
         </div>
         <ScrollReveal className="poetry-copy" delay={0.1}>
           <p>
-            {translate("Eight poems, written between 2019 and 2026. A boy with a thousand smiles, a husband in mourning, and lovers who ask more of death than silence.")}
+            {translate("Nine poems, written between 2019 and 2026. A boy with a thousand smiles, a husband in mourning, and lovers who ask more of death than silence.")}
           </p>
           <a className="text-link" href="/publications">
             Publications &amp; credits

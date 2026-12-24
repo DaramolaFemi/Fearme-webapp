@@ -40,6 +40,10 @@
       "destination": "/poetry/dreams/index.html"
     },
     {
+      "source": "/poetry/how-to-keep-a-woman",
+      "destination": "/poetry/how-to-keep-a-woman/index.html"
+    },
+    {
       "source": "/poetry/he-took-the-one-i-wed",
       "destination": "/poetry/he-took-the-one-i-wed/index.html"
     },

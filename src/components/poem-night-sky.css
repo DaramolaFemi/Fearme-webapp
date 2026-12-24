@@ -1,0 +1,126 @@
+.poem-page-editorial.poem-page-nightfall {
+  background: #031719;
+}
+.poem-page-nightfall > .poem-night-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  transform: none;
+  z-index: 0;
+  opacity: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 18%, #1c373a 0%, #0a2528 26%, #031719 72%);
+}
+.poem-night-stars,
+.poem-night-veil {
+  position: absolute;
+  inset: 0;
+}
+.poem-night-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #cfdfd6;
+  box-shadow: 0 0 5px #b8d7ce80;
+}
+.poem-falling-star {
+  position: absolute;
+  top: -90px;
+  left: var(--star-x);
+  width: 1px;
+  height: 66px;
+  background: linear-gradient(transparent, #b6d3c830 58%, #dbeae2c7);
+  transform-origin: bottom;
+  animation: woman-star-fall var(--star-duration) var(--star-delay) linear infinite;
+}
+.poem-falling-star::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #dbeae2;
+  box-shadow: 0 0 7px #a5d6d5;
+}
+@keyframes woman-star-fall {
+  0% { transform: translate3d(30px, -5vh, 0) rotate(12deg) scale(var(--star-scale)); opacity: 0; }
+  12%, 74% { opacity: .62; }
+  94%, 100% { transform: translate3d(-135px, 118vh, 0) rotate(12deg) scale(var(--star-scale)); opacity: 0; }
+}
+.poem-falling-moon {
+  position: absolute;
+  width: clamp(105px, 14vw, 210px);
+  left: 77%;
+  top: -23%;
+  filter: drop-shadow(0 0 24px #b4d3c22b);
+  animation: woman-moon-fall 62s -17s linear infinite;
+}
+@keyframes woman-moon-fall {
+  0% { transform: translate3d(22px, -8vh, 0) rotate(-12deg); opacity: 0; }
+  10%, 80% { opacity: .92; }
+  98%, 100% { transform: translate3d(-30px, 130vh, 0) rotate(17deg); opacity: 0; }
+}
+.poem-night-clouds {
+  position: absolute;
+  width: 128%;
+  height: 100%;
+  left: -14%;
+  top: 0;
+  opacity: .58;
+  animation: woman-cloud-drift 70s ease-in-out infinite alternate;
+}
+.poem-night-clouds--near {
+  opacity: .66;
+  animation-duration: 48s;
+  animation-direction: alternate-reverse;
+}
+@keyframes woman-cloud-drift {
+  from { transform: translate3d(-7%, 0, 0); }
+  to { transform: translate3d(7%, 2%, 0); }
+}
+.poem-night-veil {
+  background: linear-gradient(90deg, #03171920, #031719ba 39%, #031719aa 65%, #03171928),
+    linear-gradient(0deg, #03171990, transparent 42%);
+}
+.poem-night-sky.is-paused .poem-falling-star,
+.poem-night-sky.is-paused .poem-falling-moon,
+.poem-night-sky.is-paused .poem-night-clouds {
+  animation-play-state: paused;
+}
+.poetry-context-bar .poem-motion-toggle {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #dce7e3;
+  font: inherit;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  cursor: pointer;
+}
+.poetry-context-bar .poem-motion-toggle:focus-visible {
+  outline: 1px solid #6eddd4;
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .poem-falling-moon { left: 64%; width: clamp(95px, 29vw, 160px); }
+  .poem-night-veil {
+    background: linear-gradient(180deg, #03171940, #0317199c 40%, #031719ab 100%);
+  }
+  .poem-night-clouds { width: 150%; left: -25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poem-night-sky .poem-falling-star,
+  .poem-night-sky .poem-falling-moon,
+  .poem-night-sky .poem-night-clouds { animation: none; }
+  .poem-night-sky .poem-falling-moon { top: 12%; opacity: .82; transform: rotate(-7deg); }
+  .poem-night-sky .poem-falling-star { display: none; }
+  .poetry-context-bar .poem-motion-toggle { display: none; }
+}

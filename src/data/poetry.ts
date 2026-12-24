@@ -1,3 +1,4 @@
+import howToKeepAWoman from "../content/poetry/how-to-keep-a-woman";
 import loveLettersToGrief from "../content/poetry/love-letters-to-grief";
 import poem0 from "../content/poetry/the-boy-who-writes";
 import poem1 from "../content/poetry/bones-and-flowers";
@@ -76,6 +77,15 @@ export const poems: Poem[] = [
   },
   {
     id: "05",
+    title: "How to Keep a Woman",
+    slug: "how-to-keep-a-woman",
+    year: 2026,
+    seoDescription:
+      "How to Keep a Woman, a poem by Daramola Femi on the women a poet writes back to life, the wounds behind his art, and the author left unseen.",
+    stanzas: howToKeepAWoman,
+  },
+  {
+    id: "06",
     title: "He Took the One I Wed",
     slug: "he-took-the-one-i-wed",
     year: 2019,
@@ -89,7 +99,7 @@ export const poems: Poem[] = [
     stanzas: poem3,
   },
   {
-    id: "06",
+    id: "07",
     title: "Good Mo(u)rning.",
     slug: "good-mourning",
     year: 2023,
@@ -98,7 +108,7 @@ export const poems: Poem[] = [
     stanzas: poem4,
   },
   {
-    id: "07",
+    id: "08",
     title: "A Graveyard for Lovers",
     slug: "a-graveyard-for-lovers",
     year: 2026,
@@ -107,7 +117,7 @@ export const poems: Poem[] = [
     stanzas: poem5,
   },
   {
-    id: "08",
+    id: "09",
     title: "A Minute's Silence",
     slug: "a-minutes-silence",
     year: 2024,

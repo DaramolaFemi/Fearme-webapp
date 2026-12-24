@@ -812,17 +812,18 @@ test("the profile opens from the homepage and links back to poetry",async({page}
   await expect(page.locator("#poetry")).toBeInViewport();
 });
 
-test("eight published poems link to reading pages", async ({ page }) => {
+test("nine published poems link to reading pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#poetry li")).toHaveCount(8);
-  await expect(page.locator("#poetry .poetry-thread")).toHaveCount(8);
+  await expect(page.locator("#poetry li")).toHaveCount(9);
+  await expect(page.locator("#poetry .poetry-thread")).toHaveCount(9);
   await expect(page.locator("#poetry svg.direction-arrow")).toHaveCount(0);
-  await expect(page.locator("#poetry .poetry-row")).toHaveCount(8);
+  await expect(page.locator("#poetry .poetry-row")).toHaveCount(9);
   await expect(page.locator("#poetry h3")).toHaveText([
     "A Boy With A Thousand Smiles",
     "Love Letters to Grief",
-    "Bones and Flowers",
+    "My Empty House",
     "Dreams",
+    "How to Keep a Woman",
     "He Took the One I Wed",
     "Good Mo(u)rning.",
     "A Graveyard for Lovers",

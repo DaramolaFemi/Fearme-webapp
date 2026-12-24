@@ -93,6 +93,13 @@ const routes = [
         "Dreams, a short poem by Daramola Femi about a child, an unrealised future, and the devastating distance between hope and survival.",
     },
     {
+      slug: "how-to-keep-a-woman",
+      title: "How to Keep a Woman",
+      year: 2026,
+      description:
+        "How to Keep a Woman, a poem by Daramola Femi on the women a poet writes back to life, the wounds behind his art, and the author left unseen.",
+    },
+    {
       slug: "he-took-the-one-i-wed",
       title: "He Took the One I Wed",
       year: 2019,
