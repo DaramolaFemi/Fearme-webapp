@@ -134,7 +134,11 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
         </div>
       </header>
 
-      <div role="region" className="poetry-context-bar" aria-label="Poetry context">
+      <div
+        role="region"
+        className="poetry-context-bar"
+        aria-label="Poetry context"
+      >
         <a className="poem-back" href="/#poetry">
           {translate("Selected poetry")}
         </a>
@@ -143,7 +147,13 @@ export default function PoemPage({ poem }: { poem?: Poem }) {
             {poem.title}
           </span>
         )}
-        {poem && !isNightfall && <PoemSound slug={poem.slug} />}
+        {poem && (
+          <PoemSound
+            key={poem.slug}
+            slug={poem.slug}
+            explicitOnly={isNightfall}
+          />
+        )}
       </div>
       <main
         id="main"

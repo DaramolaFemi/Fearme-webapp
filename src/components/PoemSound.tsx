@@ -33,6 +33,12 @@ const scores: Record<string, Score> = {
     attack: 2.7,
     shimmer: 1.006,
   },
+  "how-to-keep-a-woman": {
+    notes: [185, 0, 207.65, 164.81, 0, 0, 185, 138.59, 0, 0, 0],
+    interval: 3.2,
+    attack: 1.7,
+    shimmer: 2.005,
+  },
   "he-took-the-one-i-wed": {
     notes: [146.83, 220, 261.63, 0, 196, 174.61, 0],
     interval: 4,
@@ -122,13 +128,20 @@ function playScore(ctx: AudioContext, score: Score) {
   };
 }
 
-export default function PoemSound({ slug }: { slug: string }) {
+export default function PoemSound({
+  slug,
+  explicitOnly = false,
+}: {
+  slug: string;
+  explicitOnly?: boolean;
+}) {
   const [playing, setPlaying] = useState(false);
   const toggle = useRef<() => void>(() => {});
   useEffect(() => {
     if (!window.AudioContext || !scores[slug]) return;
-    let muted = false;
+    let muted = explicitOnly;
     function preference() {
+      if (explicitOnly) return;
       try {
         muted = localStorage.getItem("poem-muted") === "true";
       } catch {
@@ -164,6 +177,7 @@ export default function PoemSound({ slug }: { slug: string }) {
       else start();
     }
     function unlock(e: Event) {
+      if (explicitOnly) return;
       if (
         ctx?.state !== "running" &&
         !(e.target as Element)?.closest?.("button,a")
@@ -171,9 +185,9 @@ export default function PoemSound({ slug }: { slug: string }) {
         start();
     }
     toggle.current = () => {
-      muted = ctx?.state === "running";
+      muted = explicitOnly ? !muted : ctx?.state === "running";
       try {
-        localStorage.setItem("poem-muted", String(muted));
+        if (!explicitOnly) localStorage.setItem("poem-muted", String(muted));
       } catch {
         /* Storage unavailable. */
       }
@@ -198,7 +212,7 @@ export default function PoemSound({ slug }: { slug: string }) {
         void ctx.close();
       }
     };
-  }, [slug]);
+  }, [slug, explicitOnly]);
   return (
     <button
       className="poem-sound"
