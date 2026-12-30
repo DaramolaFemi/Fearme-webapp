@@ -11,6 +11,7 @@ const reviews = [
     project: "/work/immortal-craft",
     portrait: "/Images/reviews/jae.webp",
   },
+  /* Temporarily hidden. Remove this comment wrapper to restore Megan’s review.
   {
     name: "Megan",
     business: "Union Barbershop",
@@ -20,6 +21,7 @@ const reviews = [
     project: "/work/union-barbershop",
     portrait: "/Images/reviews/megan.webp",
   },
+  */
   {
     name: "Victoria",
     business: "Livic Studios",
